@@ -27,7 +27,7 @@ for _, id in { "aurora","carbon","deepsea","dunes","emerald","glacier","goldwave
 end
 local till = os.clock() + 30
 while left > 0 and os.clock() < till do task.wait(0.05) end
-local source = get("zeko.lua")
+local source = get("zeko.lua?t=" .. os.time())
 if not source then return warn("Zeko: no internet, or GitHub can't be reached. Try again.") end
 local start, problem = loadstring(source, "=Zeko")
 if not start then return warn("Zeko: " .. tostring(problem)) end

@@ -11,7 +11,7 @@ local errors = {}
 local listen = logs.MessageOut:Connect(function(m, t)
 	if m:find("Zeko") and t ~= Enum.MessageType.MessageOutput and #errors < 8 then errors[#errors + 1] = m:sub(1, 160) end
 end)
-if not getgenv().Zeko then loadstring(game:HttpGet(FROM .. "loader.lua"))() end
+if not getgenv().Zeko then loadstring(game:HttpGet(FROM .. "loader.lua?t=" .. os.time()))() end
 while not getgenv().Zeko and os.clock() - from < 20 do task.wait(0.1) end
 task.wait(1.5)
 local Z = getgenv().Zeko
