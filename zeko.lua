@@ -2063,6 +2063,7 @@ function act.allOff()
 		if not OWN[f.page] and not f.fixed and f.id ~= "cardock" then
 			if act.tap[f.id] then
 				if act.active(f.id) then act.halt(f.id) n += 1 end
+				if act.wanted and act.wanted[f.id] then act.wanted[f.id] = nil n += 1 end
 			elseif isOn(f.id) then
 				S.on[f.id] = false
 				act.turned(f.id)
@@ -3088,8 +3089,17 @@ for _, f in D.features do if f.group == "Show" then MOVES[#MOVES + 1] = f.id end
 FN.carshow = { id = "carshow", name = "Show", short = "Show", o = {} }
 IDS[#IDS + 1] = "carshow"
 local HOLDS = { carnitro = true, carbrake = true }
-local function lit(id) if id == "carshow" then return fan end if Car.moving and Car.moving() == id then return true end if tap[id] then return active(id) end return isOn(id) end
-local function click(id)
+local wanted = {}
+act.wanted = wanted
+local function lit(id) if id == "carshow" then return fan end if Car.moving and Car.moving() == id then return true end if tap[id] then return active(id) or wanted[id] == true end return isOn(id) end
+local function click(id, tile)
+	if tile and HOLDS[id] then
+		local was = active(id) or wanted[id]
+		if active(id) then act.halt(id) end
+		wanted[id] = not was or nil
+		if not was then say((act.holds(id) and "Hold " or "Press ") .. act.keyName(id) .. " while you drive.") end
+		return runBinds()
+	end
 	if id == "carshow" then fan = not fan and os.clock() return runBinds() end
 	if not tap[id] then
 		S.on[id] = not isOn(id)
@@ -3259,7 +3269,8 @@ end
 bind(function() keyWord.Text = pick and tap[pick] and act.keyName(pick) or "" end)
 local function arm()
 	local all = inCar and isOn("cardock")
-	for id in tap do act.armed[id] = (all or inCar and act.active(id)) and true or nil end
+	local air = inCar and Car.flying() ~= nil
+	for id in tap do act.armed[id] = (all or inCar and (wanted[id] or act.active(id) or air and (id == "carbrake" or id == "cartrick"))) and true or nil end
 end
 local function shape()
 	if isShut and L.listen and tap[L.listen] and L.listen ~= pick then L.listen = nil end
@@ -3566,11 +3577,11 @@ local function tile(parent, f, n)
 		tagOn(t, f.tag, 1)
 	end
 	local dots = make("TextButton", b, { AnchorPoint = Vector2.new(1, 0), Position = dim(1, -5, 0, 5), Size = px(34, 34), ZIndex = 4 })
-	local g = make("ImageLabel", dots, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = px(17, 17), Image = sprite, ImageRectSize = Vector2.new(D.cell, D.cell), ImageRectOffset = Vector2.new(D.cell * (#D.pages - 1), 0), ZIndex = 4 })
+	local g = make("ImageLabel", dots, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = px(17, 17), Image = sprite, ImageRectSize = Vector2.new(D.cell, D.cell), ImageRectOffset = Vector2.new(D.cell * (D.logo - 2), 0), ZIndex = 4 })
 	bind(function() g.ImageColor3 = mode() == "acc" and onTint(mode)() or S.open == f.id and L.ink or L.dim end)
 	press(dots, function() S.open = S.open ~= f.id and f.id or false save() redraw() end)
 	press(b, function()
-		click(f.id)
+		click(f.id, true)
 		if S.open ~= f.id then S.open = f.id save() redraw() end
 	end)
 end
