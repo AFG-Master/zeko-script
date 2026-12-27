@@ -1,11 +1,11 @@
 local FROM = "https://raw.githubusercontent.com/AFG-Master/zeko-script/main/"
 if not game:IsLoaded() then game.Loaded:Wait() end
-for _, f in { "writefile", "isfile", "makefolder", "getcustomasset", "loadstring" } do
+for _, f in { "writefile", "isfile", "makefolder", "loadstring" } do
 	if not getfenv()[f] then return warn("Zeko: this executor has no " .. f .. ", so Zeko can't run here.") end
 end
 local function get(path)
 	for try = 1, 3 do
-		local ok, body = pcall(game.HttpGet, game, FROM .. path)
+		local ok, body = pcall(function() return game:HttpGet(FROM .. path) end)
 		if ok and type(body) == "string" and #body > 100 then return body end
 		task.wait(try)
 	end
