@@ -1,26 +1,22 @@
--- Zeko: the menu window, and the Appearance, Player and Camera pages.
--- Edit roblox/zeko.lua, then run node tools/roblox.mjs. Themes, wallpapers and settings come from web/plan.json.
+-- Zeko 1.17
 local Http, UIS, Run, Asset = game:GetService("HttpService"), game:GetService("UserInputService"), game:GetService("RunService"), game:GetService("AssetService")
-local D = Http:JSONDecode([==[{"version":"1.17","sprite":"1.17-1fa18318","logo":12,"games":[{"game":1202096104,"page":{"id":"drivingempire","name":"Driving Empire","fresh":1,"pic":52},"features":[{"id":"delivery","page":"drivingempire","name":"Deliveries","does":"Teleports to each circle, loads, waits for the game's timer and delivers, again and again. Easy and Hard work without a car. Hard pays more, but outlaws can steal your boxes. Trailer brings your best truck and trailer to each pickup: more boxes, more money. The game can ban you for this.","opts":["key|Key|G","delivery|Start|start","choice|Mode|Easy,Hard","choice|Trailer|Off,On"],"tag":"New"}]}],"cell":76,"across":13,"icon":{"carfly":13,"roadster":14,"cartrick":15,"donut":16,"wheelie":17,"twowheels":18,"carhop":19,"corkscrew":20,"cardance":21,"carboost":22,"carnitro":23,"speedhold":24,"carbrake":25,"carsharp":26,"carcorner":27,"cargrip":28,"autopilot":29,"carrec":30,"carmark":31,"carwalls":32,"unstuck":33,"seatlock":34,"cardock":35,"cardash":36,"carshow":37,"panel":38,"star":39,"starred":40,"minus":41,"grow":42,"shrink":43,"down":44,"lock":45,"unlock":46,"plus":47,"close":48,"record":49,"play":50,"stop":51,"drivingempire":52},"themes":[{"id":"zeko","name":"Zeko Velvet","group":"Rich","wall":"velvet","bg":"#1e151d","w1":"#3e2c3a","w2":"#1c131b","acc":"#ff7566"},{"id":"oxblood","name":"Oxblood","group":"Rich","wall":"oxblood","bg":"#160a0c","w1":"#381418","w2":"#14080a","acc":"#ff7a6c"},{"id":"emerald","name":"Emerald","group":"Rich","wall":"emerald","bg":"#0a1713","w1":"#17382e","w2":"#091511","acc":"#e9d290"},{"id":"rose","name":"Rose Quartz","group":"Rich","wall":"rosequartz","bg":"#1f141a","w1":"#4a2c39","w2":"#1c1117","acc":"#ffb6c6"},{"id":"dusk","name":"Desert Dusk","group":"Rich","wall":"dunes","bg":"#1e1216","w1":"#48262a","w2":"#1a0f13","acc":"#ffb57d"},{"id":"black","name":"OLED Black","group":"Black","wall":"none","bg":"#000000","w1":"#000000","w2":"#000000","acc":"#f2f3f5","line":true,"set":{"opacity.0":100,"glass":false}},{"id":"obsidian","name":"Obsidian","group":"Black","wall":"obsidian","bg":"#0b0c0e","w1":"#24272c","w2":"#0a0b0d","acc":"#d3dce7"},{"id":"carbon","name":"Carbon","group":"Black","wall":"carbon","bg":"#0d0e10","w1":"#25272b","w2":"#0c0d0f","acc":"#ff7a4a"},{"id":"blackgold","name":"Black Gold","group":"Black","wall":"goldwaves","bg":"#0d0a05","w1":"#2b2110","w2":"#0b0804","acc":"#f2cb68"},{"id":"glacier","name":"Glacier","group":"Cool","wall":"glacier","bg":"#0a151d","w1":"#1a3a4b","w2":"#09131a","acc":"#a5e6fb"},{"id":"sapphire","name":"Sapphire","group":"Cool","wall":"sapphire","bg":"#0a0e20","w1":"#1a2658","w2":"#090c1c","acc":"#98baff"},{"id":"moonlight","name":"Moonlight","group":"Cool","wall":"moonlight","bg":"#0d131c","w1":"#24344a","w2":"#0b1018","acc":"#c6daf4"},{"id":"deepsea","name":"Deep Sea","group":"Cool","wall":"deepsea","bg":"#07161b","w1":"#103a46","w2":"#061318","acc":"#76e6d9"},{"id":"aurora","name":"Aurora","group":"Cool","wall":"aurora","bg":"#081418","w1":"#143640","w2":"#071114","acc":"#66f0bb"},{"id":"liquid","name":"Liquid","group":"From Future Hub","wall":"spheres","bg":"#0c0e16","w1":"#2a3147","w2":"#0a0c13","acc":"#6aaeff"},{"id":"neon","name":"Neon Circuit","group":"From Future Hub","wall":"neon","bg":"#120809","w1":"#331315","w2":"#100708","acc":"#ff6650"}],"walls":[{"id":"velvet","name":"Velvet"},{"id":"obsidian","name":"Obsidian"},{"id":"glacier","name":"Glacier"},{"id":"sapphire","name":"Sapphire"},{"id":"emerald","name":"Emerald"},{"id":"oxblood","name":"Oxblood"},{"id":"rosequartz","name":"Rose Quartz"},{"id":"moonlight","name":"Moonlight"},{"id":"dunes","name":"Desert Dusk"},{"id":"aurora","name":"Aurora"},{"id":"deepsea","name":"Deep Sea"},{"id":"carbon","name":"Carbon"},{"id":"goldwaves","name":"Gold Waves"},{"id":"spheres","name":"Spheres"},{"id":"neon","name":"Neon Circuit"}],"pages":[{"id":"home","name":"Home","pic":1,"fresh":0},{"id":"appearance","name":"Appearance","pic":2,"fresh":0},{"id":"player","name":"Player","pic":3,"fresh":0},{"id":"camera","name":"Camera","pic":4,"fresh":0},{"id":"world","name":"World","pic":5,"fresh":0},{"id":"screen","name":"Screen","pic":6,"fresh":0},{"id":"controls","name":"Controls","pic":7,"fresh":0},{"id":"farm","name":"Farm","pic":8,"fresh":1},{"id":"vehicle","name":"Vehicle","pic":9,"fresh":0},{"id":"speed","name":"Performance","pic":10,"fresh":0},{"id":"settings","name":"Settings","pic":11,"fresh":0}],"features":[{"id":"alloff","page":"home","name":"Everything off","does":"Stops every function and gives the game back. Your settings, look, Anti-AFK and the car buttons stay.","opts":["key|Key|BackSlash"],"fixed":true},{"id":"favourites","page":"home","name":"Favourites","does":"Functions you marked with the star. They work here just like on their own page.","opts":[],"fixed":true},{"id":"profiles","page":"home","name":"Settings for each game","does":"Each game remembers its own switches and values. A new game starts with what you have now. Your look, keys and favourites are the same everywhere.","opts":[],"on":true},{"id":"slots","page":"appearance","name":"My slots","does":"They keep the look only. Everything else saves by itself.","key":"]","opts":["slots|Slots|5"],"fixed":true},{"id":"theme","page":"appearance","name":"Themes","does":"Point to preview, click to keep.","opts":["gallery|Theme|themes|obsidian"],"fixed":true},{"id":"wallpaper","page":"appearance","name":"Wallpaper","does":"Goes with any theme.","opts":["gallery|Picture|walls|auto","slider|Strength|0|100|100|%","slider|Darken|0|90|15|%","slider|Zoom|100|200|100|%","choice|Motion|Still,Slow drift"],"fixed":true},{"id":"photo","page":"appearance","name":"Your own photo","does":"From your computer, a link or a Roblox image ID.","opts":["upload|Photo|image","link|Address|image"],"fixed":true},{"id":"glass","page":"appearance","name":"Liquid glass","does":"Turn it off for a flat look. Frosted blurs the game behind the menu.","opts":["choice|Style|Clear,Frosted,Dark","slider|Edge light|0|100|60|%","slider|Shine|0|100|40|%","slider|Follows mouse|0|100|70|%"],"on":true},{"id":"opacity","page":"appearance","name":"Window opacity","does":"0 keeps only the text and buttons.","opts":["slider|Opacity|0|100|86|%"],"fixed":true},{"id":"autocolor","page":"appearance","name":"Theme from picture","does":"Builds every colour from your wallpaper.","opts":["choice|Mood|Soft,Strong"]},{"id":"readable","page":"appearance","name":"Readable text","does":"Darkens bright pictures behind the text.","opts":["choice|Amount|Normal,Extra"],"on":true},{"id":"size","page":"appearance","name":"Size and spacing","does":"Menu, text and rows. The button next to the page name hides the left side.","opts":["slider|Menu size|70|120|100|%","slider|Text size|85|125|100|%","slider|Row spacing|2|18|7|px","choice|Sidebar|Full,Icons only,Hidden"],"fixed":true},{"id":"shape","page":"appearance","name":"Shape and shadow","does":"Corners and how much the window floats.","opts":["slider|Round corners|0|32|18|px","slider|Shadow|0|100|60|%"],"fixed":true},{"id":"font","page":"appearance","name":"Font","does":"For the whole menu.","opts":["choice|Font|Inter,Nunito,Montserrat"],"fixed":true},{"id":"anim","page":"appearance","name":"Opening and pill","does":"How the menu opens. Drag the pill anywhere, or hide it and use Right Shift.","opts":["choice|Style|Grow from pill,Zoom,Slide,Fade","slider|Time|0.1|1|0.4|s","choice|Pill shows|Name,Clock,FPS,Hidden"],"on":true},{"id":"speed","page":"player","name":"Walk speed","section":"Move","does":"Walk and run faster. Try another method if a game locks your speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Speed|16|200|40|","choice|Method|Normal,CFrame,Velocity"]},{"id":"jump","page":"player","name":"Jump","section":"Move","does":"Jump higher. With Air jumps you can jump again while you fall. Velocity is for games that lock your jump.","opts":["key|Key|J","choice|Key mode|Press,Hold","slider|Height|7|100|20|","choice|Air jumps|Off,On","choice|Method|Normal,Velocity"]},{"id":"fly","page":"player","name":"Fly","section":"Move","does":"Look where you want to go. W A S D to move, Space for up, Q for down, Shift for faster. Try another method if a game stops you.","opts":["key|Key|F","choice|Key mode|Press,Hold","slider|Speed|10|200|50|","choice|Style|Normal,Superhero","choice|Method|Normal,Velocity,CFrame"]},{"id":"airwalk","page":"player","name":"Air walk","section":"Move","does":"Walk on air at the height you are. Jump to go a step higher, hold Q to go lower.","opts":["key|Key|X","choice|Key mode|Press,Hold"]},{"id":"noclip","page":"player","name":"Walk through walls","section":"Move","does":"Walls don't stop you, floors still do. CFrame steps through the wall, for games that keep making you solid.","opts":["key|Key|N","choice|Key mode|Press,Hold","choice|Method|Normal,CFrame"]},{"id":"water","page":"player","name":"Walk on water","section":"Move","does":"Water holds you like solid ground.","opts":["key|Key|H","choice|Key mode|Press,Hold"]},{"id":"clicktp","page":"player","name":"Click teleport","section":"Teleport and use","does":"Hold the key and click where you want to be.","opts":["key|Key|T","choice|Key mode|Hold,Press"]},{"id":"back","page":"player","name":"Back to where you died","section":"Teleport and use","does":"Takes you back to where you last stood before you died.","opts":["key|Key|Y","choice|When|I press the key,By itself"]},{"id":"instant","page":"player","name":"Instant interact","section":"Teleport and use","does":"Doors, pick-ups and other E buttons work right away, without holding. Not in games that check it.","opts":[]},{"id":"antivoid","page":"player","name":"Anti-void","section":"Protection","does":"Catches you when you fall off the map. Safe spot puts you back, Bounce throws you up again.","opts":["choice|When you fall|Safe spot,Bounce"]},{"id":"nofall","page":"player","name":"No fall damage","section":"Protection","does":"Slows you down just before you land. Works in games that look at your landing speed.","opts":[]},{"id":"shield","page":"player","name":"Kill-part shield","section":"Protection","does":"Lava, spikes and other parts that kill can't touch you. It finds them by name, so it can miss some.","opts":[]},{"id":"antifling","page":"player","name":"Anti-fling","section":"Protection","does":"Other players can't push or fling you.","opts":[]},{"id":"antiragdoll","page":"player","name":"Anti-ragdoll","section":"Protection","does":"You stay on your feet when something tries to knock you over.","opts":[]},{"id":"fov","page":"camera","name":"Field of view","does":"See more of the game around you, or less.","opts":["slider|Angle|40|120|90|°"]},{"id":"zoom","page":"camera","name":"Zoom key","does":"Look closer with a key.","opts":["key|Key|Z","choice|Key mode|Hold,Press","slider|Strength|2|10|4|x"]},{"id":"freecam","page":"camera","name":"Free camera","does":"Fly the camera while you stay where you are. Mouse to look, W A S D to move, Q and E for down and up, Shift for faster.","opts":["key|Key|G","choice|Key mode|Press,Hold","choice|Style|Fly,Circle me","slider|Speed|1|100|30|","slider|Smoothness|0|100|50|%","slider|Tilt|-45|45|0|°"]},{"id":"view","page":"camera","name":"First or third person","does":"Pick your view, also in games that lock it. Some games use their own camera and won't change.","opts":["choice|View|First,Third,Shoulder","slider|Distance|4|30|12|"]},{"id":"zoomout","page":"camera","name":"Zoom out further","does":"Scroll out much further than the game allows.","opts":["slider|Limit|100|1000|400|"]},{"id":"bright","page":"world","name":"Full bright","does":"See clearly at night and in dark places.","opts":["slider|Strength|20|100|70|%"]},{"id":"time","page":"world","name":"Time of day","does":"Pick the hour you see, only on your screen.","opts":["slider|Hour|0|24|14|h","choice|Time|Stand still,Slowly moving"]},{"id":"haze","page":"world","name":"Fog","does":"0 takes the fog away. More adds it.","opts":["slider|Amount|0|100|0|%"]},{"id":"weather","page":"world","name":"Hide rain and snow","does":"Turns off weather that blocks your view.","opts":[]},{"id":"look","page":"world","name":"Colour look","does":"Changes the mood of the whole picture.","opts":["choice|Look|Warm,Cold,Vivid,Film,Black and white","slider|Strength|10|100|70|%"]},{"id":"crosshair","page":"screen","name":"Crosshair","does":"Your own marker in the middle of the screen.","opts":["preview|Preview|crosshair","choice|Shape|Cross,Dot,Circle","slider|Size|4|40|14|","choice|Colour|White,Green,Red,Theme"]},{"id":"stats","page":"screen","name":"FPS, ping and speed","does":"A small bar. Drag it anywhere while Zeko is open.","opts":["choice|Show|All,FPS and ping,FPS","choice|Speed in|mph,km/h,studs"]},{"id":"keysview","page":"screen","name":"Key display","does":"Shows the keys you press, useful in videos. Drag it anywhere while Zeko is open.","opts":["choice|Show|Keys and mouse,Keys","slider|Size|60|160|100|%"]},{"id":"shiftlock","page":"controls","name":"Shift lock","section":"Mouse and walking","does":"Locks the mouse and turns you with the camera, also in games without it.","opts":["key|Key|V","choice|Key mode|Press,Hold"]},{"id":"autowalk","page":"controls","name":"Auto walk","section":"Mouse and walking","does":"Keeps you walking where you look. A and D steer, W or S stops it.","opts":["key|Key|U"]},{"id":"autoclick","page":"controls","name":"Auto clicker","section":"Mouse and walking","does":"Clicks where your mouse is. It waits while Zeko, a Roblox menu or a Robux window is open.","opts":["key|Key|K","choice|Key mode|Press,Hold","slider|Clicks a second|1|30|10|"]},{"id":"sensitivity","page":"controls","name":"Mouse speed","section":"Mouse and walking","does":"Each game remembers its own speed.","opts":["slider|Speed|10|300|100|%"]},{"id":"macros","page":"controls","name":"Macros","section":"Macros","does":"Do something once, give it a name, and Zeko does it again: walking, flying, driving, keys and clicks. If it gets stuck it finds a way out and remembers that place. Each game keeps its own macros. Repeat 0 goes on until you stop it.","opts":["key|Key|P","macros|Macros|macros","slider|Repeat|0|200|1|x","slider|Wait between|0|60|0|s","slider|Faster|0.5|3|1|x","choice|Way back|Walk,Teleport","choice|When you move|Pause,Stop","choice|Turn the camera|On,Off"]},{"id":"macrorec","page":"controls","name":"Record a macro","section":"Macros","does":"This key starts and stops the recording while Macros is on. What you type is never kept.","opts":["key|Key|Comma"],"fixed":true},{"id":"farm","page":"farm","name":"Farm","does":"Collect something once and it is saved here, or let Zeko find things by itself. Then it collects them for you, stays away from shops, jobs and races, and closes a game window that opens. Each game keeps its own list. Farming can get you banned in games that check for it.","opts":["key|Key|C","farm|Things|things","choice|How to move|Auto,Walk,Fly,Instant","slider|Speed|20|250|90|","choice|Save what I collect|On,Off"],"tag":"New"},{"id":"carfly","page":"vehicle","name":"Car fly","group":"Fly","short":"Fly","does":"W A S D to fly, E for up, Q for down, Shift for faster. Hold the right mouse button to steer with the mouse. Stopping it glides you down.","opts":["key|Key|Y","choice|Key mode|Press,Hold","slider|Speed|10|1000|150|","slider|Faster with Shift|1.5|5|2|x","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Climb speed|10|100|50|%","slider|Smoothness|1|10|5|","slider|Lean in turns|0|45|20|°","choice|Tilt when climbing|On,Off","choice|Through walls|Off,On"]},{"id":"roadster","page":"vehicle","name":"Roadster","group":"Fly","short":"Roadster","does":"A flying car that follows the ground and keeps its height. W A S D, E for up, Q for down, Shift for thrust. Hold the right mouse button to steer with the mouse.","opts":["key|Key|Semicolon","choice|Key mode|Press,Hold","slider|Speed|40|1000|160|","slider|Thrust with Shift|120|500|220|%","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Smoothness|1|10|5|","slider|Lean in turns|0|60|28|°","slider|Start height|0|80|0|","choice|Hold height|On,Off","choice|Float|On,Off","choice|Through walls|Off,On"]},{"id":"cartrick","page":"vehicle","name":"Car tricks","group":"Fly","short":"Tricks","does":"A roll while you fly. Hold W for a front flip, S for a back flip, A or D to pick the side.","opts":["key|Key|K"]},{"id":"donut","page":"vehicle","name":"Donut","group":"Show","short":"Donut","does":"Spins in tight circles on one spot. A or D picks the side, W and S move the circle.","opts":["key|Key|G","choice|Key mode|Press,Hold","slider|Spin speed|120|720|330|°","slider|Circle size|0|25|7|"]},{"id":"wheelie","page":"vehicle","name":"Wheelie","group":"Show","short":"Wheelie","does":"Drives on the back wheels. W A S D as always.","opts":["key|Key|Quote","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|How high|12|60|30|°"]},{"id":"twowheels","page":"vehicle","name":"Two wheels","group":"Show","short":"Two wheels","does":"Drives on one side. Hold A or D when you start to pick the side.","opts":["key|Key|LeftBracket","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|Lean|15|55|36|°"]},{"id":"carhop","page":"vehicle","name":"Hop and flip","group":"Show","short":"Hop","does":"Jumps off the road, flips and lands on its wheels. Front flip, S for a back flip, A or D for a roll.","opts":["key|Key|K","slider|Height|6|60|14|","choice|Trick|By your keys,Front flip,Back flip,Roll,Only hop"]},{"id":"corkscrew","page":"vehicle","name":"Corkscrew","group":"Show","short":"Corkscrew","does":"A big jump that turns and rolls at the same time. A or D picks the side.","opts":["key|Key|Backquote","slider|Height|12|80|22|","slider|Rolls|1|3|1|"]},{"id":"cardance","page":"vehicle","name":"Car dance","group":"Show","short":"Dance","does":"Bounces and rocks to a beat, like a lowrider. You can drive slowly too.","opts":["key|Key|Minus","choice|Key mode|Press,Hold","slider|Beats a minute|60|180|110|"]},{"id":"carboost","page":"vehicle","name":"Boost","group":"Drive","short":"Boost","does":"Hold the gas and the car keeps getting faster, up to your top speed. In the air you fly faster.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Top speed|50|1500|450|","slider|Acceleration|10|400|70|"]},{"id":"carnitro","page":"vehicle","name":"Nitro","group":"Drive","short":"Nitro","does":"A burst of speed while you hold the button. Together with Boost it goes over your top speed.","opts":["key|Key|LeftShift","choice|Key mode|Hold,Press","slider|Power|120|400|200|%"]},{"id":"speedhold","page":"vehicle","name":"Cruise","group":"Drive","short":"Cruise","does":"Keeps the speed you have. W takes it faster, S or Space stops it.","opts":["key|Key|Equals"]},{"id":"carbrake","page":"vehicle","name":"Strong brakes","group":"Drive","short":"Brakes","does":"Stops the car fast, also in the air. It can help when you reverse too.","opts":["key|Key|Space","choice|Key mode|Hold,Press","choice|When you reverse|Off,On"]},{"id":"carsharp","page":"vehicle","name":"Sharp turns","group":"Drive","short":"Sharp turns","does":"Turns tighter and slides less wide.","opts":["slider|Strength|10|100|50|%","slider|Softness|1|10|5|"]},{"id":"carcorner","page":"vehicle","name":"Corner brake","group":"Drive","short":"Corner brake","does":"Slows down when you take a tight turn too fast.","opts":["slider|Corner speed|40|400|120|"]},{"id":"cargrip","page":"vehicle","name":"Better handling","group":"Drive","short":"Handling","does":"Grip stops sideways sliding, Steering help stops spin-outs, Stability stops rolling and bouncing.","opts":["choice|Grip|On,Off","choice|Steering help|On,Off","choice|Stability|On,Off"]},{"id":"autopilot","page":"vehicle","name":"Autopilot","group":"Autopilot","short":"Autopilot","does":"Drives your route. 0 means no limit.","opts":["key|Key|P","routes|Routes|routes","choice|Speed|As recorded,Fixed","slider|Faster|0.5|4|1|x","slider|Fixed speed|20|1000|150|","slider|Speed limit|0|1000|0|","choice|At the end|Stop,Loop,Back and forth","choice|Way back|Drive,Teleport","choice|Direction|Forward,Backward","slider|Wait at the end|0|60|0|s","slider|Loops|0|200|0|","slider|Minutes|0|240|0|","choice|When you drive|Stop,Pause,Ignore","slider|Carry on after|1|10|2|s","choice|Through walls|On,Off","choice|Route line|Off,On"]},{"id":"carrec","page":"vehicle","name":"Record a route","group":"Autopilot","short":"Record","does":"Click, drive, and click again to save.","opts":["key|Key|Comma"]},{"id":"carmark","page":"vehicle","name":"Stops on the route","group":"Autopilot","short":"Mark a stop","does":"Mark a place while you record. The autopilot stops there and can press the nearest E button.","opts":["key|Key|Period","slider|Stop for|0|30|3|s","choice|Press E|On,Off","slider|Reach|5|60|20|"]},{"id":"carwalls","page":"vehicle","name":"Drive through walls","group":"Help","short":"Walls","does":"Walls and buildings let the car through, the road stays solid.","opts":["key|Key|J","choice|Key mode|Press,Hold"]},{"id":"unstuck","page":"vehicle","name":"Unstuck","group":"Help","short":"Unstuck","does":"Lifts the car a little and sets it level. Stuck inside something? It comes out on top.","opts":["key|Key|U","choice|When upside down|Only the button,By itself"]},{"id":"seatlock","page":"vehicle","name":"Seat lock","group":"Help","short":"Seat lock","does":"The jump key can't throw you out of the car. The game's own exit still works.","opts":[]},{"id":"cardock","page":"vehicle","name":"Car buttons","group":"On the screen","short":"Car buttons","does":"Sit in a car and a Start flying button comes up. Click it and the other buttons follow. Open the lock on the bar, then click a button to change its key, its size or what it does.","opts":["slider|Size|60|160|100|%"],"on":true},{"id":"cardash","page":"vehicle","name":"Speed display","group":"On the screen","short":"Speed","does":"Speed, gear, height and what is running. Drag it while the menu is open.","opts":["choice|Speed in|mph,km/h,studs"]},{"id":"fpscap","page":"speed","name":"FPS limit","does":"Lower means less heat and a longer battery. Your screen may not show more than 60 or 120.","opts":["slider|Limit|30|240|120|"]},{"id":"background","page":"speed","name":"Rest in the background","does":"Lowers the FPS while you use another app, so the computer stays cool.","opts":["slider|FPS|5|60|15|"]},{"id":"presets","page":"speed","name":"Fewer effects","does":"Turns off shadows, blur, glow and waves. Strong hides particles and trails too. It doesn't give more FPS in every game.","opts":["choice|Level|Light,Strong"]},{"id":"afk","page":"settings","name":"Anti-AFK","does":"Roblox kicks you after about 20 minutes of standing still. This stops that.","opts":[]}]}]==])
-for _, g in D.games do if g.game == game.GameId then -- a page only this game has, right under Home
+local D = Http:JSONDecode([==[{"version":"1.17","sprite":"1.17-1fa18318","logo":12,"games":[{"game":1202096104,"page":{"id":"drivingempire","name":"Driving Empire","fresh":1,"pic":52},"features":[{"id":"delivery","page":"drivingempire","name":"Deliveries","does":"Delivers again and again with teleports. Hard pays more, but outlaws can rob you. Trailer carries more boxes. The game can ban you for this.","opts":["key|Key|G","delivery|Start|start","choice|Mode|Easy,Hard","choice|Trailer|Off,On"],"tag":"New"}]}],"cell":76,"across":13,"icon":{"carfly":13,"roadster":14,"cartrick":15,"donut":16,"wheelie":17,"twowheels":18,"carhop":19,"corkscrew":20,"cardance":21,"carboost":22,"carnitro":23,"speedhold":24,"carbrake":25,"carsharp":26,"carcorner":27,"cargrip":28,"autopilot":29,"carrec":30,"carmark":31,"carwalls":32,"unstuck":33,"seatlock":34,"cardock":35,"cardash":36,"carshow":37,"panel":38,"star":39,"starred":40,"minus":41,"grow":42,"shrink":43,"down":44,"lock":45,"unlock":46,"plus":47,"close":48,"record":49,"play":50,"stop":51,"drivingempire":52},"themes":[{"id":"zeko","name":"Zeko Velvet","group":"Rich","wall":"velvet","bg":"#1e151d","w1":"#3e2c3a","w2":"#1c131b","acc":"#ff7566"},{"id":"oxblood","name":"Oxblood","group":"Rich","wall":"oxblood","bg":"#160a0c","w1":"#381418","w2":"#14080a","acc":"#ff7a6c"},{"id":"emerald","name":"Emerald","group":"Rich","wall":"emerald","bg":"#0a1713","w1":"#17382e","w2":"#091511","acc":"#e9d290"},{"id":"rose","name":"Rose Quartz","group":"Rich","wall":"rosequartz","bg":"#1f141a","w1":"#4a2c39","w2":"#1c1117","acc":"#ffb6c6"},{"id":"dusk","name":"Desert Dusk","group":"Rich","wall":"dunes","bg":"#1e1216","w1":"#48262a","w2":"#1a0f13","acc":"#ffb57d"},{"id":"black","name":"OLED Black","group":"Black","wall":"none","bg":"#000000","w1":"#000000","w2":"#000000","acc":"#f2f3f5","line":true,"set":{"opacity.0":100,"glass":false}},{"id":"obsidian","name":"Obsidian","group":"Black","wall":"obsidian","bg":"#0b0c0e","w1":"#24272c","w2":"#0a0b0d","acc":"#d3dce7"},{"id":"carbon","name":"Carbon","group":"Black","wall":"carbon","bg":"#0d0e10","w1":"#25272b","w2":"#0c0d0f","acc":"#ff7a4a"},{"id":"blackgold","name":"Black Gold","group":"Black","wall":"goldwaves","bg":"#0d0a05","w1":"#2b2110","w2":"#0b0804","acc":"#f2cb68"},{"id":"glacier","name":"Glacier","group":"Cool","wall":"glacier","bg":"#0a151d","w1":"#1a3a4b","w2":"#09131a","acc":"#a5e6fb"},{"id":"sapphire","name":"Sapphire","group":"Cool","wall":"sapphire","bg":"#0a0e20","w1":"#1a2658","w2":"#090c1c","acc":"#98baff"},{"id":"moonlight","name":"Moonlight","group":"Cool","wall":"moonlight","bg":"#0d131c","w1":"#24344a","w2":"#0b1018","acc":"#c6daf4"},{"id":"deepsea","name":"Deep Sea","group":"Cool","wall":"deepsea","bg":"#07161b","w1":"#103a46","w2":"#061318","acc":"#76e6d9"},{"id":"aurora","name":"Aurora","group":"Cool","wall":"aurora","bg":"#081418","w1":"#143640","w2":"#071114","acc":"#66f0bb"},{"id":"liquid","name":"Liquid","group":"From Future Hub","wall":"spheres","bg":"#0c0e16","w1":"#2a3147","w2":"#0a0c13","acc":"#6aaeff"},{"id":"neon","name":"Neon Circuit","group":"From Future Hub","wall":"neon","bg":"#120809","w1":"#331315","w2":"#100708","acc":"#ff6650"}],"walls":[{"id":"velvet","name":"Velvet"},{"id":"obsidian","name":"Obsidian"},{"id":"glacier","name":"Glacier"},{"id":"sapphire","name":"Sapphire"},{"id":"emerald","name":"Emerald"},{"id":"oxblood","name":"Oxblood"},{"id":"rosequartz","name":"Rose Quartz"},{"id":"moonlight","name":"Moonlight"},{"id":"dunes","name":"Desert Dusk"},{"id":"aurora","name":"Aurora"},{"id":"deepsea","name":"Deep Sea"},{"id":"carbon","name":"Carbon"},{"id":"goldwaves","name":"Gold Waves"},{"id":"spheres","name":"Spheres"},{"id":"neon","name":"Neon Circuit"}],"pages":[{"id":"home","name":"Home","pic":1,"fresh":0},{"id":"appearance","name":"Appearance","pic":2,"fresh":0},{"id":"player","name":"Player","pic":3,"fresh":0},{"id":"camera","name":"Camera","pic":4,"fresh":0},{"id":"world","name":"World","pic":5,"fresh":0},{"id":"screen","name":"Screen","pic":6,"fresh":0},{"id":"controls","name":"Controls","pic":7,"fresh":0},{"id":"farm","name":"Farm","pic":8,"fresh":1},{"id":"vehicle","name":"Vehicle","pic":9,"fresh":0},{"id":"speed","name":"Performance","pic":10,"fresh":0},{"id":"settings","name":"Settings","pic":11,"fresh":0}],"features":[{"id":"alloff","page":"home","name":"Everything off","does":"Stops every function. Your settings stay.","opts":["key|Key|BackSlash"],"fixed":true},{"id":"favourites","page":"home","name":"Favourites","does":"Functions you marked with the star.","opts":[],"fixed":true},{"id":"profiles","page":"home","name":"Settings for each game","does":"Each game keeps its own switches and values. Look, keys and favourites are the same everywhere.","opts":[],"on":true},{"id":"slots","page":"appearance","name":"My slots","does":"They keep the look only. Everything else saves by itself.","key":"]","opts":["slots|Slots|5"],"fixed":true},{"id":"theme","page":"appearance","name":"Themes","does":"Point to preview, click to keep.","opts":["gallery|Theme|themes|obsidian"],"fixed":true},{"id":"wallpaper","page":"appearance","name":"Wallpaper","does":"Goes with any theme.","opts":["gallery|Picture|walls|auto","slider|Strength|0|100|100|%","slider|Darken|0|90|15|%","slider|Zoom|100|200|100|%","choice|Motion|Still,Slow drift"],"fixed":true},{"id":"photo","page":"appearance","name":"Your own photo","does":"From your computer, a link or a Roblox image ID.","opts":["upload|Photo|image","link|Address|image"],"fixed":true},{"id":"glass","page":"appearance","name":"Liquid glass","does":"Turn it off for a flat look. Frosted blurs the game behind the menu.","opts":["choice|Style|Clear,Frosted,Dark","slider|Edge light|0|100|60|%","slider|Shine|0|100|40|%","slider|Follows mouse|0|100|70|%"],"on":true},{"id":"opacity","page":"appearance","name":"Window opacity","does":"0 keeps only the text and buttons.","opts":["slider|Opacity|0|100|86|%"],"fixed":true},{"id":"autocolor","page":"appearance","name":"Theme from picture","does":"Builds every colour from your wallpaper.","opts":["choice|Mood|Soft,Strong"]},{"id":"readable","page":"appearance","name":"Readable text","does":"Darkens bright pictures behind the text.","opts":["choice|Amount|Normal,Extra"],"on":true},{"id":"size","page":"appearance","name":"Size and spacing","does":"The button next to the page name hides the left side.","opts":["slider|Menu size|70|120|100|%","slider|Text size|85|125|100|%","slider|Row spacing|2|18|7|px","choice|Sidebar|Full,Icons only,Hidden"],"fixed":true},{"id":"shape","page":"appearance","name":"Shape and shadow","does":"Corners and how much the window floats.","opts":["slider|Round corners|0|32|18|px","slider|Shadow|0|100|60|%"],"fixed":true},{"id":"font","page":"appearance","name":"Font","does":"For the whole menu.","opts":["choice|Font|Inter,Nunito,Montserrat"],"fixed":true},{"id":"anim","page":"appearance","name":"Opening and pill","does":"How the menu opens. Drag the pill anywhere, or hide it and use Right Shift.","opts":["choice|Style|Grow from pill,Zoom,Slide,Fade","slider|Time|0.1|1|0.4|s","choice|Pill shows|Name,Clock,FPS,Hidden"],"on":true},{"id":"speed","page":"player","name":"Walk speed","section":"Move","does":"Walk and run faster. Try another method if a game locks your speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Speed|16|200|40|","choice|Method|Normal,CFrame,Velocity"]},{"id":"jump","page":"player","name":"Jump","section":"Move","does":"Air jumps let you jump again while you fall. Velocity is for games that lock your jump.","opts":["key|Key|J","choice|Key mode|Press,Hold","slider|Height|7|100|20|","choice|Air jumps|Off,On","choice|Method|Normal,Velocity"]},{"id":"fly","page":"player","name":"Fly","section":"Move","does":"W A S D, Space up, Q down, Shift faster. Try another method if a game stops you.","opts":["key|Key|F","choice|Key mode|Press,Hold","slider|Speed|10|200|50|","choice|Style|Normal,Superhero","choice|Method|Normal,Velocity,CFrame"]},{"id":"airwalk","page":"player","name":"Air walk","section":"Move","does":"Walk on air at the height you are. Jump to go a step higher, hold Q to go lower.","opts":["key|Key|X","choice|Key mode|Press,Hold"]},{"id":"noclip","page":"player","name":"Walk through walls","section":"Move","does":"Floors still hold you. CFrame is for games that keep making you solid.","opts":["key|Key|N","choice|Key mode|Press,Hold","choice|Method|Normal,CFrame"]},{"id":"water","page":"player","name":"Walk on water","section":"Move","does":"Water holds you like solid ground.","opts":["key|Key|H","choice|Key mode|Press,Hold"]},{"id":"clicktp","page":"player","name":"Click teleport","section":"Teleport and use","does":"Hold the key and click where you want to be.","opts":["key|Key|T","choice|Key mode|Hold,Press"]},{"id":"back","page":"player","name":"Back to where you died","section":"Teleport and use","does":"Takes you back to where you last stood before you died.","opts":["key|Key|Y","choice|When|I press the key,By itself"]},{"id":"instant","page":"player","name":"Instant interact","section":"Teleport and use","does":"E buttons work right away, without holding. Not in games that check it.","opts":[]},{"id":"antivoid","page":"player","name":"Anti-void","section":"Protection","does":"Catches you when you fall off the map. Safe spot puts you back, Bounce throws you up again.","opts":["choice|When you fall|Safe spot,Bounce"]},{"id":"nofall","page":"player","name":"No fall damage","section":"Protection","does":"Slows you down just before you land. Works in games that look at your landing speed.","opts":[]},{"id":"shield","page":"player","name":"Kill-part shield","section":"Protection","does":"Lava, spikes and other deadly parts can't touch you. It can miss some.","opts":[]},{"id":"antifling","page":"player","name":"Anti-fling","section":"Protection","does":"Other players can't push or fling you.","opts":[]},{"id":"antiragdoll","page":"player","name":"Anti-ragdoll","section":"Protection","does":"You stay on your feet when something tries to knock you over.","opts":[]},{"id":"fov","page":"camera","name":"Field of view","does":"See more of the game around you, or less.","opts":["slider|Angle|40|120|90|°"]},{"id":"zoom","page":"camera","name":"Zoom key","does":"Look closer with a key.","opts":["key|Key|Z","choice|Key mode|Hold,Press","slider|Strength|2|10|4|x"]},{"id":"freecam","page":"camera","name":"Free camera","does":"You stay where you are. Mouse to look, W A S D to move, Q and E down and up, Shift faster.","opts":["key|Key|G","choice|Key mode|Press,Hold","choice|Style|Fly,Circle me","slider|Speed|1|100|30|","slider|Smoothness|0|100|50|%","slider|Tilt|-45|45|0|°"]},{"id":"view","page":"camera","name":"First or third person","does":"Pick your view, also in games that lock it. Some games use their own camera and won't change.","opts":["choice|View|First,Third,Shoulder","slider|Distance|4|30|12|"]},{"id":"zoomout","page":"camera","name":"Zoom out further","does":"Scroll out much further than the game allows.","opts":["slider|Limit|100|1000|400|"]},{"id":"bright","page":"world","name":"Full bright","does":"See clearly at night and in dark places.","opts":["slider|Strength|20|100|70|%"]},{"id":"time","page":"world","name":"Time of day","does":"Pick the hour you see, only on your screen.","opts":["slider|Hour|0|24|14|h","choice|Time|Stand still,Slowly moving"]},{"id":"haze","page":"world","name":"Fog","does":"0 takes the fog away. More adds it.","opts":["slider|Amount|0|100|0|%"]},{"id":"weather","page":"world","name":"Hide rain and snow","does":"Turns off weather that blocks your view.","opts":[]},{"id":"look","page":"world","name":"Colour look","does":"Changes the mood of the whole picture.","opts":["choice|Look|Warm,Cold,Vivid,Film,Black and white","slider|Strength|10|100|70|%"]},{"id":"crosshair","page":"screen","name":"Crosshair","does":"Your own marker in the middle of the screen.","opts":["preview|Preview|crosshair","choice|Shape|Cross,Dot,Circle","slider|Size|4|40|14|","choice|Colour|White,Green,Red,Theme"]},{"id":"stats","page":"screen","name":"FPS, ping and speed","does":"A small bar. Drag it anywhere while Zeko is open.","opts":["choice|Show|All,FPS and ping,FPS","choice|Speed in|mph,km/h,studs"]},{"id":"keysview","page":"screen","name":"Key display","does":"Shows the keys you press, useful in videos. Drag it anywhere while Zeko is open.","opts":["choice|Show|Keys and mouse,Keys","slider|Size|60|160|100|%"]},{"id":"shiftlock","page":"controls","name":"Shift lock","section":"Mouse and walking","does":"Locks the mouse and turns you with the camera, also in games without it.","opts":["key|Key|V","choice|Key mode|Press,Hold"]},{"id":"autowalk","page":"controls","name":"Auto walk","section":"Mouse and walking","does":"Keeps you walking where you look. A and D steer, W or S stops it.","opts":["key|Key|U"]},{"id":"autoclick","page":"controls","name":"Auto clicker","section":"Mouse and walking","does":"Clicks where your mouse is. Waits while a menu is open.","opts":["key|Key|K","choice|Key mode|Press,Hold","slider|Clicks a second|1|30|10|"]},{"id":"sensitivity","page":"controls","name":"Mouse speed","section":"Mouse and walking","does":"Each game remembers its own speed.","opts":["slider|Speed|10|300|100|%"]},{"id":"macros","page":"controls","name":"Macros","section":"Macros","does":"Do something once and Zeko repeats it. Each game keeps its own. Repeat 0 goes on until you stop it.","opts":["key|Key|P","macros|Macros|macros","slider|Repeat|0|200|1|x","slider|Wait between|0|60|0|s","slider|Faster|0.5|3|1|x","choice|Way back|Walk,Teleport","choice|When you move|Pause,Stop","choice|Turn the camera|On,Off"]},{"id":"macrorec","page":"controls","name":"Record a macro","section":"Macros","does":"The key starts and stops recording. What you type is never kept.","opts":["key|Key|Comma"],"fixed":true},{"id":"farm","page":"farm","name":"Farm","does":"Collect something once to save it, or let Zeko find things. Games that check for farming can ban you.","opts":["key|Key|C","farm|Things|things","choice|How to move|Auto,Walk,Fly,Instant","slider|Speed|20|250|90|","choice|Save what I collect|On,Off"],"tag":"New"},{"id":"carfly","page":"vehicle","name":"Car fly","group":"Fly","short":"Fly","does":"W A S D, E up, Q down, Shift faster. Hold the right mouse button to steer.","opts":["key|Key|Y","choice|Key mode|Press,Hold","slider|Speed|10|1000|150|","slider|Faster with Shift|1.5|5|2|x","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Climb speed|10|100|50|%","slider|Smoothness|1|10|5|","slider|Lean in turns|0|45|20|°","choice|Tilt when climbing|On,Off","choice|Through walls|Off,On"]},{"id":"roadster","page":"vehicle","name":"Roadster","group":"Fly","short":"Roadster","does":"Hovers over the ground. W A S D, E up, Q down, Shift for thrust. Hold the right mouse button to steer.","opts":["key|Key|Semicolon","choice|Key mode|Press,Hold","slider|Speed|40|1000|160|","slider|Thrust with Shift|120|500|220|%","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Smoothness|1|10|5|","slider|Lean in turns|0|60|28|°","slider|Start height|0|80|0|","choice|Hold height|On,Off","choice|Float|On,Off","choice|Through walls|Off,On"]},{"id":"cartrick","page":"vehicle","name":"Car tricks","group":"Fly","short":"Tricks","does":"A roll while you fly. Hold W for a front flip, S for a back flip, A or D to pick the side.","opts":["key|Key|K"]},{"id":"donut","page":"vehicle","name":"Donut","group":"Show","short":"Donut","does":"Spins in tight circles on one spot. A or D picks the side, W and S move the circle.","opts":["key|Key|G","choice|Key mode|Press,Hold","slider|Spin speed|120|720|330|°","slider|Circle size|0|25|7|"]},{"id":"wheelie","page":"vehicle","name":"Wheelie","group":"Show","short":"Wheelie","does":"Drives on the back wheels. W A S D as always.","opts":["key|Key|Quote","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|How high|12|60|30|°"]},{"id":"twowheels","page":"vehicle","name":"Two wheels","group":"Show","short":"Two wheels","does":"Drives on one side. Hold A or D when you start to pick the side.","opts":["key|Key|LeftBracket","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|Lean|15|55|36|°"]},{"id":"carhop","page":"vehicle","name":"Hop and flip","group":"Show","short":"Hop","does":"Jumps off the road, flips and lands on its wheels. Front flip, S for a back flip, A or D for a roll.","opts":["key|Key|K","slider|Height|6|60|14|","choice|Trick|By your keys,Front flip,Back flip,Roll,Only hop"]},{"id":"corkscrew","page":"vehicle","name":"Corkscrew","group":"Show","short":"Corkscrew","does":"A big jump that turns and rolls at the same time. A or D picks the side.","opts":["key|Key|Backquote","slider|Height|12|80|22|","slider|Rolls|1|3|1|"]},{"id":"cardance","page":"vehicle","name":"Car dance","group":"Show","short":"Dance","does":"Bounces and rocks to a beat, like a lowrider. You can drive slowly too.","opts":["key|Key|Minus","choice|Key mode|Press,Hold","slider|Beats a minute|60|180|110|"]},{"id":"carboost","page":"vehicle","name":"Boost","group":"Drive","short":"Boost","does":"Hold the gas and the car keeps getting faster, up to your top speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Top speed|50|1500|450|","slider|Acceleration|10|400|70|"]},{"id":"carnitro","page":"vehicle","name":"Nitro","group":"Drive","short":"Nitro","does":"A burst of speed while you hold the button.","opts":["key|Key|LeftShift","choice|Key mode|Hold,Press","slider|Power|120|400|200|%"]},{"id":"speedhold","page":"vehicle","name":"Cruise","group":"Drive","short":"Cruise","does":"Keeps the speed you have. W takes it faster, S or Space stops it.","opts":["key|Key|Equals"]},{"id":"carbrake","page":"vehicle","name":"Strong brakes","group":"Drive","short":"Brakes","does":"Stops the car fast, also in the air. It can help when you reverse too.","opts":["key|Key|Space","choice|Key mode|Hold,Press","choice|When you reverse|Off,On"]},{"id":"carsharp","page":"vehicle","name":"Sharp turns","group":"Drive","short":"Sharp turns","does":"Turns tighter and slides less wide.","opts":["slider|Strength|10|100|50|%","slider|Softness|1|10|5|"]},{"id":"carcorner","page":"vehicle","name":"Corner brake","group":"Drive","short":"Corner brake","does":"Slows down when you take a tight turn too fast.","opts":["slider|Corner speed|40|400|120|"]},{"id":"cargrip","page":"vehicle","name":"Better handling","group":"Drive","short":"Handling","does":"Grip stops sliding, Steering help stops spin-outs, Stability stops rolling.","opts":["choice|Grip|On,Off","choice|Steering help|On,Off","choice|Stability|On,Off"]},{"id":"autopilot","page":"vehicle","name":"Autopilot","group":"Autopilot","short":"Autopilot","does":"Drives your route. 0 means no limit.","opts":["key|Key|P","routes|Routes|routes","choice|Speed|As recorded,Fixed","slider|Faster|0.5|4|1|x","slider|Fixed speed|20|1000|150|","slider|Speed limit|0|1000|0|","choice|At the end|Stop,Loop,Back and forth","choice|Way back|Drive,Teleport","choice|Direction|Forward,Backward","slider|Wait at the end|0|60|0|s","slider|Loops|0|200|0|","slider|Minutes|0|240|0|","choice|When you drive|Stop,Pause,Ignore","slider|Carry on after|1|10|2|s","choice|Through walls|On,Off","choice|Route line|Off,On"]},{"id":"carrec","page":"vehicle","name":"Record a route","group":"Autopilot","short":"Record","does":"Click, drive, and click again to save.","opts":["key|Key|Comma"]},{"id":"carmark","page":"vehicle","name":"Stops on the route","group":"Autopilot","short":"Mark a stop","does":"Mark a stop while you record. The autopilot can press the nearest E button there.","opts":["key|Key|Period","slider|Stop for|0|30|3|s","choice|Press E|On,Off","slider|Reach|5|60|20|"]},{"id":"carwalls","page":"vehicle","name":"Drive through walls","group":"Help","short":"Walls","does":"Walls and buildings let the car through, the road stays solid.","opts":["key|Key|J","choice|Key mode|Press,Hold"]},{"id":"unstuck","page":"vehicle","name":"Unstuck","group":"Help","short":"Unstuck","does":"Lifts the car and sets it level.","opts":["key|Key|U","choice|When upside down|Only the button,By itself"]},{"id":"seatlock","page":"vehicle","name":"Seat lock","group":"Help","short":"Seat lock","does":"The jump key can't throw you out of the car.","opts":[]},{"id":"cardock","page":"vehicle","name":"Car buttons","group":"On the screen","short":"Car buttons","does":"Buttons on the screen while you sit in a car. Open the lock to change them.","opts":["slider|Size|60|160|100|%"],"on":true},{"id":"cardash","page":"vehicle","name":"Speed display","group":"On the screen","short":"Speed","does":"Speed, gear, height and what is running. Drag it while the menu is open.","opts":["choice|Speed in|mph,km/h,studs"]},{"id":"fpscap","page":"speed","name":"FPS limit","does":"Lower means less heat and a longer battery.","opts":["slider|Limit|30|240|120|"]},{"id":"background","page":"speed","name":"Rest in the background","does":"Lowers the FPS while you use another app.","opts":["slider|FPS|5|60|15|"]},{"id":"presets","page":"speed","name":"Fewer effects","does":"Turns off shadows, blur, glow and waves. Strong hides particles too.","opts":["choice|Level|Light,Strong"]},{"id":"afk","page":"settings","name":"Anti-AFK","does":"Roblox won't kick you for standing still.","opts":[]}]}]==])
+for _, g in D.games do if g.game == game.GameId then
 	for i, p in D.pages do if p.id == "home" then table.insert(D.pages, i + 1, g.page) break end end
 	for _, f in g.features do D.features[#D.features + 1] = f end
 end end
 local genv = getgenv()
 if genv.Zeko then pcall(genv.Zeko.stop) end
-
 local ROOT, alive, conns = "Zeko/", true, {}
 local function on(signal, f) local c = signal:Connect(f) conns[#conns + 1] = c return c end
 for _, d in { "Zeko", "Zeko/walls", "Zeko/photos" } do pcall(makefolder, d) end
 local function has(path) local ok, r = pcall(isfile, path) return ok and r end
-
----------------------------------------------------------------- settings
 local themes, walls, feats, PAGE = {}, {}, {}, {}
 for _, t in D.themes do themes[t.id] = t end
 for _, w in D.walls do walls[w.id] = w end
 for _, f in D.features do
 	feats[f.id] = f
-	if f.page == "appearance" then PAGE[#PAGE + 1] = f.id end -- slots and Start look only touch these
+	if f.page == "appearance" then PAGE[#PAGE + 1] = f.id end
 	f.o = {}
 	for i, text in f.opts do
 		local p = string.split(text, "|")
@@ -39,7 +35,6 @@ for _, f in D.features do
 		f.o[i] = o
 	end
 end
-
 local saveAt, saveNow
 local S = { on = {}, val = {}, slots = { false, false, false, false, false }, at = {}, per = {}, fav = {}, page = "appearance", open = "slots", edit = false }
 do
@@ -47,11 +42,10 @@ do
 	if ok and type(saved) == "table" then for k in S do if type(saved[k]) == type(S[k]) or saved[k] ~= nil and (k == "open" or k == "edit") then S[k] = saved[k] end end S.pos, S.pill = saved.pos, saved.pill end
 	for i = 1, 5 do if type(S.slots[i]) ~= "table" then S.slots[i] = false end end
 	if S.edit and not S.slots[S.edit.i] then S.edit = false end
-	-- Each game has its own switches and values. The look, the keys and the favourites are the same everywhere
 	local GAME, SAME = tostring(game.GameId), { appearance = true, settings = true, home = true }
 	local function each(what) for id, f in feats do if not SAME[f.page] and id ~= "sensitivity" then what(id, f) end end end
 	local mine = S.per[GAME]
-	if type(mine) == "table" and mine[1] ~= nil then mine = { mouse = mine } S.per[GAME] = mine end -- how 1.10 kept the mouse speed
+	if type(mine) == "table" and mine[1] ~= nil then mine = { mouse = mine } S.per[GAME] = mine end
 	if S.on.profiles ~= false and type(mine) == "table" and type(mine.on) == "table" and type(mine.val) == "table" then
 		each(function(id, f)
 			S.on[id] = mine.on[id]
@@ -70,10 +64,8 @@ do
 	function saveNow() saveAt = nil pcall(function() keep() writefile(ROOT .. "look.json", Http:JSONEncode(S)) end) end
 end
 local function save() saveAt = os.clock() + 0.4 end
-
 local photos, photoSet = {}, {}
 local function validWall(v) return v == "auto" or v == "none" or walls[v] ~= nil or photoSet[v] ~= nil or (type(v) == "string" and v:match("^id:%d+$") ~= nil) end
--- A theme can bring its own starting values (OLED Black: solid and flat). What you set yourself always wins
 local function brings() return (themes[S.val["theme.0"]] or themes.obsidian).set or {} end
 local function val(id, i)
 	local o, v = feats[id].o[i + 1], S.val[id .. "." .. i]
@@ -88,10 +80,8 @@ local function val(id, i)
 end
 local function isOn(id) local f = feats[id] if f.fixed then return true end local v = S.on[id] if v == nil then v = brings()[id] end if v == nil then return f.on == true end return v end
 local function put(id, i, v) S.val[id .. "." .. i] = v end
-
----------------------------------------------------------------- the look, worked out from the settings
 local rgb, WHITE, BLACK = Color3.fromRGB, Color3.new(1, 1, 1), Color3.new(0, 0, 0)
-local function mix(a, b, k) return a:Lerp(b, 1 - k) end -- k of a, the rest b
+local function mix(a, b, k) return a:Lerp(b, 1 - k) end
 local function hsl(h, s, l) local v = l + s * math.min(l, 1 - l) return Color3.fromHSV(h / 360 % 1, v == 0 and 0 or 2 * (1 - l / v), v) end
 local FONTS = { Inter = { "rbxassetid://12187365364", 1.21 }, Nunito = { "rbxasset://fonts/families/Nunito.json", 1.364 }, Montserrat = { "rbxasset://fonts/families/Montserrat.json", 1.219 } }
 local W = Enum.FontWeight
@@ -112,8 +102,6 @@ local function picture(id, small)
 	if not contents[file] then local ok, r = pcall(getcustomasset, file) contents[file] = ok and r or nil end
 	return contents[file] or ""
 end
-
--- Brightness, the strongest colour and the main background colour of a picture
 local facts = {}
 local function read(id)
 	if facts[id] ~= nil then return facts[id] end
@@ -145,7 +133,6 @@ local function read(id)
 	facts[id] = ok and r or false
 	return facts[id]
 end
-
 local function runBinds() for _, f in binds do f() end for _, f in rowBinds do f() end end
 local function own(t) return { bg = t.bg, w1 = t.w1, w2 = t.w2, acc = t.acc } end
 local function slotOwn(l) return own(themes[l.v["theme.0"]] or themes.obsidian) end
@@ -159,7 +146,7 @@ local function apply()
 	L.op = v("opacity", 0) / 100
 	L.style = v("glass", 0)
 	L.edge, L.shine, L.live = glass and v("glass", 1) / 100 or 0, glass and v("glass", 2) / 100 or 0, glass and v("glass", 3) / 100 or 0
-	L.line = t.line == true and not glass -- OLED: black parts with thin edges instead of grey ones
+	L.line = t.line == true and not glass
 	L.glow = glass and L.edge * 0.32 or L.line and 0.42 or 0
 	if not L.hold then L.ui = v("size", 0) / 100 end
 	L.ts, L.gap, L.icons = v("size", 1) / 100, v("size", 2), v("size", 3) == "Icons only"
@@ -182,7 +169,7 @@ local function apply()
 	end
 	local f = facts[w]
 	if not f then
-		if readable then dark = math.max(dark, 0.4) end -- this picture can't be read, so stay on the safe side
+		if readable then dark = math.max(dark, 0.4) end
 		return paint()
 	end
 	if readable then local goal = v("readable", 0) == "Extra" and 0.16 or 0.3 dark = math.max(dark, 1 - goal / math.max(goal, f.bright)) end
@@ -193,10 +180,7 @@ local function apply()
 	end
 	paint()
 end
-
-apply() -- once with nothing drawn yet, so every part starts with the right values
-
----------------------------------------------------------------- building blocks. Nothing here has a fixed colour, corner or text size
+apply()
 local function make(class, parent, props)
 	local o = Instance.new(class)
 	if o:IsA("GuiObject") then o.BorderSizePixel = 0 o.BackgroundTransparency = 1 end
@@ -213,7 +197,7 @@ local function corner(p, k)
 	return c
 end
 local FULL = UDim.new(0.5, 0)
-local function alphas(...) -- place, how strong, place, how strong
+local function alphas(...)
 	local list, out = { ... }, {}
 	for i = 1, #list, 2 do out[#out + 1] = NumberSequenceKeypoint.new(list[i], 1 - math.clamp(list[i + 1], 0, 1)) end
 	return NumberSequence.new(out)
@@ -224,8 +208,6 @@ local function shadow(p, inset, y, blur, alpha, colour)
 	return s
 end
 local function stroke(p, thick) return make("UIStroke", p, { Thickness = thick or 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, BorderStrokePosition = Enum.BorderStrokePosition.Inner, Color = WHITE }) end
-
--- Movement with the site's own curves
 local function bezier(x1, y1, x2, y2)
 	local function at(a, b, t) return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t end
 	return function(x) local lo, hi = 0, 1 for _ = 1, 18 do local m = (lo + hi) / 2 if at(x1, x2, m) < x then lo = m else hi = m end end return at(y1, y2, (lo + hi) / 2) end
@@ -240,8 +222,6 @@ on(Run.RenderStepped, function()
 		if t >= 1 and moves[key] == m then moves[key] = nil if m.done then m.done() end end
 	end
 end)
-
--- One surface for every part: acc = coloured glass, soft = grey glass, box = field, row, edit, none
 local function surface(f, k, mode)
 	corner(f, k)
 	local shine = make("Frame", f, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, BackgroundTransparency = 0, ZIndex = 0 })
@@ -273,7 +253,7 @@ local function surface(f, k, mode)
 		line.Color, line.Transparency = WHITE, m == "none" and 1 or 1 - math.min(1, border + L.edge * 0.12)
 	end
 	bind(draw)
-	if mode == "row" or f:IsA("GuiButton") then -- the edge lights up softly under the mouse
+	if mode == "row" or f:IsA("GuiButton") then
 		local function hover(to)
 			if not L.line and over == 0 then return end
 			local from = over
@@ -284,7 +264,6 @@ local function surface(f, k, mode)
 	end
 	return f, shine
 end
-
 local function text(parent, size, weight, colour, props)
 	local l = make("TextLabel", parent, { TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 2 })
 	for k, x in props or {} do l[k] = x end
@@ -294,7 +273,7 @@ local function text(parent, size, weight, colour, props)
 		l.TextSize = size * L.ts * L.font[2]
 		l.TextColor3 = type(colour) == "function" and colour() or L[colour]
 		local c = l.TextColor3
-		soft.Enabled, soft.Transparency = L.op < 0.7 and c.R * 0.3 + c.G * 0.59 + c.B * 0.11 > 0.4, 1 - (1 - L.op) * 0.95 -- dark text sits on a bright button: a shadow only smudges it
+		soft.Enabled, soft.Transparency = L.op < 0.7 and c.R * 0.3 + c.G * 0.59 + c.B * 0.11 > 0.4, 1 - (1 - L.op) * 0.95
 	end)
 	return l
 end
@@ -305,8 +284,6 @@ local function list(p, gap, sideways, props)
 	return l
 end
 local function onTint(mode) return function() if mode() ~= "acc" then return L.ink end return L.glass and WHITE or L.onacc end end
-
--- Clicks. While you type, Roblox swallows the first click outside the field, so that click is passed on here
 local clicks, clickedAt = setmetatable({}, { __mode = "k" }), 0
 local function press(b, f)
 	clicks[b] = f
@@ -326,7 +303,7 @@ local function shown(o, m, top)
 end
 local function passClick(box, top)
 	local from = os.clock()
-	Run.RenderStepped:Wait() -- the position is one frame late
+	Run.RenderStepped:Wait()
 	Run.RenderStepped:Wait()
 	local m = UIS:GetMouseLocation()
 	if not alive or under(box.Parent, m) then return end
@@ -341,8 +318,6 @@ local function passClick(box, top)
 		if best then clickedAt = os.clock() clicks[best]() end
 	end)
 end
-
--- A button with words. Its width follows the text
 local function chip(parent, words, o, click)
 	local mode = type(o.mode) == "function" and o.mode or function() return o.mode or "soft" end
 	local b = make("TextButton", parent, { Size = px(0, o.h or 38), AutomaticSize = AUTO.X, LayoutOrder = o.order or 0 })
@@ -366,13 +341,11 @@ local function field(parent, k, hint, props)
 	bind(function() b.FontFace = Font.new(L.font[1], W.Regular) b.TextSize = 16 * L.ts * L.font[2] b.TextColor3, b.PlaceholderColor3 = L.ink, L.dim end)
 	return f, b
 end
-
----------------------------------------------------------------- window
 local gui = make("ScreenGui", nil, { Name = "Zeko", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 200, ZIndexBehavior = Enum.ZIndexBehavior.Sibling })
 local veil = make("CanvasGroup", gui, { Size = UDim2.fromScale(1, 1), Visible = false })
 local stage = make("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), Active = true })
 local stageScale = make("UIScale", stage)
-make("TextButton", stage, { Modal = true, Size = px(0, 0) }) -- frees the mouse while the menu is open
+make("TextButton", stage, { Modal = true, Size = px(0, 0) })
 local big, grow, lift, shift = false, 1, 0, 0
 local winW, winH, scale = 900, 640, 1
 local spriteFile = ROOT .. "icons-" .. D.sprite .. ".png"
@@ -383,7 +356,7 @@ local function icon(parent, n, size, props)
 	for k, x in props or {} do i[k] = x end
 	return i
 end
-local function home() -- the middle of the window. The top edge, with the buttons, always stays on the screen
+local function home()
 	local p, half = not big and S.pos or { 0.5, 0.5 }, winH * scale / 2 / view.Y
 	return math.clamp(p[1], 0.1, 0.9), math.clamp(p[2], math.min(half, 0.5), half + 0.9)
 end
@@ -392,7 +365,6 @@ local function place()
 	local x, y = home()
 	stage.Position = dim(x, shift, y, lift)
 end
-
 local back = make("Frame", stage, { Size = UDim2.fromScale(1, 1) })
 corner(back, 1)
 shadow(back, false, 30, 70, function() return L.sh * L.op end, function() return BLACK end)
@@ -449,8 +421,6 @@ bind(function()
 	liveGrad.Scale = 340 / (winW / 2)
 end)
 on(wall:GetPropertyChangedSignal("IsLoaded"), function() wallSmall.Visible = L.wallA > 0 and not wall.IsLoaded end)
-
--- Frosted: Roblox can only blur the whole game, so it does that while the menu is open
 local isShut = false
 local frost = make("BlurEffect", nil, { Name = "Zeko", Size = 0, Enabled = false })
 local function frosted()
@@ -462,7 +432,6 @@ local function frosted()
 	move("frost", 0.3, SOFT, function(k) frost.Size = from + (size - from) * k end, function() frost.Enabled = size > 0 end)
 end
 bind(frosted)
-
 local side = make("Frame", stage, { Position = px(9, 9), ZIndex = 4 })
 corner(side, 0.7)
 local sideShine = make("Frame", side, { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 0, BackgroundColor3 = WHITE, ZIndex = 0 })
@@ -471,7 +440,6 @@ local sideGrad, sideLine = make("UIGradient", sideShine, { Rotation = 90 }), str
 shadow(side, false, 8, 20, function() return L.sh * 0.45 * L.op end, function() return BLACK end)
 local body = make("Frame", stage, { ZIndex = 4 })
 local column = 190
--- Hidden: the window is one piece. The button next to the title brings the left side back
 do
 	local now
 	local function lay(x) body.Position, body.Size = px(x + 6, 14), dim(1, -x - 20, 1, -26) end
@@ -479,8 +447,7 @@ do
 		local away = L.hide
 		column = away and 9 or L.icons and 78 or 60 + 130 * L.ts
 		side.Size = dim(0, column - 18, 1, -18)
-		-- Glass off: dark and see-through like the rows, so the theme's picture shows. Solid black themes stay black
-		side.BackgroundColor3, side.BackgroundTransparency = L.glass and L.bg or L.line and BLACK or mix(L.bg, BLACK, 0.72), 1 - (L.glass and 0.58 or L.line and 1 or 0.5) * L.op -- goes away with the window
+		side.BackgroundColor3, side.BackgroundTransparency = L.glass and L.bg or L.line and BLACK or mix(L.bg, BLACK, 0.72), 1 - (L.glass and 0.58 or L.line and 1 or 0.5) * L.op
 		sideShine.Visible = L.glass
 		sideGrad.Transparency = alphas(0, (0.03 + L.shine * 0.2) * L.op, 1, 0.04 * L.op)
 		sideLine.Transparency = 1 - (L.line and 0.13 or L.edge * 0.42) * math.min(1, L.op * 2)
@@ -497,8 +464,6 @@ local editBar = make("Frame", body, { Position = px(0, 56), Size = dim(1, 0, 0, 
 local rows = make("ScrollingFrame", body, { ScrollBarThickness = 0, CanvasSize = px(0, 0), AutomaticCanvasSize = AUTO.Y, ScrollingDirection = Enum.ScrollingDirection.Y, VerticalScrollBarInset = Enum.ScrollBarInset.None, ElasticBehavior = Enum.ElasticBehavior.Never })
 local rowList = list(rows, 7)
 bind(function() rowList.Padding = UDim.new(0, L.gap) end)
-
----------------------------------------------------------------- short messages
 local toast = make("Frame", gui, { AnchorPoint = Vector2.new(0.5, 1), Position = dim(0.5, 0, 1, -34), Size = px(0, 44), AutomaticSize = AUTO.X, Visible = false, ZIndex = 9 })
 corner(toast, 0.72)
 local toastLine, toastText = stroke(toast), text(toast, 14, "normal", "ink", { AutomaticSize = AUTO.X, Size = dim(0, 0, 1, 0) })
@@ -511,8 +476,6 @@ local function say(words)
 	toastText.Text, toast.Visible = words, true
 	task.delay(3.2, function() if me == toastTurn then toast.Visible = false end end)
 end
-
----------------------------------------------------------------- slots
 local colours = function() return { bg = "#" .. L.bg:ToHex(), w1 = "#" .. L.w1:ToHex(), w2 = "#" .. L.w2:ToHex(), acc = "#" .. L.acc:ToHex() } end
 local function snap()
 	local o = { v = {}, o = {} }
@@ -538,7 +501,6 @@ local function done() peek = nil save() apply() redraw() bar() end
 local function busy() if S.edit then say("Save or cancel slot " .. S.edit.i .. " first.") return true end return false end
 local sure = false
 local act = {}
--- Picking a theme brings its colours, wallpaper and own values, and lets go of the last theme's own values
 function act.wear(id)
 	local look, drop, old, new = { v = { ["theme.0"] = id, ["wallpaper.0"] = "auto" }, o = { autocolor = false } }, {}, brings(), themes[id].set or {}
 	local function one(k)
@@ -584,8 +546,7 @@ end
 function act.cancel() local e = S.edit S.edit = false load(e.before) done() end
 function act.empty() if not sure then sure = true return bar() end local e = S.edit S.slots[e.i] = false S.edit = false load(e.before) done() end
 local function slotWall(l) local w = l.v["wallpaper.0"] if w == "auto" or not validWall(w) then return (themes[l.v["theme.0"]] or themes.obsidian).wall end return w end
-
-do -- the bar for editing a slot
+do
 surface(editBar, 0.72, "edit")
 local barItems = make("Frame", editBar, { Size = UDim2.fromScale(1, 1), ZIndex = 2 })
 local barLabel = text(barItems, 16, "bold", "ink", { Position = px(13, 0), Size = dim(0, 70, 1, 0) })
@@ -609,8 +570,6 @@ function bar()
 	fitName()
 end
 end
-
----------------------------------------------------------------- photos: files in Zeko/photos, a link, or a Roblox image ID
 local function scan()
 	local ok, files = pcall(listfiles, ROOT .. "photos")
 	if not ok then return end
@@ -639,7 +598,6 @@ local function link(words)
 	local id = words:match("^(%d+)$") or words:match("^rbxassetid://(%d+)$")
 	if id and #id >= 5 then
 		tell("Trying the image…")
-		-- Roblox loads only pictures that are on the screen, so this one is there, almost invisible
 		local test = make("ImageLabel", gui, { Size = px(2, 2), Position = dim(0.5, 0, 0.5, 0), ImageTransparency = 0.98, ZIndex = 20, Image = "rbxassetid://" .. id })
 		local from = os.clock()
 		repeat task.wait(0.1) until test.IsLoaded or os.clock() - from > 6
@@ -664,7 +622,6 @@ end
 function act.remove(id)
 	local file = photoSet[id]
 	if not file then return end
-	-- The file is moved, not lost: it may be the only copy
 	local ok = pcall(function() makefolder("Zeko/removed") writefile("Zeko/removed/" .. file:match("([^/]+)$"), readfile(file)) delfile(file) end)
 	if not ok or has(file) then return say("Not removed. Try again.") end
 	scan()
@@ -674,15 +631,11 @@ function act.remove(id)
 	if #used > 0 then say("Slot " .. table.concat(used, ", ") .. " used that photo. It uses its theme now.") end
 	done()
 end
-
----------------------------------------------------------------- the rows
 local order = 0
 local function nextOrder() order += 1 return order end
 local soon = 0
 local function show(p) soon += 1 local me = soon task.delay(p and 0.11 or 0.06, function() if alive and me == soon and p ~= peek then peek = p apply() end end) end
 local function innerWidth() return winW - column - 20 - 24 end
-
--- Tiles in lines of five. Lines are as high as their highest tile
 local function gallery(parent, items, cols)
 	local box = make("Frame", parent, { LayoutOrder = nextOrder() })
 	local cells = {}
@@ -806,7 +759,6 @@ function special.link(parent)
 	box.FocusLost:Connect(function(enter) if enter then go() end end)
 	noteLabel = text(parent, 13, "normal", "dim", { Text = note, Visible = note ~= "", TextWrapped = true, Size = dim(1, 0, 0, 0), AutomaticSize = AUTO.Y, LayoutOrder = nextOrder() })
 end
-
 local slide, playOpen
 local function number(x) local s = string.format("%.2f", x):gsub("0+$", ""):gsub("%.$", "") return s end
 local function changed(id, i) if not isOn(id) and not feats[id].fixed and not act.tap[id] and not act.clash(id) then S.on[id] = true act.turned(id) end save() apply() if id == "anim" and i < 2 then playOpen() end end
@@ -838,7 +790,7 @@ local function control(parent, f, i, o)
 		end)
 		hit.InputBegan:Connect(function(input)
 			if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
-			L.hold = f.id == "size" and i == 0 -- the menu size changes when you let go, or the slider would run away from the mouse
+			L.hold = f.id == "size" and i == 0
 			slide = function(x)
 				local k = stageScale.Scale
 				local p = math.clamp((x - hit.AbsolutePosition.X - 12 * k) / (hit.AbsoluteSize.X - 24 * k), 0, 1)
@@ -870,7 +822,7 @@ local function switch(parent, id)
 	corner(knob, FULL)
 	press(b, function()
 		local no = not isOn(id) and act.clash(id)
-		if no then S.open = id save() redraw() return say(no) end -- its key is right there to change
+		if no then S.open = id save() redraw() return say(no) end
 		S.on[id] = not isOn(id)
 		act.turned(id)
 		save()
@@ -879,7 +831,6 @@ local function switch(parent, id)
 		move(knob, 0.18, SOFT, function(k) if knob.Parent then knob.Position = dim(0, from + (to - from) * k, 0.5, 0) end end)
 	end)
 end
-
 local query, tabButtons = "", {}
 local function row(f)
 	local open = S.open == f.id
@@ -906,7 +857,7 @@ local function row(f)
 	end
 	for _, o in f.o do if o.type == "key" then
 		local k = make("Frame", top, { AnchorPoint = Vector2.new(1, 0.5), Position = dim(1, f.id == "alloff" and -26 - 70 * L.ts or -72, 0.5, 0), Size = px(0, 24), AutomaticSize = AUTO.X })
-		local mode = function() return act.active(f.id) and "acc" or "soft" end -- lights up while the function runs
+		local mode = function() return act.active(f.id) and "acc" or "soft" end
 		surface(k, 0.39, mode)
 		local word = text(k, 13, "normal", function() return mode() == "acc" and onTint(mode)() or L.dim end, { AutomaticSize = AUTO.X, Size = dim(0, 0, 1, 0) })
 		make("UIPadding", word, { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) })
@@ -928,7 +879,7 @@ function redraw()
 	into, order = rowBinds, 0
 	local page
 	for _, p in D.pages do if p.id == S.page then page = p end end
-	if not page then -- saved on a page that is gone now
+	if not page then
 		for _, p in D.pages do if p.id == "appearance" then page = p end end
 		S.page = page.id
 		for _, f in binds do f() end
@@ -938,7 +889,7 @@ function redraw()
 	do
 		for _, f in D.features do if q == "" and f.page == S.page or q ~= "" and (f.name .. " " .. f.does):lower():find(q, 1, true) then
 			n += 1
-			if q == "" and f.section and f.section ~= part then -- a small title above each part of a long page
+			if q == "" and f.section and f.section ~= part then
 				part = f.section
 				local head = make("Frame", rows, { Size = dim(1, -2, 0, 24), LayoutOrder = nextOrder() })
 				text(head, 13, "medium", "dim", { Text = part, Position = px(3, 2), Size = UDim2.fromScale(1, 1) })
@@ -956,18 +907,14 @@ function redraw()
 	rows.CanvasPosition = y
 	for _, f in tabButtons do f() end
 end
-
----------------------------------------------------------------- sidebar
 local shut
 do
-	-- The top of the left side: the logo and the name, also a good place to drag the window
 	local mark = icon(side, D.logo, 22)
 	local name = text(side, 17, "semi", "ink", { Text = "Zeko", Position = px(44, 8), Size = dim(1, -50, 0, 38), ZIndex = 2 })
 	bind(function()
 		mark.ImageColor3, name.Visible = L.ink, not L.icons
 		mark.Position = L.icons and dim(0.5, -11, 0, 16) or px(15, 16)
 	end)
-	-- Buttons of the window. All the same size and colour as the theme, and none of them ends Zeko
 	local function button(name_, click)
 		local b = make("TextButton", body, { Size = px(36, 36), ZIndex = 3 })
 		surface(b, 0.5, "soft")
@@ -1019,7 +966,7 @@ for i, p in D.pages do
 		name.Visible = not L.icons
 		name.TextColor3 = colour()
 		if count then count.Position, count.Size = L.icons and dim(1, -24, 0, 1) or dim(1, -30, 0, 0), L.icons and px(20, 18) or dim(0, 20, 1, 0) end
-		if not here() then -- the more the window goes, the more each name stands on its own dark plate, like the rows
+		if not here() then
 			local plate = 0.76 * math.max(0, 1 - L.op * 2)
 			b.BackgroundColor3, b.BackgroundTransparency = mix(L.bg, over and plate > 0 and WHITE or BLACK, over and plate > 0 and 0.12 or 0.72), 1 - plate
 			if over and plate == 0 then b.BackgroundColor3, b.BackgroundTransparency = WHITE, 0.93 end
@@ -1033,10 +980,6 @@ for i, p in D.pages do
 end
 tabButtons = { function() for _, f in binds do f() end end }
 on(search:GetPropertyChangedSignal("Text"), function() local q = search.Text:match("^%s*(.-)%s*$") if q ~= query then query = q redraw() end end)
-
----------------------------------------------------------------- pill, opening and closing
--- The pill is a small piece of the window: same wallpaper, same glass. Drag it anywhere
--- (kept in its own block: Luau allows 200 locals in one place)
 local pill, pillText, placePill, pillEdge, dragPill, pillGrab, pillMoved
 local pillPop, pillOver = 1, false
 do
@@ -1066,7 +1009,7 @@ local function pillSpot() return S.pill and S.pill[1] * view.X or view.X / 2, S.
 function placePill()
 	pillScale.Scale = L.ui * pillPop
 	local x, y = pillSpot()
-	local w, h = pill.AbsoluteSize.X / 2 + 6, 18 * L.ui + 6 -- never off the screen
+	local w, h = pill.AbsoluteSize.X / 2 + 6, 18 * L.ui + 6
 	pill.Position = px(math.clamp(x, w, math.max(w, view.X - w)), math.clamp(y, h, view.Y - h))
 end
 function pillEdge()
@@ -1095,14 +1038,14 @@ pill.MouseLeave:Connect(function() hoverPill(false) end)
 pill.InputBegan:Connect(function(input)
 	if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
 	pillMoved = false
-	Run.RenderStepped:Wait() -- the position is one frame late
+	Run.RenderStepped:Wait()
 	if not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then return end
 	local m = UIS:GetMouseLocation()
 	pillGrab = { m.X, m.Y, pill.Position.X.Offset, pill.Position.Y.Offset }
 end)
 function dragPill(m)
 	local x, y = m.X - pillGrab[1], m.Y - pillGrab[2]
-	if not pillMoved and x * x + y * y < 25 then return end -- a shaky click is still a click
+	if not pillMoved and x * x + y * y < 25 then return end
 	pillMoved = true
 	S.pill = { (pillGrab[3] + x) / view.X, (pillGrab[4] + y) / view.Y }
 	placePill()
@@ -1158,8 +1101,6 @@ function shut(x, atOnce)
 	end
 end
 press(pill, function() if not pillMoved then shut(false) end end)
-
----------------------------------------------------------------- slot wheel: hold ] and point, or press 1 to 5
 local wheel = make("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = px(400, 400), Visible = false, Active = true, ZIndex = 6 })
 make("TextButton", wheel, { Modal = true, Size = px(0, 0) })
 corner(wheel, FULL)
@@ -1229,16 +1170,12 @@ function closeWheel(take)
 	if take and i and i > 0 then act.slot(i) else apply() end
 end
 for i, p in picks do press(p.b, function() if S.slots[i] then point(i) closeWheel(true) end end) end
-
----------------------------------------------------------------- camera page: everything here is only your own camera
-;(function() -- its own function: one place holds at most 200 locals
+;(function()
 local Players, CAS = game:GetService("Players"), game:GetService("ContextActionService")
 local player, NAME = Players.LocalPlayer, Http:GenerateGUID(false)
 local function down(k) return UIS:IsKeyDown(Enum.KeyCode[k]) end
 local function ease(dt, speed) return 1 - math.exp(-dt * speed) end
 local function root() local c = player.Character return c and c:FindFirstChild("HumanoidRootPart") end
-
--- Holds one property. The game's own value is remembered (also when the game changes it meanwhile) and put back after
 local held = {}
 local function near(a, b) if type(a) == "number" and type(b) == "number" then return math.abs(a - b) < 0.01 end return a == b end
 local function hold(o, prop, want)
@@ -1255,8 +1192,6 @@ local function hold(o, prop, want)
 	h.set = o[prop]
 end
 local function base(o, prop) local h = held[prop] return h and h.o == o and near(o[prop], h.set) and h.base or o[prop] end
-
--- Keys: the switch gets a function ready, its key starts and stops it. RUN holds what to do at that moment
 local KEY, RUN, running, tried = {}, {}, {}, {}
 for _, f in D.features do for i, o in f.o do if o.type == "key" then KEY[f.id] = i - 1 end end end
 local TAKEN = { W = 1, A = 1, S = 1, D = 1, Q = 1, E = 1, Space = 1, LeftShift = 1, RightShift = 1, RightBracket = 1, Return = 1, Backspace = 1, Escape = 1, LeftMeta = 1, RightMeta = 1, LeftControl = 1, Up = 1, Down = 1, Left = 1, Right = 1, Unknown = 1 }
@@ -1268,7 +1203,6 @@ local function word(k)
 	return ok and s:match("^%S+$") and s:upper() or k.Name
 end
 function act.keyName(id) return L.listen == id and "Press a key" or word(code(id)) end
--- tap: started with a click, no switch needed (car functions). armed: their keys work too, while you sit in a car
 act.tap, act.armed = {}, {}
 function act.ready(id) return isOn(id) or act.armed[id] == true end
 function act.active(id) return running[id] ~= nil and (running[id] == "Click" or act.ready(id)) end
@@ -1286,11 +1220,10 @@ local function start(id, how)
 end
 act.halt, act.holds = stop, holds
 function act.begin(id) return start(id, "Click") end
--- Functions may share a key, but not while both are on
 function act.clash(id, k)
 	if not KEY[id] then return end
 	k = k or code(id)
-	local car = act.tap[id] -- car keys only work in a car and win there, so they only have to differ from each other
+	local car = act.tap[id]
 	for other in KEY do if other ~= id and not (act.twin and act.twin[id] == other) and act.tap[other] == car and (car or act.ready(other)) and code(other) == k then return word(k) .. " is already used by " .. feats[other].name .. ". Try another key." end end
 end
 function act.listen(id)
@@ -1304,7 +1237,7 @@ function act.heard(k)
 	local no = (act.tap[id] or act.ready(id)) and act.clash(id, k)
 	if no then say(no) return true end
 	stop(id)
-	L.listen, tried[id] = nil, true -- the press that sets the key does not start it
+	L.listen, tried[id] = nil, true
 	put(id, KEY[id], k.Name)
 	save()
 	runBinds()
@@ -1315,7 +1248,7 @@ function act.turned(id)
 	if not isOn(id) then return stop(id) end
 	say(feats[id].name .. " is ready. " .. (holds(id) and "Hold " or "Press ") .. act.keyName(id) .. " to use it.")
 end
-local function mine(id, k) -- in a car its keys come first; the free camera needs Space and Shift itself
+local function mine(id, k)
 	if act.tap[id] then return not act.camera.flying() end
 	for other in act.armed do if KEY[other] and code(other) == k then return false end end
 	return true
@@ -1327,7 +1260,6 @@ function act.key(k)
 		end
 	end
 end
--- Asked every frame, so a key let go in another window can't get stuck
 local function watch()
 	local quiet = L.listen or UIS:GetFocusedTextBox() or game:GetService("GuiService").MenuIsOpen
 	for id in KEY do
@@ -1343,8 +1275,6 @@ local function watch()
 		end
 	end
 end
-
--- Free camera
 local fly
 local STILL = { "W", "A", "S", "D", "Q", "E", "Space", "LeftShift", "Up", "Down", "Left", "Right" }
 for i, k in STILL do STILL[i] = Enum.KeyCode[k] end
@@ -1368,7 +1298,6 @@ local function takeOff()
 	CAS:BindActionAtPriority(NAME, function() return Enum.ContextActionResult.Sink end, false, Enum.ContextActionPriority.High.Value + 1, unpack(STILL))
 end
 RUN.freecam = { start = takeOff, stop = land }
-
 local parts = {}
 function parts.freecam(dt)
 	if not fly then return end
@@ -1412,8 +1341,6 @@ function parts.freecam(dt)
 	fly.pos += fly.speed * dt
 	cam.CFrame = CFrame.new(fly.pos) * turned * CFrame.Angles(0, 0, math.rad(val("freecam", 5)))
 end
-
--- First or third person, and how far you can scroll out
 local settle, lastView, lastFar, body, bodyOf, ray = nil, nil, nil, {}, nil, RaycastParams.new()
 local pass, passAt = {}, 0
 ray.FilterType, ray.RespectCanCollide = Enum.RaycastFilterType.Exclude, true
@@ -1421,7 +1348,6 @@ function parts.view()
 	local view = isOn("view") and val("view", 0) or nil
 	local far, cam = val("view", 1), workspace.CurrentCamera
 	if view ~= lastView or view and far ~= lastFar then
-		-- Roblox keeps its own distance, so hold it at the new one for a moment and then let you scroll again
 		if view == "Third" then settle = { till = os.clock() + 0.3, far = far }
 		elseif lastView == "First" then settle = { till = os.clock() + 0.3, far = math.min(12, base(player, "CameraMaxZoomDistance")) } end
 		lastView, lastFar = view, far
@@ -1444,7 +1370,6 @@ function parts.view()
 	local cf = cam.CFrame.Rotation
 	local head = r.Position + Vector3.new(0, 1.6, 0)
 	local away = cf.RightVector * 2 + cf.UpVector * 0.5 - cf.LookVector * far
-	-- Like Roblox's own camera: people and see-through parts never push it in
 	if os.clock() > passAt then
 		pass, passAt = {}, os.clock() + 1
 		for _, p in Players:GetPlayers() do pass[#pass + 1] = p.Character end
@@ -1461,8 +1386,6 @@ function parts.view()
 	local seen = away.Magnitude > 2 and 0 or 1
 	for _, p in body do p.LocalTransparencyModifier = seen end
 end
-
--- Field of view and the zoom key share one number, so they never fight
 local wide, close, owner = nil, 1, nil
 function parts.fov(dt)
 	local cam = workspace.CurrentCamera
@@ -1483,10 +1406,8 @@ function parts.fov(dt)
 		return
 	end
 	hold(cam, "FieldOfView", math.deg(2 * math.atan(math.tan(math.rad(wide) / 2) / close)))
-	act.steady = close > 1.01 and close or nil -- a steady hand while zoomed in: pages/controls.lua writes the mouse speed
+	act.steady = close > 1.01 and close or nil
 end
-
--- Each part runs on its own: an error stops only that one
 local ORDER, broken = { "view", "freecam", "fov" }, {}
 Run:BindToRenderStep(NAME, Enum.RenderPriority.Camera.Value + 1, function(dt)
 	if not workspace.CurrentCamera then return end
@@ -1506,13 +1427,11 @@ end
 act.hold, act.base, act.run = hold, base, RUN
 act.camera = { broken = broken, parts = parts, order = ORDER, flying = function() return fly end }
 end)()
-
----------------------------------------------------------------- player page: only your own character
 ;(function()
 local Players, Mode = game:GetService("Players"), Enum.HumanoidStateType
 local player, hold = Players.LocalPlayer, act.hold
 local MOVES = { speed = true, jump = true, fly = true, noclip = true }
-for id in MOVES do S.on[id] = nil end -- these never start by themselves after a join
+for id in MOVES do S.on[id] = nil end
 local function me()
 	local c = player.Character
 	local h, r = c and c:FindFirstChildOfClass("Humanoid"), c and c:FindFirstChild("HumanoidRootPart")
@@ -1521,7 +1440,6 @@ end
 local active = act.active
 local function down(k) return UIS:IsKeyDown(Enum.KeyCode[k]) end
 local function typing() return UIS:GetFocusedTextBox() ~= nil end
-
 local parts = act.camera.parts
 function parts.speed()
 	local h = me()
@@ -1532,12 +1450,10 @@ function parts.jump()
 	local h = me()
 	if not h then return end
 	local is, power = active("jump") and val("jump", 4) == "Normal", h.UseJumpPower
-	local early = workspace.Gravity / 30 -- a jump keeps pushing for about 1/30 second, so ask for a little less
+	local early = workspace.Gravity / 30
 	hold(h, "JumpPower", is and power and math.sqrt(early ^ 2 + 2 * workspace.Gravity * val("jump", 2)) - early or nil)
 	hold(h, "JumpHeight", is and not power and val("jump", 2) or nil)
 end
-
--- Fly. Normal: two pushers on your own body, gone again when you land. Velocity and CFrame add nothing to it (see steps.fly)
 local wing
 local function strip() for _, o in wing.made do o:Destroy() end wing.made = {} end
 local function land()
@@ -1583,7 +1499,7 @@ function parts.fly(dt)
 	if to.Magnitude > 1 then to = to.Unit end
 	wing.speed = wing.speed:Lerp(to * val("fly", 2) * (key("LeftShift") == 1 and 2 or 1), 1 - math.exp(-dt * 10))
 	local look = turned.LookVector * Vector3.new(1, 0, 1)
-	if val("fly", 3) == "Superhero" and wing.speed.Magnitude > 6 then -- head first, chest down
+	if val("fly", 3) == "Superhero" and wing.speed.Magnitude > 6 then
 		local dir = wing.speed.Unit
 		local chest = dir * dir.Y - Vector3.yAxis
 		if chest.Magnitude < 0.1 then chest = look.Magnitude > 0.05 and look or wing.r.CFrame.LookVector end
@@ -1591,8 +1507,6 @@ function parts.fly(dt)
 	elseif not still and look.Magnitude > 0.05 then wing.turn = CFrame.lookAt(Vector3.zero, look) * CFrame.Angles(math.rad(-20 * math.clamp(z, 0, 1)), 0, 0) end
 	if wing.method == "Normal" then wing.face.CFrame = wing.turn end
 end
-
--- Walk through walls: Roblox makes parts solid again all the time, so this runs before every physics step
 local soft, softOf, list_ = {}, nil, {}
 local function solid()
 	for p in soft do if p.Parent then p.CanCollide = true end end
@@ -1612,15 +1526,12 @@ on(Run.PreSimulation, function()
 	end
 	for _, p in list_ do if p.CanCollide then soft[p] = true p.CanCollide = false end end
 end)
-
--- Anti-AFK: Roblox says when you stand still too long; one empty click tells it you are here
 on(player.Idled, function()
 	if not isOn("afk") then return end
 	local user = game:GetService("VirtualUser")
 	user:CaptureController()
 	user:ClickButton2(Vector2.zero)
 end)
-
 for _, id in { "speed", "jump", "fly" } do table.insert(act.camera.order, id) end
 local key = act.key
 function act.key(k)
@@ -1641,25 +1552,20 @@ function act.cameraOff()
 end
 act.player = { flying = function() return wing end, me = me, active = active, typing = typing }
 end)()
-
----------------------------------------------------------------- player page: water, falling and staying safe
 ;(function()
 local Players, Mode = game:GetService("Players"), Enum.HumanoidStateType
 local player, P = Players.LocalPlayer, act.player
-for _, id in { "water", "antivoid", "nofall", "shield", "airwalk", "clicktp", "back" } do S.on[id] = nil end -- off after a join, like the other movement
+for _, id in { "water", "antivoid", "nofall", "shield", "airwalk", "clicktp", "back" } do S.on[id] = nil end
 local steps, broken = {}, {}
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
 local ray, solidRay = RaycastParams.new(), RaycastParams.new()
 ray.IgnoreWater, solidRay.RespectCanCollide = false, true
 local function feet(h, r) return h.HipHeight + r.Size.Y / 2 end
 local function free(h, r) return not P.flying() and not h.SeatPart and not r.Anchored end
-
--- Walk speed. CFrame moves you the missing bit itself, Velocity sets your body's speed (a pusher would tip you over). Both leave the game's own speed alone
 local function wallAhead(r, move) return move.Magnitude > 0.001 and workspace:Blockcast(r.CFrame, Vector3.new(1.6, 2, 0.8), move + move.Unit * 0.7, solidRay) end
--- Brake for a wall and slide along it. Pushing into it at high speed throws you back or through it
 local function slide(r, v, dt)
 	if P.active("noclip") then return v end
-	local brake = math.max(dt * 2, 1 / 30) -- one slow frame may not carry you through
+	local brake = math.max(dt * 2, 1 / 30)
 	for _ = 1, 3 do
 		local hit = wallAhead(r, v * brake * 1.5)
 		if not hit then break end
@@ -1670,11 +1576,11 @@ local function slide(r, v, dt)
 	end
 	return v
 end
-local rushing, owed, wasAt, took = false, 0, nil, 0 -- owed: the distance the legs braked away, added to the next step
+local rushing, owed, wasAt, took = false, 0, nil, 0
 function steps.speed(dt, h, r)
 	local how = h and P.active("speed") and free(h, r) and not h.PlatformStand and val("speed", 3)
 	local moving = how == "Velocity" and h.MoveDirection.Magnitude > 0.05
-	if rushing and not moving and r then r.AssemblyLinearVelocity *= UP end -- let go: stop, don't slide on
+	if rushing and not moving and r then r.AssemblyLinearVelocity *= UP end
 	rushing = moving
 	if not moving then owed, wasAt = 0, nil end
 	if not how or h.MoveDirection.Magnitude < 0.05 then return end
@@ -1686,15 +1592,13 @@ function steps.speed(dt, h, r)
 		local want = val("speed", 2)
 		if wasAt then
 			local due, went = want * took, ((r.Position - wasAt) * FLAT).Magnitude
-			owed = went > due * 0.3 and math.clamp(owed + due - went, 0, want * 0.03) or 0 -- hardly moved: that is a wall, not the legs
+			owed = went > due * 0.3 and math.clamp(owed + due - went, 0, want * 0.03) or 0
 		end
 		wasAt, took = r.Position, dt
 		local to = slide(r, h.MoveDirection * (want + math.min(owed / dt, want)), dt)
 		r.AssemblyLinearVelocity = Vector3.new(to.X, r.AssemblyLinearVelocity.Y, to.Z)
 	end
 end
-
--- Jump, Velocity: throws you up without using the game's own jump
 local hop, hopped = nil, 0
 local PUSH = 0.05
 function steps.jump(_, h, r)
@@ -1710,19 +1614,16 @@ function steps.jump(_, h, r)
 	local v = r.AssemblyLinearVelocity
 	r.AssemblyLinearVelocity = Vector3.new(v.X, hop, v.Z)
 end
-
 function steps.fly(dt, h, r)
 	local w = P.flying()
 	if not w or not h or r ~= w.r then return end
 	local speed = slide(r, w.speed, dt)
 	if w.method == "Normal" then w.go.VectorVelocity = speed return end
-	local turn, float = r.CFrame.Rotation:Lerp(w.turn, 1 - math.exp(-dt * 12)), UP * workspace.Gravity * dt / 2 -- float: holds you exactly level, half a step of falling
+	local turn, float = r.CFrame.Rotation:Lerp(w.turn, 1 - math.exp(-dt * 12)), UP * workspace.Gravity * dt / 2
 	local move = w.method == "CFrame" and speed * dt or Vector3.zero
 	r.CFrame = CFrame.new(r.Position + move) * turn
 	r.AssemblyLinearVelocity, r.AssemblyAngularVelocity = w.method == "Velocity" and speed + float or float, Vector3.zero
 end
-
--- Walk through walls, CFrame: finds the free spot behind the wall and puts you there
 local room = OverlapParams.new()
 room.RespectCanCollide = true
 function steps.noclip(_, h, r, c)
@@ -1739,7 +1640,6 @@ function steps.noclip(_, h, r, c)
 		if #workspace:GetPartBoundsInBox(at, Vector3.new(2.2, 3.5, 2.2), room) == 0 then r.CFrame = at return end
 	end
 end
-
 local pad
 function steps.water(_, h, r)
 	local y
@@ -1754,14 +1654,11 @@ function steps.water(_, h, r)
 	end
 	if not pad or not pad.Parent then pad = make("Part", workspace, { Anchored = true, Transparency = 1, CanQuery = false, CanTouch = false, CastShadow = false, Size = Vector3.new(12, 1, 12) }) end
 	pad.CFrame = CFrame.new(r.Position.X, y - 0.5, r.Position.Z)
-	if h:GetState() == Mode.Swimming then -- already in the water: step up on it
+	if h:GetState() == Mode.Swimming then
 		r.CFrame += UP * math.max(y + feet(h, r) - r.Position.Y, 0)
 		h:ChangeState(Mode.GettingUp)
 	end
 end
-
--- Anti-void: a few last safe spots, so a platform that is gone doesn't catch you twice
--- Air walk: a floor only you have. It catches you at the top of a jump, Q lowers it
 local deck, level
 function steps.airwalk(dt, h, r)
 	if not h or not P.active("airwalk") or not free(h, r) then
@@ -1780,7 +1677,6 @@ function steps.airwalk(dt, h, r)
 	if not deck or not deck.Parent then deck = make("Part", workspace, { Anchored = true, Transparency = 1, CanQuery = false, CanTouch = false, CastShadow = false, Size = Vector3.new(12, 1, 12) }) end
 	deck.CFrame = CFrame.new(r.Position.X, level - 0.5, r.Position.Z)
 end
-
 local spots, safeOf, back = {}, nil, 0
 function steps.antivoid(_, h, r)
 	if not h or not isOn("antivoid") then
@@ -1815,8 +1711,6 @@ function steps.antivoid(_, h, r)
 	r.AssemblyLinearVelocity, r.AssemblyAngularVelocity = Vector3.zero, Vector3.zero
 	r.CFrame = CFrame.new(last.Position + UP * 2) * last.Rotation
 end
-
--- No fall damage: the closer the ground, the slower you may fall
 local falling
 function steps.nofall(_, h, r)
 	if not h or not isOn("nofall") or not free(h, r) or h.FloorMaterial ~= Enum.Material.Air then falling = nil return end
@@ -1828,8 +1722,6 @@ function steps.nofall(_, h, r)
 	local most = 12 + math.max(hit.Distance - feet(h, r), 0) * 6
 	if -v.Y > most then r.AssemblyLinearVelocity = Vector3.new(v.X, -most, v.Z) end
 end
-
--- Kill-part shield: whole words only, so "Skill" isn't "kill"
 local WORDS = { "kill", "lava", "death", "dead", "acid", "spike", "trap", "damage", "hurt", "toxic", "laser" }
 local shut, shielding = {}, false
 local function deadly(name)
@@ -1855,7 +1747,7 @@ function steps.shield()
 	if isOn("shield") == shielding then return end
 	if shielding then return open() end
 	shielding = true
-	task.spawn(function() -- a big map in small bites, so nothing stutters
+	task.spawn(function()
 		for i, p in workspace:GetDescendants() do
 			if not shielding then return end
 			guard(p)
@@ -1864,8 +1756,6 @@ function steps.shield()
 	end)
 end
 on(workspace.DescendantAdded, function(p) if shielding then task.defer(function() if shielding and p.Parent then guard(p) end end) end end)
-
--- Anti-fling: other players go through you, and a sudden push next to one is undone
 local ghosts, before = {}, nil
 local function firm()
 	for p in ghosts do if p.Parent then p.CanCollide = true end end
@@ -1895,7 +1785,6 @@ function steps.antifling(_, h, r)
 	end
 	if close and r.AssemblyAngularVelocity.Magnitude > 40 then r.AssemblyAngularVelocity = Vector3.zero end
 end
-
 local stand, was
 local function limp()
 	if stand and stand.Parent then for st, is in was do stand:SetStateEnabled(st, is) end end
@@ -1913,14 +1802,12 @@ function steps.antiragdoll(_, h, r)
 	if down then h.PlatformStand = false end
 	if down or st == Mode.FallingDown or st == Mode.Ragdoll or st == Mode.Physics then h:ChangeState(Mode.GettingUp) end
 end
-
--- Teleports: a click, or where you died
 local function travel(cf)
 	local h, r = P.me()
 	if not h then return end
 	if h.SeatPart then return say("Stand up first.") end
 	task.spawn(function()
-		if workspace.StreamingEnabled and (cf.Position - r.Position).Magnitude > 200 then pcall(player.RequestStreamAroundAsync, player, cf.Position, 3) end -- load the ground there first
+		if workspace.StreamingEnabled and (cf.Position - r.Position).Magnitude > 200 then pcall(player.RequestStreamAroundAsync, player, cf.Position, 3) end
 		if not r.Parent then return end
 		level = nil
 		r.AssemblyLinearVelocity, r.AssemblyAngularVelocity = Vector3.zero, Vector3.zero
@@ -1930,7 +1817,7 @@ local function travel(cf)
 end
 on(UIS.InputBegan, function(input, taken)
 	if taken or input.UserInputType ~= Enum.UserInputType.MouseButton1 or not P.active("clicktp") then return end
-	Run.RenderStepped:Wait() -- the mouse position can be one frame late
+	Run.RenderStepped:Wait()
 	local h, r = P.me()
 	local cam, at = workspace.CurrentCamera, UIS:GetMouseLocation()
 	if not h or not cam then return end
@@ -1940,8 +1827,6 @@ on(UIS.InputBegan, function(input, taken)
 	local up = hit.Normal.Y > 0.5 and feet(h, r) + 0.2 or 0
 	travel(CFrame.new(hit.Position + UP * up + (up == 0 and hit.Normal * 2.5 or Vector3.zero)) * r.CFrame.Rotation)
 end)
-
--- Where you last stood, a moment before you died. Always kept, so it also works when you switch it on afterwards
 local stood, older, stoodAt, grave = nil, nil, 0, nil
 on(Run.Heartbeat, function()
 	local h, r = P.me()
@@ -1960,12 +1845,10 @@ on(player.CharacterAdded, function(c)
 	life(c)
 	if not grave or not isOn("back") or val("back", 1) ~= "By itself" then return end
 	c:WaitForChild("HumanoidRootPart", 10)
-	task.wait(0.5) -- the game puts you at the spawn first
+	task.wait(0.5)
 	if player.Character == c then travel(grave) end
 end)
 if player.Character then task.spawn(life, player.Character) end
-
--- Instant interact: takes the waiting time off E buttons near you, and gives it back
 local prompts, shown = {}, {}
 local function quick(p) if prompts[p] == nil and p.HoldDuration > 0 then prompts[p] = p.HoldDuration p.HoldDuration = 0 end end
 local function slow() for p, t in prompts do if p.HoldDuration == 0 then p.HoldDuration = t end end table.clear(prompts) end
@@ -1975,7 +1858,6 @@ on(Prompts.PromptHidden, function(p) shown[p] = nil end)
 function steps.instant()
 	if isOn("instant") then for p in shown do quick(p) end elseif next(prompts) then slow() end
 end
-
 on(Run.PreSimulation, function(dt)
 	local h, r, c = P.me()
 	local skip = { c, workspace.CurrentCamera }
@@ -1996,13 +1878,8 @@ function act.cameraOff()
 end
 P.safe = { broken = broken, deadly = deadly, spots = spots, shut = shut, ghosts = ghosts }
 end)()
-
----------------------------------------------------------------- more pages: one file each in roblox/pages, put here by tools/roblox.mjs
-act.off = {} -- what a page does when Zeko stops
+act.off = {}
 do local ok, err = pcall(function()
--- Shared by the pages below it. File names decide the order, so this one starts with 0
-
--- Remembers the game's own value of a property, also when the game changes it meanwhile
 local function near(a, b)
 	if typeof(a) == "number" and typeof(b) == "number" then return math.abs(a - b) < 0.01 end
 	if typeof(a) == "Color3" and typeof(b) == "Color3" then return math.abs(a.R - b.R) + math.abs(a.G - b.G) + math.abs(a.B - b.B) < 0.01 end
@@ -2029,8 +1906,6 @@ local function release(id)
 	kept[id] = nil
 end
 local function forget(id, o) if kept[id] then kept[id][o] = nil end end
-
--- Work for each frame. Switched off it costs one look at the switch, and everything it held goes back
 local function part(id, run, off)
 	local was = false
 	act.camera.parts[id] = function(dt)
@@ -2038,8 +1913,6 @@ local function part(id, run, off)
 	end
 	table.insert(act.camera.order, id)
 end
-
--- Calls check for everything in the game and for what comes later. Gives back a function that stops it
 local function sweep(check, done_)
 	local going = true
 	local c = workspace.DescendantAdded:Connect(function(o) task.defer(function() if going and o.Parent then pcall(check, o) end end) end)
@@ -2055,15 +1928,13 @@ local function sweep(check, done_)
 end
 act.kit = { base = base, keep = keep, release = release, forget = forget, part = part, sweep = sweep }
 act.off[#act.off + 1] = function() for id in kept do release(id) end end
-
 end) into = binds if not ok then warn("Zeko page 0-shared.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Controls page: the mouse, walking and clicking
 local Players, V, Gui = game:GetService("Players"), game:GetService("VirtualInputManager"), game:GetService("GuiService")
 local player, hold, base, active = Players.LocalPlayer, act.hold, act.base, act.active
 local parts, order = act.camera.parts, act.camera.order
 local function add(id, f) parts[id] = f order[#order + 1] = id end
-for _, id in { "autowalk", "autoclick" } do S.on[id] = nil end -- off after a join, like movement
+for _, id in { "autowalk", "autoclick" } do S.on[id] = nil end
 local function me()
 	local c = player.Character
 	local h = c and c:FindFirstChildOfClass("Humanoid")
@@ -2071,8 +1942,6 @@ local function me()
 end
 local function down(k) return UIS:IsKeyDown(Enum.KeyCode[k]) end
 local function menus() return not isShut or wheel.Visible or Gui.MenuIsOpen end
-
--- Shift lock. The mouse is free again while a menu is open, so you can click
 local Set, locked = UserSettings():GetService("UserGameSettings"), false
 local function free()
 	if not locked then return end
@@ -2091,8 +1960,6 @@ add("shiftlock", function()
 	hold(Set, "RotationType", Enum.RotationType.CameraRelative)
 	if h then hold(h, "CameraOffset", (cam.CFrame.Position - cam.Focus.Position).Magnitude > 1 and Vector3.new(1.75, 0, 0) or nil) end
 end)
-
--- Auto walk runs after Roblox's own controls, so it has the last word
 local clear, way = false, Vector3.new(0, 0, -1)
 act.run.autowalk = { start = function() clear = false end, stop = function() end }
 add("autowalk", function()
@@ -2102,15 +1969,13 @@ add("autowalk", function()
 	if not touched then clear = true elseif clear and not act.camera.flying() then act.stopped("autowalk") return say("Auto walk stopped.") end
 	local h, cam = me(), workspace.CurrentCamera
 	if not h then return end
-	if not act.camera.flying() then -- the free camera looks elsewhere: keep going the same way
+	if not act.camera.flying() then
 		local side = typing and 0 or (down("D") and 1 or 0) - (down("A") and 1 or 0)
 		local _, yaw = cam.CFrame:ToEulerAnglesYXZ()
 		way = CFrame.Angles(0, yaw, 0):VectorToWorldSpace(Vector3.new(side, 0, -1).Unit)
 	end
 	h:Move(way)
 end)
-
--- Auto clicker. It never clicks a button of Roblox itself, of Zeko, or anything while a Robux window is open
 local Core = game:GetService("CoreGui")
 local PAY = { "PurchasePromptApp", "BulkPurchaseApp", "CommercePurchaseApp", "InExperienceDetailsPromptApp", "RobloxPromptGui" }
 local paying, askedAt = false, 0
@@ -2124,13 +1989,13 @@ local function robux()
 	end
 	return false
 end
-local function onButton(m, onGame) -- onGame: a button of the game lies there, so an advert behind it doesn't count
+local function onButton(m, onGame)
 	local ok, all = pcall(function() return Core:GetGuiObjectsAtPosition(m.X, m.Y - INSET) end)
 	for _, o in ok and all or {} do if (o:IsA("GuiButton") or o:IsA("TextBox")) and not (onGame and o:FindFirstAncestor("AdGuiInteractivityControls")) then return true end end
-	for b in clicks do if b.Parent and under(b, m) and shown(b, m, gui) then return true end end -- Zeko's own: some executors hide it in a folder that can't be asked
+	for b in clicks do if b.Parent and under(b, m) and shown(b, m, gui) then return true end end
 	return under(pill, m) and pill.Visible
 end
-act.clicks = { robux = robux, onButton = onButton, menus = menus } -- the macros use the same care
+act.clicks = { robux = robux, onButton = onButton, menus = menus }
 local wait_, held_ = 0, nil
 local function lift() if held_ then V:SendMouseButtonEvent(held_.X, held_.Y, 0, false, game, 0) held_ = nil end end
 act.run.autoclick = { start = function() wait_ = 0 end, stop = lift }
@@ -2146,8 +2011,6 @@ add("autoclick", function(dt)
 	V:SendMouseButtonEvent(m.X, m.Y, 0, true, game, 0)
 end)
 act.off[#act.off + 1] = function() lift() free() end
-
--- Mouse speed, kept for each game. The zoom key slows the mouse through the same number
 local GAME = tostring(game.GameId)
 do
 	local mine = type(S.per[GAME]) == "table" and S.per[GAME].mouse
@@ -2166,20 +2029,16 @@ add("sensitivity", function()
 	local k = (is and v_ / 100 or 1) / (act.steady or 1)
 	hold(UIS, "MouseDeltaSensitivity", k ~= 1 and base(UIS, "MouseDeltaSensitivity") * k or nil)
 end)
-
 end) into = binds if not ok then warn("Zeko page controls.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Home page: Everything off, and the functions you pinned with the star. (Settings for each game are kept in saveNow in zeko.lua)
--- A pinned function is the real row or tile, so it does exactly the same as on its own page
 local OWN = { appearance = true, settings = true, home = true }
-
 function act.star(parent, f, props)
 	if f.page == "home" or not feats[f.id] then return end
 	local b = make("TextButton", parent, { Size = px(30, 36), ZIndex = 4 })
 	for k, x in props or {} do b[k] = x end
 	local pic = icon(b, D.icon.star, 17, { Position = dim(0.5, -8.5, 0.5, -8.5) })
 	local function pinned() return table.find(S.fav, f.id) end
-	local over = props ~= nil -- in an opened panel it always shows; in a row while the mouse is there
+	local over = props ~= nil
 	local function draw()
 		local n = (pinned() and D.icon.starred or D.icon.star) - 1
 		pic.ImageRectOffset = Vector2.new(D.cell * (n % D.across), D.cell * (n // D.across))
@@ -2195,8 +2054,6 @@ function act.star(parent, f, props)
 	end)
 	return b, function(is) over = is or props ~= nil draw() end
 end
-
--- Stops every function and gives the game back. The settings, the look, Anti-AFK and the car buttons stay
 function act.allOff()
 	local n = 0
 	for _, f in D.features do
@@ -2216,7 +2073,6 @@ function act.allOff()
 	say(n == 0 and "Nothing was on." or "Everything is off. Your settings are kept.")
 end
 act.run.alloff = { once = act.allOff }
-
 function act.pinned()
 	local head = make("Frame", rows, { Size = dim(1, -2, 0, 24), LayoutOrder = nextOrder() })
 	text(head, 13, "medium", "dim", { Text = "Favourites", Position = px(3, 2), Size = UDim2.fromScale(1, 1) })
@@ -2228,14 +2084,10 @@ function act.pinned()
 	if act.tiles then act.tiles() end
 	if n == 0 then text(rows, 14, "normal", "dim", { Text = "Click the star next to a function to put it here.", Size = dim(1, 0, 0, 56), TextXAlignment = Enum.TextXAlignment.Center, TextWrapped = true, LayoutOrder = nextOrder() }) end
 end
-
 end) into = binds if not ok then warn("Zeko page home.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Performance page: the FPS limit and fewer effects
 local kit = act.kit
 local Light, Terrain = game:GetService("Lighting"), workspace.Terrain
-
--- FPS limit. The one Roblox had comes back when both are off
 local own, now, away = nil, nil, false
 on(UIS.WindowFocusReleased, function() away = true end)
 on(UIS.WindowFocused, function() away = false end)
@@ -2251,8 +2103,6 @@ end
 act.camera.parts.fpscap = limit
 table.insert(act.camera.order, "fpscap")
 act.off[#act.off + 1] = function() if now then now = nil setfpscap(own) end end
-
--- Fewer effects
 local FX = { BlurEffect = 1, BloomEffect = 1, SunRaysEffect = 1, DepthOfFieldEffect = 1 }
 local SMALL = { ParticleEmitter = 1, Trail = 1, Beam = 1, Smoke = 1, Fire = 1, Sparkles = 1 }
 local list_, at, halt, looked = {}, 0, nil, 0
@@ -2275,11 +2125,11 @@ kit.part("presets", function()
 	if strong and not halt then halt = kit.sweep(function(o) if SMALL[o.ClassName] then list_[#list_ + 1] = o end end)
 	elseif not strong and halt then
 		stopAll()
-		kit.release("presets") -- everything back; the light part starts again next frame
+		kit.release("presets")
 		looked = 0
 		return
 	end
-	for _ = 1, math.min(200, #list_) do -- a slice each frame, so a big game never stutters
+	for _ = 1, math.min(200, #list_) do
 		at = at % #list_ + 1
 		local o = list_[at]
 		if not o.Parent then
@@ -2292,26 +2142,22 @@ kit.part("presets", function()
 	end
 end, stopAll)
 act.off[#act.off + 1] = function() if halt then halt() end end
-
 end) into = binds if not ok then warn("Zeko page performance.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Screen page: small things on top of the game. They take the menu's own look, and clicks go through them while you play
 local parts, order = act.camera.parts, act.camera.order
-
--- A part you can drag while the menu is open. Its place is kept in S.at
 local function float(id, x, y, size)
-	local f = make("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = AUTO.XY, Visible = false, ZIndex = 0 }) -- behind the menu
+	local f = make("Frame", gui, { AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = AUTO.XY, Visible = false, ZIndex = 0 })
 	local scale, grab = make("UIScale", f), nil
 	local function put_()
 		local p = S.at[id]
 		if type(p) ~= "table" or type(p[1]) ~= "number" or type(p[2]) ~= "number" then p = { x, y } end
-		local w, h = f.AbsoluteSize.X / 2 + 10, f.AbsoluteSize.Y / 2 + 10 -- never off the screen
+		local w, h = f.AbsoluteSize.X / 2 + 10, f.AbsoluteSize.Y / 2 + 10
 		f.Position = px(math.clamp(p[1] * view.X, w, math.max(w, view.X - w)), math.clamp(p[2] * view.Y, h, math.max(h, view.Y - h)))
 	end
 	on(f:GetPropertyChangedSignal("AbsoluteSize"), put_)
 	f.InputBegan:Connect(function(input)
 		if isShut or input.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
-		Run.RenderStepped:Wait() -- the position is one frame late
+		Run.RenderStepped:Wait()
 		local m = UIS:GetMouseLocation()
 		grab = { m.X, m.Y, f.Position.X.Offset, f.Position.Y.Offset }
 	end)
@@ -2326,10 +2172,7 @@ local function float(id, x, y, size)
 		S.at[id] = { f.Position.X.Offset / view.X, f.Position.Y.Offset / view.Y }
 	end
 end
-
 act.float = float
-
--- Crosshair. The same drawing is the preview in its row
 local COLOURS = { White = WHITE, Green = rgb(70, 255, 110), Red = rgb(255, 60, 60) }
 local function cross(parent)
 	local mid = make("Frame", parent, { Position = UDim2.fromScale(0.5, 0.5), ZIndex = 3 })
@@ -2368,8 +2211,6 @@ function special.preview(parent)
 	surface(f, 0.55, "box")
 	cross(f)
 end
-
--- FPS, ping and speed
 do
 	local f, follow = float("stats", 0.09, 0.96)
 	surface(f, 0.72, "row")
@@ -2382,7 +2223,7 @@ do
 		local c = make("Frame", inside, { AutomaticSize = AUTO.X, Size = dim(0, 0, 1, 0), LayoutOrder = i })
 		list(c, 4, true)
 		local n = text(c, 15, "semi", "ink", { Size = dim(0, 0, 1, 0), LayoutOrder = 1, TextXAlignment = Enum.TextXAlignment.Right, Text = "0" })
-		bind(function() n.Size = dim(0, 30 * L.ts, 1, 0) end) -- a steady width, so nothing jumps around
+		bind(function() n.Size = dim(0, 30 * L.ts, 1, 0) end)
 		cells[name] = { c, n, text(c, 13, "normal", "dim", { Size = dim(0, 0, 1, 0), AutomaticSize = AUTO.X, LayoutOrder = 2 }) }
 	end
 	local UNIT = { mph = 0.28 * 2.23694, ["km/h"] = 0.28 * 3.6, studs = 1 }
@@ -2409,13 +2250,11 @@ do
 	end
 	order[#order + 1] = "stats"
 end
-
--- The keys you press
 do
 	local f, follow = float("keysview", 0.09, 0.82, function() return val("keysview", 1) / 100 end)
 	local box = make("Frame", f, { Size = px(130, 130) })
 	local pressed, mine, keys = {}, {}, {}
-	into = mine -- redrawn by itself, so a key press doesn't redraw the whole menu
+	into = mine
 	local function key(name, words, x, y, w, h)
 		local mode = function() return pressed[name] and "acc" or "row" end
 		local k = make("Frame", box, { Position = px(x, y), Size = px(w, h) })
@@ -2442,7 +2281,7 @@ do
 	function parts.keysview()
 		if not f.Visible then return end
 		follow()
-		local typing, new = UIS:GetFocusedTextBox() ~= nil, false -- what you type stays private
+		local typing, new = UIS:GetFocusedTextBox() ~= nil, false
 		for name in keys do
 			local is
 			if name:sub(1, 5) == "Mouse" then is = UIS:IsMouseButtonPressed(Enum.UserInputType[name]) else is = not typing and UIS:IsKeyDown(Enum.KeyCode[name]) end
@@ -2452,29 +2291,23 @@ do
 	end
 	order[#order + 1] = "keysview"
 end
-
 end) into = binds if not ok then warn("Zeko page screen.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Vehicle page: driving, flying and the speed display. Ideas from Future Hub, made for a keyboard.
--- vehicle2-autopilot.lua and vehicle3-walls.lua use act.car from here
 local Players, V, CAS = game:GetService("Players"), game:GetService("VirtualInputManager"), game:GetService("ContextActionService")
 local player, active, FLAT = Players.LocalPlayer, act.active, Vector3.new(1, 0, 1)
 local ALL = { "carfly", "roadster", "cartrick", "carboost", "carnitro", "speedhold", "carbrake", "carsharp", "carcorner", "cargrip", "unstuck", "seatlock", "carwalls", "cardash", "carrec", "autopilot", "carmark", "donut", "wheelie", "twowheels", "cardance" }
-for _, id in { "carfly", "roadster", "cartrick", "carboost", "carnitro", "speedhold", "carbrake", "unstuck", "carwalls", "carrec", "autopilot", "carmark", "donut", "wheelie", "twowheels", "cardance", "carhop", "corkscrew" } do S.on[id], act.tap[id] = nil, true end -- one click starts them, no switch first
+for _, id in { "carfly", "roadster", "cartrick", "carboost", "carnitro", "speedhold", "carbrake", "unstuck", "carwalls", "carrec", "autopilot", "carmark", "donut", "wheelie", "twowheels", "cardance", "carhop", "corkscrew" } do S.on[id], act.tap[id] = nil, true end
 local Car = { steps = {}, broken = {} }
 act.car = Car
-
 local function flat(v, other) local f = v * FLAT return f.Magnitude > 0.01 and f.Unit or other or Vector3.new(0, 0, -1) end
 local function soft(dt, k) return 1 - math.exp(-dt * k) end
 local function down(k) return UIS:IsKeyDown(Enum.KeyCode[k]) end
-local function still() return UIS:GetFocusedTextBox() ~= nil or act.camera.flying() ~= nil end -- typing, or the free camera has the keys
-local function keys() -- forward, right, up: from -1 to 1
+local function still() return UIS:GetFocusedTextBox() ~= nil or act.camera.flying() ~= nil end
+local function keys()
 	if still() then return 0, 0, 0 end
 	local function one(a, b) return (down(a) or b and down(b)) and 1 or 0 end
 	return one("W", "Up") - one("S", "Down"), one("D", "Right") - one("A", "Left"), one("E") - one("Q")
 end
-
----------------------------------------------------------------- the car you drive
 local car, seenAt = nil, 0
 local ray, touch = RaycastParams.new(), OverlapParams.new()
 ray.RespectCanCollide, touch.RespectCanCollide = true, true
@@ -2485,11 +2318,11 @@ local function find()
 	local seat = h and h.Health > 0 and h.SeatPart
 	if not seat or not seat:IsDescendantOf(workspace) then car = nil return end
 	local root = seat.AssemblyRootPart or seat
-	if not seat:IsA("VehicleSeat") and (root.Anchored or not mine(root)) then car = nil return end -- a passenger, or a bench
+	if not seat:IsA("VehicleSeat") and (root.Anchored or not mine(root)) then car = nil return end
 	if car and car.seat == seat and car.root == root and os.clock() - seenAt < 3 then return car end
 	seenAt = os.clock()
 	local model, up = nil, seat.Parent
-	while up and up ~= workspace and up ~= game do -- the biggest model around the seat that is still the size of a vehicle
+	while up and up ~= workspace and up ~= game do
 		if up:IsA("Model") then if up:GetExtentsSize().Magnitude < 160 then model = up else break end end
 		up = up.Parent
 	end
@@ -2511,14 +2344,11 @@ local function find()
 end
 local function need() local c = find() if not c then say("Sit in the driver's seat first.") end return c end
 local function ground(at, far) local hit = workspace:Raycast(at, Vector3.new(0, -far, 0), ray) return hit and at.Y - hit.Position.Y or nil end
--- Puts the whole car somewhere, wheels too, so nothing gets pulled along
 local function put_(c, cf)
 	local parts = { c.root, unpack(c.loose) }
 	if c.model then c.model:PivotTo(cf * c.root.CFrame:ToObjectSpace(c.model:GetPivot())) else c.root.CFrame = cf end
 	for _, p in parts do if p.Parent then p.AssemblyLinearVelocity, p.AssemblyAngularVelocity = Vector3.zero, Vector3.zero end end
 end
-
--- Some games freeze a parked car. A short tap of gas wakes it up
 local tapAt
 local function letGo() if tapAt then tapAt = nil V:SendKeyEvent(false, Enum.KeyCode.W, false, game) end end
 local function awake(c)
@@ -2527,15 +2357,12 @@ local function awake(c)
 	if os.clock() - tapAt > 1.5 then letGo() c.root.Anchored = false return true end
 	return false
 end
-
--- Two pushers that carry the car: one for where it goes, one for how it lies
 local function rig(root)
 	local a = make("Attachment", root)
 	local go = make("LinearVelocity", root, { Attachment0 = a, RelativeTo = Enum.ActuatorRelativeTo.World, ForceLimitsEnabled = false, VectorVelocity = root.AssemblyLinearVelocity })
 	local face = make("AlignOrientation", root, { Attachment0 = a, Mode = Enum.OrientationAlignmentMode.OneAttachment, RigidityEnabled = true, CFrame = CFrame.lookAt(Vector3.zero, flat(root.CFrame.LookVector)) })
 	return { go = go, face = face, root = root, off = function() for _, o in { go, face, a } do o:Destroy() end end }
 end
--- Brakes for what is ahead and slides along it, so the car never gets pushed into a wall
 local function clear(c, v, dt)
 	local brake, box = math.max(dt * 2, 1 / 30), Vector3.new(math.min(c.size.X * 0.85, 500), math.max(c.size.Y * 0.6, 1), math.min(c.size.Z * 0.9, 500))
 	local at = c.root.CFrame * c.offset
@@ -2552,22 +2379,18 @@ local function clear(c, v, dt)
 	end
 	return v
 end
--- Lets the car pass through things. Solid again exactly as it was
 local ghost = {}
 local function solid() for p in ghost do if p.Parent then p.CanCollide = true end end table.clear(ghost) end
 local function thin(c, want)
 	if not want then if next(ghost) then solid() end return end
 	for _, p in c.all do if p.CanCollide then ghost[p] = true p.CanCollide = false end end
 end
--- While the car flies, E, Q, Space and Shift belong to Zeko and not to the game
 local SINK, sunk = { Enum.KeyCode.E, Enum.KeyCode.Q, Enum.KeyCode.Space, Enum.KeyCode.LeftShift }, false
 local function sink(want)
 	if want == sunk then return end
 	sunk = want
 	if want then CAS:BindActionAtPriority("ZekoCar", function() return Enum.ContextActionResult.Sink end, false, Enum.ContextActionPriority.High.Value + 1, unpack(SINK)) else pcall(CAS.UnbindAction, CAS, "ZekoCar") end
 end
-
----------------------------------------------------------------- flying: Car fly and Roadster
 local fl
 local function drop()
 	if not fl then return end
@@ -2584,7 +2407,7 @@ local function begin(id)
 	if not c then return false end
 	if Car.stopRoute then Car.stopRoute() end
 	if Car.stopShow then Car.stopShow() end
-	if fl and fl.root == c.root then -- from one way of flying to the other, or a landing called off
+	if fl and fl.root == c.root then
 		local old = fl.id
 		fl.id, fl.land, fl.high = id, nil, nil
 		if old ~= id then act.stopped(old) end
@@ -2593,19 +2416,16 @@ local function begin(id)
 	drop()
 	fl = { id = id, root = c.root, yaw = flat(c.root.CFrame.LookVector), rest = math.clamp(ground(c.root.Position, 40) or 3, 0.5, 9), f = 0, s = 0, u = 0, bank = 0, pitch = 0, fast = 1 }
 end
-local function finish(id) if fl and fl.id == id then if fl.rig then fl.land = os.clock() else drop() end end end -- it glides down: a fall from high up can cost you the car
+local function finish(id) if fl and fl.id == id then if fl.rig then fl.land = os.clock() else drop() end end end
 for _, id in { "carfly", "roadster" } do act.run[id] = { start = function() return begin(id) end, stop = function() finish(id) end } end
-
--- One key for every trick: the way you steer picks it
 act.run.cartrick = { once = function()
-	if not fl and act.run.carhop then return act.run.carhop.once() end -- on the ground the car hops first
+	if not fl and act.run.carhop then return act.run.carhop.once() end
 	if not fl or not fl.rig or fl.land then return say("Fly first, then do a trick.") end
 	if fl.trick then return end
 	local f, s = keys()
 	if f == 0 and s == 0 then s = math.random() < 0.5 and 1 or -1 end
 	fl.trick = { at = os.clock(), pitch = -f, roll = f == 0 and -s or 0, time = f ~= 0 and 1 or 0.9 }
 end }
-
 local function turnTo(from, to, share)
 	local a = math.atan2(from:Cross(to).Y, math.clamp(from:Dot(to), -1, 1)) * share
 	return flat(CFrame.Angles(0, a, 0) * from), a
@@ -2618,7 +2438,7 @@ local function flyStep(dt, c)
 		sink(true)
 	end
 	if not fl.rig.go.Parent then return drop() end
-	if c.root.Anchored then c.root.Anchored = false end -- the game parks a car that hangs still
+	if c.root.Anchored then c.root.Anchored = false end
 	local id, hover = fl.id, fl.id == "roadster"
 	local style, rate, easy = val(id, 4), val(id, 5), val(id, hover and 6 or 7)
 	local lean, tilt, through = val(id, hover and 7 or 8), hover or val(id, 9) == "On", val(id, hover and 11 or 10) == "On"
@@ -2629,11 +2449,11 @@ local function flyStep(dt, c)
 	fl.u += (u - fl.u) * k
 	local cam, turned, dir = workspace.CurrentCamera.CFrame, 0, nil
 	local look, side = flat(cam.LookVector, fl.yaw), flat(cam.RightVector)
-	if style == "Steer" and (UIS.MouseBehavior ~= Enum.MouseBehavior.Default or UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)) and (f ~= 0 or s ~= 0) then style = "Look" end -- the mouse is turning the view: the car follows it
+	if style == "Steer" and (UIS.MouseBehavior ~= Enum.MouseBehavior.Default or UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)) and (f ~= 0 or s ~= 0) then style = "Look" end
 	if style == "Steer" then
 		turned = -fl.s * math.rad(rate) * dt
 		local turn = CFrame.Angles(0, turned, 0)
-		fl.yaw, fl.vel = flat(turn * fl.yaw), turn * fl.vel -- the speed turns with the car, so it carves instead of sliding
+		fl.yaw, fl.vel = flat(turn * fl.yaw), turn * fl.vel
 		dir = fl.yaw * fl.f
 	else
 		dir = look * fl.f + side * fl.s
@@ -2645,13 +2465,13 @@ local function flyStep(dt, c)
 	fl.fast += (((down("LeftShift") and not still() or active("carnitro") or active("carboost")) and val(id, 3) * (hover and 0.01 or 1) or 1) - fl.fast) * soft(dt, 4)
 	local speed, at = val(id, 2) * fl.fast, c.root.Position
 	local h = ground(at, 2000)
-	if hover or fl.land then local next_ = ground(at + fl.vel * FLAT * 0.35 + Vector3.yAxis * 2, 2000) if next_ and h then h = math.min(h, math.max(next_ - 2, 0)) end end -- also looks where it is going
+	if hover or fl.land then local next_ = ground(at + fl.vel * FLAT * 0.35 + Vector3.yAxis * 2, 2000) if next_ and h then h = math.min(h, math.max(next_ - 2, 0)) end end
 	if fl.land then
 		dir *= 0.4
 		local v = fl.vel:Lerp(dir * speed, soft(dt, 3))
 		fl.vel = Vector3.new(v.X, fl.vel.Y + ((h and -math.clamp((h - fl.rest) * 1.4, 4, 150) or 0) - fl.vel.Y) * soft(dt, 5), v.Z)
 		if not fl.low or at.Y < fl.low - 0.15 then fl.low, fl.lowAt = at.Y, os.clock() end
-		if h and (h <= fl.rest + 0.7 or h < fl.rest + 8 and os.clock() - fl.lowAt > 0.5) then -- down, or resting on a curb or a slope and not getting lower
+		if h and (h <= fl.rest + 0.7 or h < fl.rest + 8 and os.clock() - fl.lowAt > 0.5) then
 			c.root.AssemblyLinearVelocity, c.root.AssemblyAngularVelocity = fl.vel * FLAT * 0.6, Vector3.zero
 			return drop()
 		end
@@ -2662,7 +2482,7 @@ local function flyStep(dt, c)
 		now = (want - now).Magnitude <= step and want or now + (want - now).Unit * step
 		local vy
 		if val(id, 9) == "On" and h then
-			fl.high = math.clamp((fl.high or math.max(val(id, 8), h - fl.rest)) + fl.u * math.max(speed * 0.3, 30) * dt, 0, 1800) -- starts at the height it has
+			fl.high = math.clamp((fl.high or math.max(val(id, 8), h - fl.rest)) + fl.u * math.max(speed * 0.3, 30) * dt, 0, 1800)
 			local bob = val(id, 10) == "On" and fl.high > 2 and math.sin(os.clock() * 2.2) * 0.7 or 0
 			vy = math.clamp((fl.rest + fl.high + bob - h) * 2.4, -math.max(speed * 0.5, 70), math.max(speed * 0.5, 70))
 		else
@@ -2690,8 +2510,6 @@ local function flyStep(dt, c)
 	for _, p in c.loose do if p.Parent then p.AssemblyAngularVelocity = Vector3.zero end end
 	fl.above = h and math.max(h - fl.rest, 0)
 end
-
----------------------------------------------------------------- driving on the ground
 local cruise, push, pair, mixIn, overAt = nil, 0, nil, 0, nil
 local UNIT = { mph = 0.28 * 2.23694, ["km/h"] = 0.28 * 3.6, studs = 1 }
 local function speedWords(v) local u = val("cardash", 0) return math.round(v * UNIT[u]) .. " " .. u end
@@ -2703,7 +2521,6 @@ act.run.speedhold = { start = function()
 	cruise = v
 	task.defer(function() if cruise then say("Cruise at " .. speedWords(cruise) .. ".") end end)
 end, stop = function() cruise = nil end }
-
 local function unstuck()
 	local c = need()
 	if not c then return end
@@ -2712,7 +2529,6 @@ local function unstuck()
 	if Car.stopShow then Car.stopShow() end
 	local at = c.root.Position + Vector3.yAxis * 4
 	local look = flat(c.root.CFrame.LookVector)
-	-- Inside something solid? Then up to the first free place above it
 	local probe = Instance.new("Part")
 	probe.Anchored, probe.CanCollide, probe.CanTouch, probe.CanQuery, probe.Transparency, probe.Size = true, false, false, false, 1, Vector3.new(math.min(c.size.X, 12), 3, math.min(c.size.Z, 30))
 	probe.Parent = workspace
@@ -2727,19 +2543,18 @@ local function unstuck()
 	put_(c, CFrame.lookAt(at, at + look))
 end
 act.run.unstuck = { once = unstuck }
-
 local function drive(dt, c)
 	local root = c.root
-	if root.Anchored then cruise = cruise and act.stopped("speedhold") return end -- parked: leave it to the game
+	if root.Anchored then cruise = cruise and act.stopped("speedhold") return end
 	local v, fwd, right = root.AssemblyLinearVelocity, flat(c.seat.CFrame.LookVector), flat(c.seat.CFrame.RightVector)
 	local fast, along, lat = (v * FLAT).Magnitude, v:Dot(fwd), v:Dot(right)
 	local gas, turn = keys()
-	if gas == 0 and turn == 0 and c.seat:IsA("VehicleSeat") and not still() then gas, turn = c.seat.ThrottleFloat, c.seat.SteerFloat end -- a controller
+	if gas == 0 and turn == 0 and c.seat:IsA("VehicleSeat") and not still() then gas, turn = c.seat.ThrottleFloat, c.seat.SteerFloat end
 	local h = ground(root.Position, 14)
 	local onRoad = h ~= nil
 	local braking, nitro, boost = active("carbrake"), active("carnitro"), active("carboost")
 	local dv = Vector3.zero
-	push = (boost or nitro) and not braking and onRoad and math.min(push + dt * 3, 1) or 0 -- it builds up instead of kicking in
+	push = (boost or nitro) and not braking and onRoad and math.min(push + dt * 3, 1) or 0
 	if push > 0 then
 		local want = gas ~= 0 and gas or nitro and (along < -2 and -1 or 1) or 0
 		local top, more = boost and val("carboost", 2) or math.max(math.abs(along) + 20, 60), boost and val("carboost", 3) or 60
@@ -2749,19 +2564,17 @@ local function drive(dt, c)
 	end
 	if cruise then
 		if braking or gas < -0.1 or down("Space") and not still() then act.stopped("speedhold") cruise = nil say("Cruise stopped.")
-		elseif gas > 0.1 and along > cruise then cruise = along -- W takes it faster
+		elseif gas > 0.1 and along > cruise then cruise = along
 		elseif along < cruise and onRoad then dv += fwd * math.min(80 * dt, (cruise - along) * soft(dt, 6)) end
 	end
 	if braking then dv -= v * FLAT * soft(dt, 3.5)
 	elseif val("carbrake", 2) == "On" and gas * along < 0 and math.abs(along) > 1 then dv -= fwd * along * soft(dt, 3) end
-
 	local spin = root.CFrame:VectorToObjectSpace(root.AssemblyAngularVelocity)
 	local was = spin
 	if onRoad then
-		-- Only makes the turn the game already takes stronger, so it can never steer the wrong way
 		local yaw = spin.Y
 		local a, b = turn > 0, yaw > 0
-		if math.abs(turn) <= 0.2 then pair = nil elseif pair and pair[1] ~= a and pair[2] == b then yaw = 0 elseif math.abs(yaw) > 0.15 then pair = { a, b } end -- let the car swing round first
+		if math.abs(turn) <= 0.2 then pair = nil elseif pair and pair[1] ~= a and pair[2] == b then yaw = 0 elseif math.abs(yaw) > 0.15 then pair = { a, b } end
 		if isOn("carsharp") and math.abs(turn) > 0.2 and fast > 15 and math.abs(yaw) > 0.15 then
 			local k = val("carsharp", 0) / 100
 			mixIn = math.min(mixIn + dt * (11 - val("carsharp", 1)) * 0.6, 1)
@@ -2779,22 +2592,17 @@ local function drive(dt, c)
 	if isOn("cargrip") and val("cargrip", 2) == "On" and root.CFrame.UpVector.Y > 0.2 then local k = math.exp(-dt * 6) spin *= Vector3.new(k, 1, k) end
 	if dv.Magnitude > 0 then root.AssemblyLinearVelocity = v + dv end
 	if spin ~= was then root.AssemblyAngularVelocity = root.CFrame:VectorToWorldSpace(spin) end
-
 	if val("unstuck", 1) == "By itself" and root.CFrame.UpVector.Y < 0.2 and v.Magnitude < 12 then
 		overAt = overAt or os.clock()
 		if os.clock() - overAt > 1 then overAt = nil unstuck() end
 	else overAt = nil end
 end
-
----------------------------------------------------------------- staying in the seat
 local locked
 local function lock(h)
 	if locked == h then return end
 	if locked then pcall(locked.SetStateEnabled, locked, Enum.HumanoidStateType.Jumping, true) locked = nil end
 	if h and h:GetStateEnabled(Enum.HumanoidStateType.Jumping) then h:SetStateEnabled(Enum.HumanoidStateType.Jumping, false) locked = h end
 end
-
----------------------------------------------------------------- every physics step
 Car.find, Car.need, Car.rig, Car.clear, Car.thin, Car.awake, Car.letGo, Car.put, Car.ground, Car.flat, Car.soft, Car.keys, Car.drop = find, need, rig, clear, thin, awake, letGo, put_, ground, flat, soft, keys, drop
 Car.ray = ray
 Car.flying, Car.cruise, Car.words = function() return fl end, function() return cruise end, nil
@@ -2810,7 +2618,7 @@ local function step(name, f, ...)
 	if Car.stopShow then Car.stopShow() end
 end
 on(Run.PreSimulation, function(dt)
-	local jump = act.armed.carbrake and val("carbrake", 0) == "Space" -- Space brakes: while you move it must not throw you out of the seat
+	local jump = act.armed.carbrake and val("carbrake", 0) == "Space"
 	local any = jump or fl ~= nil or Car.showing and Car.showing() ~= nil or val("unstuck", 1) == "By itself" or val("carbrake", 2) == "On"
 	if not any then for _, id in ALL do if isOn(id) or active(id) then any = true break end end end
 	if not any and idle then return end
@@ -2829,8 +2637,6 @@ on(Run.PreSimulation, function(dt)
 	if not c then return end
 	if fl then step("fly", flyStep, dt, c) elseif not busy then step("drive", drive, dt, c) end
 end)
-
----------------------------------------------------------------- speed display
 do
 	local f, follow = act.float("cardash", 0.5, 0.9)
 	surface(f, 0.72, "row")
@@ -2864,15 +2670,13 @@ do
 	table.insert(act.camera.order, "cardash")
 end
 act.off[#act.off + 1] = function() drop() letGo() solid() lock(nil) sink(false) end
-
 end) into = binds if not ok then warn("Zeko page vehicle.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Vehicle page: record a route, then the car drives it again. One file for each game in Zeko/routes
 local Car, player = act.car, game:GetService("Players").LocalPlayer
 local FLAT, flat, soft = Vector3.new(1, 0, 1), Car.flat, Car.soft
 local FILE = ROOT .. "routes/" .. tostring(game.GameId) .. ".json"
 pcall(makefolder, ROOT .. "routes")
-local R = { pick = false, list = {} } -- list: { name, p = { { x, y, z, speed, lookX, lookZ } }, m = { numbers of the marked points } }
+local R = { pick = false, list = {} }
 do
 	local ok, saved = pcall(function() return Http:JSONDecode(readfile(FILE)) end)
 	if ok and type(saved) == "table" and type(saved.list) == "table" then
@@ -2883,8 +2687,6 @@ end
 local function keepFile() return pcall(function() writefile(FILE, Http:JSONEncode(R)) end) end
 local function named(n) for i, r in R.list do if r.name == n then return r, i end end end
 local function picked() return named(R.pick) or R.list[1] end
-
----------------------------------------------------------------- recording
 local rec
 act.run.carrec = { start = function()
 	if not Car.need() then return false end
@@ -2912,17 +2714,15 @@ local function record(c)
 	if os.clock() - rec.at < 0.1 then return end
 	rec.at = os.clock()
 	local p, v, look, last = c.root.Position, c.root.AssemblyLinearVelocity, c.root.CFrame.LookVector, rec.p[#rec.p]
-	if last and (p - Vector3.new(last[1], last[2], last[3])).Magnitude < 0.8 then return end -- standing still adds nothing
+	if last and (p - Vector3.new(last[1], last[2], last[3])).Magnitude < 0.8 then return end
 	if #rec.p < 9000 then table.insert(rec.p, { tenth(p.X), tenth(p.Y), tenth(p.Z), tenth(v.Magnitude), math.round(look.X * 100) / 100, math.round(look.Z * 100) / 100 }) end
 end
-
----------------------------------------------------------------- the route as one smooth line
 local function smooth(r)
 	local pos, far = {}, { 0 }
 	for i, q in r.p do pos[i] = Vector3.new(q[1], q[2], q[3]) if i > 1 then far[i] = far[i - 1] + (pos[i] - pos[i - 1]).Magnitude end end
 	return { r = r, pos = pos, far = far, long = far[#far] }
 end
-local function between(w, s) -- the point before this distance, and how far on from it
+local function between(w, s)
 	local lo, hi = 1, #w.far
 	while hi - lo > 1 do local m = (lo + hi) // 2 if w.far[m] <= s then lo = m else hi = m end end
 	return lo, math.clamp((s - w.far[lo]) / math.max(w.far[lo + 1] - w.far[lo], 1e-3), 0, 1)
@@ -2934,7 +2734,6 @@ local function at(w, s)
 	return 0.5 * (2 * a + (b - before) * t + (2 * before - 5 * a + 4 * b - after) * t * t + (3 * a - before - 3 * b + after) * t * t * t), i, t
 end
 local function nearest(w, p) local best, d = 1, math.huge for i, q in w.pos do local x = (q - p).Magnitude if x < d then best, d = i, x end end return best, d end
-
 local lineFolder, lineOf
 local function line(r)
 	if lineFolder and lineOf == r then return end
@@ -2950,8 +2749,6 @@ local function line(r)
 	end
 	lineFolder.Parent = workspace
 end
-
----------------------------------------------------------------- driving it
 local ap
 local function quit(words, stand)
 	if not ap then return end
@@ -2967,7 +2764,7 @@ local function quit(words, stand)
 	if words then task.defer(say, words) end
 end
 Car.stopRoute = function() if rec then act.stopped("carrec") act.run.carrec.stop() end quit() end
-local function aim(a, p) -- where to join the line from here
+local function aim(a, p)
 	local i, d = nearest(a.w, p)
 	local back = a.dir < 0
 	local left = back and a.w.far[i] or a.w.long - a.w.far[i]
@@ -2988,7 +2785,6 @@ act.run.autopilot = { start = function()
 	ap = { w = smooth(r), dir = val("autopilot", 8) == "Backward" and -1 or 1, loops = 0, began = os.clock(), root = c.root, speed = 0, free = false }
 	aim(ap, c.root.Position)
 end, stop = function() quit() end }
-
 local function pressE(p)
 	local best, d = nil, val("carmark", 3)
 	for _, o in workspace:GetDescendants() do
@@ -3020,18 +2816,17 @@ function Car.steps.autopilot(dt, c)
 	line(c and val("autopilot", 15) == "On" and picked() or nil)
 	if rec then if c then record(c) else act.stopped("carrec") act.run.carrec.stop() end end
 	if not ap then return end
-	if not c then if ap.rig then ap.rig.off() ap.rig = nil end ap.lost = true return end -- out of the car: it carries on when you are back
+	if not c then if ap.rig then ap.rig.off() ap.rig = nil end ap.lost = true return end
 	if ap.lost or ap.root ~= c.root then if ap.rig then ap.rig.off() ap.rig = nil end ap.lost, ap.root = false, c.root aim(ap, c.root.Position) end
 	local minutes = val("autopilot", 11)
 	if minutes > 0 and os.clock() - ap.began > minutes * 60 then return quit("Time is up.", true) end
 	if not ap.rig then
 		if ap.hands == nil and not Car.awake(c) then return true end
 	end
-	-- Your hands on the keys always win
 	local hands = val("autopilot", 12)
 	local f, s = Car.keys()
 	local driving = f ~= 0 or s ~= 0 or act.active("carbrake")
-	if not driving then ap.free = true end -- keys you still held at the start don't count
+	if not driving then ap.free = true end
 	if hands ~= "Ignore" and ap.free and driving then
 		if hands == "Stop" then return quit("You took over.") end
 		if not ap.hands then say("Paused. Let go to carry on.") end
@@ -3067,7 +2862,7 @@ function Car.steps.autopilot(dt, c)
 		local top = val("autopilot", 2) == "Fixed" and val("autopilot", 4) or math.max((a[4] + (b[4] - a[4]) * t) * val("autopilot", 3), 12)
 		if val("autopilot", 5) > 0 then top = math.min(top, val("autopilot", 5)) end
 		local off = (here - p).Magnitude
-		top *= math.clamp(1.6 - off / 25, 0.15, 1) -- waits for a car that fell behind
+		top *= math.clamp(1.6 - off / 25, 0.15, 1)
 		ap.speed += math.clamp(top - ap.speed, -160 * dt, 110 * dt)
 		local before = ap.s
 		ap.s = ap.s + ap.dir * ap.speed * dt
@@ -3090,7 +2885,7 @@ function Car.steps.autopilot(dt, c)
 	ap.rig.go.VectorVelocity = ap.vel
 	if tangent and (tangent * FLAT).Magnitude > 2 then
 		local to = flat(tangent)
-		if ap.dir < 0 and val("autopilot", 8) ~= "Backward" and not ap.join then local q = ap.w.r.p[between(ap.w, ap.s)] to = flat(Vector3.new(q[5], 0, q[6]), to) end -- on the way back the nose stays as it was recorded
+		if ap.dir < 0 and val("autopilot", 8) ~= "Backward" and not ap.join then local q = ap.w.r.p[between(ap.w, ap.s)] to = flat(Vector3.new(q[5], 0, q[6]), to) end
 		ap.yaw = flat(ap.yaw:Lerp(to, soft(dt, 9)), to)
 		ap.pitch = (ap.pitch or 0) + (math.clamp(math.atan2(tangent.Y, (tangent * FLAT).Magnitude), -0.6, 0.6) * (ap.yaw:Dot(flat(tangent)) < 0 and -1 or 1) - (ap.pitch or 0)) * soft(dt, 8)
 	end
@@ -3102,8 +2897,6 @@ function Car.words()
 	if ap then return ap.hands and "Paused" or math.floor(math.clamp(ap.dir > 0 and ap.s / ap.w.long or 1 - ap.s / ap.w.long, 0, 1) * 100) .. "% of the route" end
 end
 Car.route = function() return ap, rec, R end
-
----------------------------------------------------------------- the routes in the menu
 local sure
 function special.routes(parent)
 	local now = picked()
@@ -3149,21 +2942,17 @@ act.off[#act.off + 1] = function()
 	quit()
 	line(nil)
 end
-
 end) into = binds if not ok then warn("Zeko page vehicle2-autopilot.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Vehicle page: drive through walls. The car itself stays solid, or it would fall through the road.
--- Only the walls in its way let it through, only for you, and they are solid again once you are out
 local Car, active = act.car, act.active
 local Players = game:GetService("Players")
-local off, seen, pad, floorY, held, passed, sits = {}, {}, nil, nil, false, 0, 0 -- held: nothing real below, so the unseen floor carries the car. passed: when it last went through a wall. sits: how the car normally sits on the road
+local off, seen, pad, floorY, held, passed, sits = {}, {}, nil, nil, false, 0, 0
 local ray, box = RaycastParams.new(), OverlapParams.new()
 local UP = Vector3.yAxis
 local function hidePad() if pad then pad:Destroy() pad = nil end end
 local function back(p) if p.Parent then p.CanCollide = true end off[p], seen[p] = nil, nil end
 local function tall(p) local c, z = p.CFrame, p.Size return math.abs(c.RightVector.Y) * z.X + math.abs(c.UpVector.Y) * z.Y + math.abs(c.LookVector.Y) * z.Z end
 local function topOf(p) return p.Position.Y + tall(p) / 2 end
--- Something whose thinnest side points up is a road, a floor or a ramp: you drive on it, however long or steep it is
 local function isRoad(p)
 	local c, z = p.CFrame, p.Size
 	local axis, thinnest = c.RightVector, z.X
@@ -3172,7 +2961,7 @@ local function isRoad(p)
 	return thinnest < 6 and math.abs(axis.Y) > 0.6 and math.max(z.X, z.Y, z.Z) > thinnest * 2
 end
 local function inside(cf, size) local near = {} for _, p in workspace:GetPartBoundsInBox(cf, size, box) do near[p] = true end return near end
-local function settle(near) -- solid again 0.6 seconds after you left it
+local function settle(near)
 	local now = os.clock()
 	for p in off do if not p.Parent then off[p], seen[p] = nil, nil elseif near[p] then seen[p] = now elseif now - (seen[p] or 0) > 0.6 then back(p) end end
 end
@@ -3182,7 +2971,7 @@ function Car.steps.walls(_, c)
 	local char = Players.LocalPlayer.Character
 	local skip = { workspace.CurrentCamera, c and c.model or nil }
 	for _, q in Players:GetPlayers() do if q.Character then skip[#skip + 1] = q.Character end end
-	if pad then skip[#skip + 1] = pad end -- a solid part is always found by rays, whatever CanQuery says
+	if pad then skip[#skip + 1] = pad end
 	box.FilterDescendantsInstances = skip
 	if not c then
 		held, passed = false, 0
@@ -3196,7 +2985,6 @@ function Car.steps.walls(_, c)
 	local dir = speed > 1 and v.Unit or Car.flat(cf.LookVector)
 	local right, ahead, bottom = dir:Cross(UP), math.clamp(speed * 0.4, 8, 160), cf.Position.Y - size.Y / 2
 	local half, side = math.max(size.X, size.Z) / 2, math.min(size.X, size.Z) * 0.45
-	-- The first ground straight below, looking past roofs and things that aren't solid
 	local function below(from, far, highest)
 		local list_ = table.clone(skip)
 		for _ = 1, 6 do
@@ -3214,7 +3002,6 @@ function Car.steps.walls(_, c)
 		local hit = floorAt(cf.Position + dir * d + right * s * side, 3.5)
 		if hit then floor[hit.Instance] = true end
 	end end
-	-- The road ahead, step by step from the wheels: hills and bridges are never a wall
 	local long = math.max(3, (half + ahead) / 12)
 	local rise = long * 0.6 + 0.8
 	for _, s in { -1, 0, 1 } do
@@ -3261,11 +3048,10 @@ function Car.steps.walls(_, c)
 		end
 	end
 	settle(inside(CFrame.lookAt(cf.Position + dir * ahead / 2, cf.Position + dir * (ahead / 2 + 1)), Vector3.new(half * 2 + 8, size.Y + 10, half * 2 + ahead + 8)))
-	-- Some buildings have no ground of their own. Inside those an unseen floor holds the car at the height of the road
 	local touching = false
 	if next(off) then for p in inside(cf, size + Vector3.one * 3) do if off[p] then touching, passed = true, os.clock() break end end end
 	if want and passed > 0 then passed = os.clock() end
-	local missing = false -- the world ends under the car or just ahead: the floor has to be there before the wheels are
+	local missing = false
 	if passed > 0 then for _, d in { -half, 0, half + 4, half + speed * 0.4 } do
 		local q = cf.Position + dir * d
 		if not below(Vector3.new(q.X, bottom + 12, q.Z), 512, bottom + 8) then missing = true break end
@@ -3276,7 +3062,6 @@ function Car.steps.walls(_, c)
 		if not pad then sits = math.clamp(bottom - floorY, -2, 0) end
 		if not missing then held = false return hidePad() end
 	end
-	-- It stays until there is real ground again, also after you switch this off
 	held = held or touching or missing
 	if not missing and below(cf.Position, 60, bottom) or not floorY or bottom < floorY - 30 or Car.flying() then held = false end
 	if not held then return hidePad() end
@@ -3285,29 +3070,22 @@ function Car.steps.walls(_, c)
 		c.root.AssemblyLinearVelocity = Vector3.new(now.X, math.max(now.Y, math.min(12, (floorY + sits - bottom) * 5)), now.Z)
 	end
 	if not pad then pad = make("Part", workspace, { Name = "ZekoFloor", Anchored = true, CanCollide = true, CanTouch = false, Transparency = 1, Size = Vector3.new(500, 1, 500) }) end
-	-- It lies still and only jumps on by whole steps: a floor that moves under the wheels pushes the car around
 	local spot = Vector3.new(math.round(cf.Position.X / 100) * 100, floorY - 0.5, math.round(cf.Position.Z / 100) * 100)
 	if pad.Position ~= spot then pad.Position = spot end
 end
 Car.walls = function() return off, pad end
 act.off[#act.off + 1] = function() for p in off do back(p) end hidePad() end
-
 end) into = binds if not ok then warn("Zeko page vehicle3-walls.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Car buttons: the bar on the screen (Start flying, then the rest) and the tiles of the Vehicle page.
--- Every button is made once and only moves, shows and hides. Places are kept in S.at.dock
 local Car, active, tap = act.car, act.active, act.tap
 local FN, IDS = {}, {}
 for _, f in D.features do if f.group then FN[f.id] = f if f.id ~= "cardock" and f.id ~= "cardash" then IDS[#IDS + 1] = f.id end end end
--- The Show button: the show moves come out of it like a fan
 local MOVES, fan = {}, false
 for _, f in D.features do if f.group == "Show" then MOVES[#MOVES + 1] = f.id end end
 FN.carshow = { id = "carshow", name = "Show", short = "Show", o = {} }
 IDS[#IDS + 1] = "carshow"
 local HOLDS = { carnitro = true, carbrake = true }
-
 local function lit(id) if id == "carshow" then return fan end if Car.moving and Car.moving() == id then return true end if tap[id] then return active(id) end return isOn(id) end
--- One click: starts it, stops it, or does it once
 local function click(id)
 	if id == "carshow" then fan = not fan and os.clock() return runBinds() end
 	if not tap[id] then
@@ -3319,8 +3097,6 @@ local function click(id)
 	elseif Car.need() then act.begin(id) end
 end
 Car.click = click
-
----------------------------------------------------------------- the bar
 local dock = type(S.at.dock) == "table" and S.at.dock or {}
 S.at.dock = dock
 do
@@ -3335,13 +3111,11 @@ do
 	if type(dock.size) ~= "table" then dock.size = {} end
 	if type(dock.x) ~= "number" or type(dock.y) ~= "number" then dock.x, dock.y = 0.5, 0.11 end
 end
-local R, UNDER, GAP, MAIN, SMALL, WIDE, MOST = 58, 19, 9, 46, 36, 560, 12 -- round buttons with their name under them
+local R, UNDER, GAP, MAIN, SMALL, WIDE, MOST = 58, 19, 9, 46, 36, 560, 12
 local inCar, seated, open, unlocked, since, pick, drag, held = false, false, false, false, 0, nil, nil, nil
 local layer = make("Frame", gui, { ZIndex = 0 })
 local zoom = make("UIScale", layer)
 local items = {}
-
--- Glow behind a part, and an edge light that walks around it. Both follow the menu's own glow
 local function aura(b, k, mode)
 	local back = make("Frame", b, { Size = UDim2.fromScale(1, 1), ZIndex = -1 })
 	corner(back, k)
@@ -3363,7 +3137,6 @@ local function aura(b, k, mode)
 		turn.Rotation = t * 150 % 360
 	end
 end
--- A part of the bar. x, y are its middle; it swings to its place like on a spring
 local function item(name, w, h, k, mode)
 	local b = make("TextButton", layer, { AnchorPoint = Vector2.new(0.5, 0.5), Size = px(w, h), Visible = false })
 	surface(b, k, mode)
@@ -3372,7 +3145,7 @@ local function item(name, w, h, k, mode)
 	corner(ring, k)
 	local edge = make("UIStroke", ring, { Name = "Aim", Thickness = 2 })
 	bind(function() edge.Color = L.acc end)
-	function it.pop() -- the ring that runs out of a click
+	function it.pop()
 		it.vs += 5
 		move(ring, 0.42, SOFT, function(p)
 			if not ring.Parent then return end
@@ -3392,15 +3165,13 @@ local function glyph(b, name, size, colour, props)
 	return i
 end
 local function place(i, name) i.ImageRectOffset = Vector2.new(D.cell * ((D.icon[name] - 1) % D.across), D.cell * ((D.icon[name] - 1) // D.across)) end
-
--- One button for every function
 local buttons = {}
 for _, id in IDS do
 	local mode = function() return lit(id) and "acc" or "row" end
 	local it = item(id, R, R, FULL, mode)
 	glyph(it.b, id, 26, onTint(mode), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) })
 	local name = text(it.b, 12, "semi", function() return WHITE end, { Text = FN[id].short, Position = dim(0.5, 0, 1, 3), AnchorPoint = Vector2.new(0.5, 0), Size = px(R + 14, 16), TextXAlignment = Enum.TextXAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd })
-	make("UIStroke", name, { Name = "Aim", Thickness = 1.5, Color = BLACK, Transparency = 0.45 }) -- readable on any game
+	make("UIStroke", name, { Name = "Aim", Thickness = 1.5, Color = BLACK, Transparency = 0.45 })
 	if tap[id] then
 		local badge = make("Frame", it.b, { AnchorPoint = Vector2.new(0.5, 0.5), Position = dim(1, -7, 0, 7), Size = px(0, 19), AutomaticSize = AUTO.X, ZIndex = 4 })
 		make("UISizeConstraint", badge, { MinSize = Vector2.new(19, 19) })
@@ -3415,7 +3186,6 @@ for _, id in IDS do
 	end
 	buttons[id] = it
 end
--- The big one: the first function of the list
 local function first() return dock.list[1] end
 local mainMode = function() return lit(first()) and "acc" or "row" end
 local main = item("main", 0, MAIN, FULL, mainMode)
@@ -3432,15 +3202,12 @@ local function words(id)
 	return FN[id].name
 end
 bind(function() place(mainIcon, first()) mainText.Text = words(first()) end)
-
 local soft = function() return "row" end
 local more, lock, plus = item("more", SMALL, SMALL, FULL, soft), item("lock", SMALL, SMALL, FULL, function() return unlocked and "acc" or "row" end), item("plus", R, R, FULL, soft)
 local MID = { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5) }
 local moreIcon = glyph(more.b, "down", 20, function() return L.ink end, MID)
 local lockIcon = glyph(lock.b, "lock", 18, onTint(function() return unlocked and "acc" or "row" end), MID)
 glyph(plus.b, "plus", 24, function() return L.ink end, MID)
-
--- What to put there: opens under the bar while it is unlocked
 local picker = item("picker", 430, 0, 0.72, function() return "edit" end)
 picker.b.AutomaticSize = AUTO.Y
 picker.b.Active = true
@@ -3448,7 +3215,6 @@ local box = make("Frame", picker.b, { Size = dim(1, 0, 0, 0), AutomaticSize = AU
 list(box, 6, true, { Wraps = true, VerticalAlignment = Enum.VerticalAlignment.Top })
 make("UIPadding", box, { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12) })
 local choices = {}
--- Its own size
 local sizes = make("Frame", box, { Size = dim(1, 0, 0, 38) })
 list(sizes, 6, true)
 text(sizes, 14, "medium", "ink", { Text = "Size", Size = dim(0, 0, 1, 0), AutomaticSize = AUTO.X, LayoutOrder = 1 })
@@ -3469,12 +3235,10 @@ chip(sizes, "All this size", { order = 5, mode = "soft" }, function()
 	apply()
 end)
 bind(function() percent.Text = pick and pick ~= "plus" and math.round(sizeOf(pick) * 100) .. "%" or "" end)
-
--- Its key, and if you press or hold it
 local keys = make("Frame", box, { Size = dim(1, 0, 0, 38) })
 list(keys, 6, true)
 text(keys, 14, "medium", "ink", { Text = "Key", Size = dim(0, 0, 1, 0), AutomaticSize = AUTO.X, LayoutOrder = 1 })
-local function mode_() -- which option of the picked function is its Key mode
+local function mode_()
 	for i, o in pick and FN[pick] and FN[pick].o or {} do if o.name == "Key mode" then return i - 1, o end end
 end
 local keyChip, keyWord = chip(keys, "", { order = 2, mode = function() return L.listen ~= nil and L.listen == pick and "acc" or "soft" end, pad = 16 }, function() if pick and tap[pick] then act.listen(pick) end end)
@@ -3490,14 +3254,13 @@ for n, x in { "Press", "Hold" } do
 	end)
 end
 bind(function() keyWord.Text = pick and tap[pick] and act.keyName(pick) or "" end)
-
-local function shape() -- after any change of the list
+local function shape()
 	if isShut and L.listen and tap[L.listen] and L.listen ~= pick then L.listen = nil end
 	keys.Visible = pick ~= nil and tap[pick] == true
 	local way = mode_() ~= nil
 	for _, c in ways do c.Visible = way end
-	for id in tap do act.armed[id] = inCar and true or nil end -- the keys work in every car, with or without the bar
-	local move_ = pick ~= nil and pick ~= "plus" and not table.find(dock.list, pick) -- a move of the fan: only its key
+	for id in tap do act.armed[id] = inCar and true or nil end
+	local move_ = pick ~= nil and pick ~= "plus" and not table.find(dock.list, pick)
 	sizes.Visible = pick ~= "plus" and not move_
 	for id, c in choices do c.Visible = not move_ and table.find(dock.list, id) == nil end
 	if choices.away then choices.away.Visible = pick ~= "plus" and not move_ and #dock.list > 1 end
@@ -3514,14 +3277,13 @@ local function choose(id)
 		dock.list[i] = id
 		if old then dock.free[id], dock.free[old], dock.size[id], dock.size[old] = dock.free[old], nil, dock.size[old], nil end
 		local new, from = buttons[id], old and buttons[old] or plus
-		new.x, new.y, new.s, new.size = from.x, from.y, 0.4, from.size -- it comes out of the old one
+		new.x, new.y, new.s, new.size = from.x, from.y, 0.4, from.size
 	end
 	pick = nil
 	shape()
 end
 for n, id in IDS do choices[id] = chip(box, FN[id].short, { order = n, mode = "soft" }, function() choose(id) end) end
 choices.away = chip(box, "Take away", { order = 99, mode = "soft" }, function() choose("away") end)
-
 local function setOpen(x) if open ~= x then open, since = x, os.clock() end if not x then pick, fan = nil, false if L.listen and isShut then L.listen = nil end if unlocked then unlocked = false apply() end end end
 local function use(id, it)
 	if unlocked then return end
@@ -3541,14 +3303,13 @@ press(lock.b, function()
 	apply()
 end)
 press(plus.b, function() pick = pick ~= "plus" and "plus" or nil plus.pop() shape() end)
-
 local function mouse() local m = UIS:GetMouseLocation() return m.X / zoom.Scale, m.Y / zoom.Scale end
 local function grab(it, id)
 	it.b.InputBegan:Connect(function(input)
 		if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
 		local which = id or first()
 		if unlocked then
-			Run.RenderStepped:Wait() -- the position is one frame late
+			Run.RenderStepped:Wait()
 			local x, y = mouse()
 			drag = { it = it, id = which, x = x, y = y, ox = it == main and dock.x or it.x - x, oy = it == main and dock.y or it.y - y, moved = false }
 		elseif HOLDS[which] and act.holds(which) then
@@ -3560,7 +3321,6 @@ local function grab(it, id)
 end
 grab(main)
 for id, it in buttons do grab(it, id) end
-
 local W, H = 1, 1
 local inRow, upward = {}, false
 local function layout()
@@ -3578,14 +3338,13 @@ local function layout()
 	if unlocked and #dock.list < MOST then inRow[#inRow + 1] = plus end
 	local cx = math.clamp(dock.x * W, wide / 2 + 8, math.max(wide / 2 + 8, W - wide / 2 - 8))
 	local cy = math.clamp(dock.y * H, tall / 2 + 8, math.max(tall / 2 + 8, H - tall / 2 - 8))
-	upward = cy > H * 0.6 -- low on the screen: the buttons come out at the top
+	upward = cy > H * 0.6
 	for _, it in items do it.want = 0 end
 	main.tx, main.ty = cx - side * (SMALL + GAP) / 2, cy
 	more.tx, more.ty = main.tx + main.w / 2 + GAP + SMALL / 2, cy
 	lock.tx, lock.ty = more.tx + (open and SMALL + GAP or 0), cy
-	local seated = seated and isShut -- the menu has the same buttons as tiles
+	local seated = seated and isShut
 	if seated then main.want, more.want, lock.want = 1, 1, open and 1 or 0 end
-	-- Rows, as wide as their buttons need
 	local lines = {}
 	for _, it in inRow do
 		local l, w = lines[#lines], (R + 8) * it.size
@@ -3599,7 +3358,7 @@ local function layout()
 	for _, l in lines do
 		local x = math.clamp(cx, l.w / 2 + 8, math.max(l.w / 2 + 8, W - l.w / 2 - 8)) - l.w / 2
 		local top = upward and edge - l.h or edge
-		for _, it in ipairs(l) do -- l also holds w and h
+		for _, it in ipairs(l) do
 			n += 1
 			local w = (R + 8) * it.size
 			if open then it.tx, it.ty = x + w / 2, top + (l.h - UNDER * it.size) / 2 else it.tx, it.ty = main.tx, cy end
@@ -3617,7 +3376,6 @@ local function layout()
 			it.want = seated and open and os.clock() - since > (i - 1) * 0.035 and 1 or 0
 		end
 	end
-	-- The fan: an arc under the Show button, or over it when there is no room below
 	local home = fan and table.find(dock.list, "carshow") and buttons.carshow
 	if home then
 		local alone, k, up_ = dock.free.carshow ~= nil, home.size, upward
@@ -3645,7 +3403,7 @@ local function layout()
 	picker.tx = math.clamp(cx, picker.w / 2 + 8, math.max(picker.w / 2 + 8, W - picker.w / 2 - 8))
 	picker.ty = edge + dir * (GAP / 2 + picker.h / 2)
 	local alone = pick and dock.free[pick] and buttons[pick]
-	if alone then -- next to a button that stands alone, never over it
+	if alone then
 		local half = R * alone.size / 2
 		local below = alone.ty + half + UNDER * alone.size + GAP + picker.h < H
 		picker.tx = math.clamp(alone.tx, picker.w / 2 + 8, math.max(picker.w / 2 + 8, W - picker.w / 2 - 8))
@@ -3663,7 +3421,7 @@ local function dropped()
 	end
 	if d.it == main then return save() end
 	local i = table.find(dock.list, d.id)
-	if not i then -- out of the fan: it gets its own place on the screen
+	if not i then
 		if #dock.list >= MOST then return say("The bar is full.") end
 		i = #dock.list + 1
 		dock.list[i] = d.id
@@ -3672,7 +3430,7 @@ local function dropped()
 	local close, dist = nil, 1e9
 	for _, it in inRow do local far = (it.tx - x) ^ 2 + (it.ty - y) ^ 2 if far < dist then close, dist = it, far end end
 	if not close then close, dist = main, (main.tx - x) ^ 2 + (main.ty + MAIN + R / 2 - y) ^ 2 end
-	if math.sqrt(dist) < R * math.max(close.size, d.it.size) + 14 then -- back in the row, where you let go
+	if math.sqrt(dist) < R * math.max(close.size, d.it.size) + 14 then
 		dock.free[d.id] = nil
 		table.remove(dock.list, i)
 		local to = buttons[close.name] and table.find(dock.list, close.name)
@@ -3743,7 +3501,7 @@ local function frame(dt)
 		it.b.Visible = true
 		it.b.Position = px(it.x, it.y)
 		it.scale.Scale = math.max(it.s * it.size, 0.01)
-		local sway = unlocked and it ~= picker and it ~= lock and it ~= more and not (drag and drag.it == it) -- unlocked buttons swing a little
+		local sway = unlocked and it ~= picker and it ~= lock and it ~= more and not (drag and drag.it == it)
 		it.b.Rotation = sway and math.sin(t * 9 + i * 1.7) * (it == main and 0.6 or 1.6) or 0
 		it.glow(dt, it == main and (lit(first()) and 1 or 0.55) or buttons[it.name] and (lit(it.name) and 1 or pick == it.name and 0.8 or 0) or it == lock and unlocked and 1 or 0, t + i * 0.4)
 	end
@@ -3756,8 +3514,6 @@ end)
 act.camera.parts.cardock = frame
 table.insert(act.camera.order, "cardock")
 Car.dock = { data = dock, items = items, buttons = buttons, picker = picker, key = keyChip, ways = ways, less = less, bigger = bigger, main = main, more = more, lock = lock, plus = plus, choices = choices, shape = shape, open = setOpen, fan = function() return fan end, moves = MOVES, state = function() return seated, open, unlocked, pick end }
-
----------------------------------------------------------------- the tiles of the Vehicle page
 local waiting = {}
 local function panel(f)
 	local r = make("Frame", rows, { Size = dim(1, -2, 0, 0), AutomaticSize = AUTO.Y, LayoutOrder = nextOrder() })
@@ -3804,7 +3560,7 @@ local function tile(parent, f, n)
 	local dots = make("TextButton", b, { AnchorPoint = Vector2.new(1, 0), Position = dim(1, -5, 0, 5), Size = px(34, 34), ZIndex = 4 })
 	local g = make("ImageLabel", dots, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = px(17, 17), Image = sprite, ImageRectSize = Vector2.new(D.cell, D.cell), ImageRectOffset = Vector2.new(D.cell * (#D.pages - 1), 0), ZIndex = 4 })
 	bind(function() g.ImageColor3 = mode() == "acc" and onTint(mode)() or S.open == f.id and L.ink or L.dim end)
-	press(dots, function() S.open = S.open ~= f.id and f.id or false save() redraw() end) -- only its settings
+	press(dots, function() S.open = S.open ~= f.id and f.id or false save() redraw() end)
 	press(b, function()
 		click(f.id)
 		if S.open ~= f.id then S.open = f.id save() redraw() end
@@ -3829,18 +3585,13 @@ function act.tiles(f)
 		if shown_ then panel(shown_) end
 	end
 end
-
 end) into = binds if not ok then warn("Zeko page vehicle4-buttons.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Show moves: donut, wheelie, two wheels, hop and flip, corkscrew, car dance.
--- They move the real car, so other players see them. Every move ends flat on the wheels.
 local Car, active, FLAT = act.car, act.active, Vector3.new(1, 0, 1)
 local flat, soft, ground = Car.flat, Car.soft, Car.ground
 local LOOPS = { donut = true, wheelie = true, twowheels = true, cardance = true }
 local TAU = math.pi * 2
-local m -- the move that runs
-
--- Where the car can touch the road, seen from its middle: the wheels, and the corners of the body a bit higher
+local m
 local function feet(c, rest)
 	local mid, half = c.offset.Position, c.size / 2
 	local front, back, wide = mid.Z - half.Z * 0.62, mid.Z + half.Z * 0.62, half.X * 0.9
@@ -3855,18 +3606,16 @@ local function feet(c, rest)
 		for _, z in { front, back } do list_[#list_ + 1] = Vector3.new(mid.X + wide * side, -rest, z) end
 		for _, z in { mid.Z - half.Z, mid.Z + half.Z } do
 			list_[#list_ + 1] = Vector3.new(mid.X + half.X * side, -rest + clear_, z)
-			list_[#list_ + 1] = Vector3.new(mid.X + half.X * side * 0.8, -rest + half.Y * 2, z * 0.6) -- the roof
+			list_[#list_ + 1] = Vector3.new(mid.X + half.X * side * 0.8, -rest + half.Y * 2, z * 0.6)
 		end
 	end
 	return list_
 end
--- How high the middle must be so that nothing goes into the road
 local function lift(pose)
 	local low = 0
 	for _, p in m.feet do low = math.max(low, -(pose * p).Y) end
 	return low
 end
-
 local function drop()
 	if not m then return end
 	local old = m
@@ -3882,7 +3631,7 @@ local function begin(id)
 	local c = Car.need()
 	if not c then return false end
 	local f = Car.flying()
-	if f then -- in the air only the two that need no road
+	if f then
 		if LOOPS[id] or not f.rig or f.land then say("Land first.") return false end
 		if not f.trick then
 			local _, s = Car.keys()
@@ -3892,7 +3641,7 @@ local function begin(id)
 	end
 	local h = ground(c.root.Position, 40)
 	if not m and (not h or h > 11) then say("Get on the ground first.") return false end
-	if m and not LOOPS[m.id] then return false end -- let the jump finish
+	if m and not LOOPS[m.id] then return false end
 	if not LOOPS[id] then
 		local up = workspace:Raycast(c.root.Position, Vector3.yAxis * (val(id, 1) + c.size.Z / 2 + 6), Car.ray)
 		if up then say("Not enough room above.") return false end
@@ -3921,10 +3670,8 @@ local function begin(id)
 	end
 end
 for id in LOOPS do act.run[id] = { start = function() return begin(id) end, stop = function() if m and m.id == id then m.out = os.clock() end end } end
-act.twin = { carhop = "cartrick", cartrick = "carhop" } -- one key may do both: the same trick on the ground and in the air
+act.twin = { carhop = "cartrick", cartrick = "carhop" }
 for _, id in { "carhop", "corkscrew" } do act.run[id] = { once = function() begin(id) end } end
-
--- Driving during a move: W faster, S slower and back, A and D steer
 local function drive(dt, top, turn)
 	local f, s = Car.keys()
 	if active("carboost") or active("carnitro") then top *= 1.8 end
@@ -3952,9 +3699,7 @@ local function show(dt, c)
 	local hit = workspace:Raycast(at + Vector3.yAxis * 2, Vector3.yAxis * -600, Car.ray)
 	if not hit then return drop() end
 	m.power += ((m.out and 0 or 1) - m.power) * soft(dt, m.out and 9 or 5)
-	-- The road under the car, also when it goes up or down a hill
 	m.up = m.up:Lerp(hit.Normal.Y > 0.75 and hit.Normal or Vector3.yAxis, soft(dt, 8)).Unit
-
 	local pitch, roll, spin, jump, rise = 0, 0, CFrame.identity, 0, 0
 	if id == "donut" then
 		local f, s = Car.keys()
@@ -3996,7 +3741,7 @@ local function show(dt, c)
 	local pose = CFrame.lookAt(Vector3.zero, look, m.up) * CFrame.Angles(m.p, 0, 0) * CFrame.Angles(0, 0, m.r) * spin
 	local want = hit.Position.Y + math.max(m.rest + jump, lift(pose))
 	local v = Car.clear(c, m.v, dt) * FLAT
-	if (v - m.v).Magnitude > 1 then m.speed = v:Dot(m.yaw) if id ~= "donut" then m.v = v end end -- a wall stops it
+	if (v - m.v).Magnitude > 1 then m.speed = v:Dot(m.yaw) if id ~= "donut" then m.v = v end end
 	m.rig.go.VectorVelocity = v + Vector3.yAxis * math.clamp((want - at.Y) * 18 + rise, -90, 150)
 	m.rig.face.CFrame = pose
 	if m.out and (math.abs(m.p) + math.abs(m.r) < 0.02 and m.power < 0.06 or os.clock() - m.out > 1.5) then
@@ -4010,16 +3755,11 @@ Car.steps.show = show
 Car.moving, Car.stopShow = function() return m and not m.out and m.id or nil end, drop
 Car.showing = function() return m end
 act.off[#act.off + 1] = drop
-
 end) into = binds if not ok then warn("Zeko page vehicle5-show.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- World page: only what you see on your own screen. The game's own values are kept and given back
 local Light = game:GetService("Lighting")
-
 local kit = act.kit
 local base, keep, part = kit.base, kit.keep, kit.part
-
--- The game's own effects, looked up twice a second
 local air, dark, looked = nil, {}, 0
 local function look()
 	if os.clock() - looked < 0.5 then return end
@@ -4030,12 +3770,11 @@ local function look()
 		end
 	end
 end
-
 part("bright", function()
 	look()
 	local k = val("bright", 0) / 100
 	local lit_ = math.min(1, 0.4 + 0.75 * k)
-	local night = math.clamp((0.1 - Light:GetSunDirection().Y) / 0.2, 0, 1) -- extra light only while the sun is down
+	local night = math.clamp((0.1 - Light:GetSunDirection().Y) / 0.2, 0, 1)
 	for _, prop in { "Ambient", "OutdoorAmbient" } do
 		local c = base("bright", Light, prop)
 		keep("bright", Light, prop, Color3.new(math.max(c.R, lit_), math.max(c.G, lit_), math.max(c.B, lit_)))
@@ -4043,15 +3782,13 @@ part("bright", function()
 	keep("bright", Light, "Brightness", math.max(base("bright", Light, "Brightness"), 2 * k))
 	keep("bright", Light, "ExposureCompensation", math.max(base("bright", Light, "ExposureCompensation"), 0) + 0.7 * k * night)
 	keep("bright", Light, "GlobalShadows", false)
-	for _, e in dark do if base("bright", e, "Brightness") < 0 then keep("bright", e, "Brightness", 0) end end -- games darken the picture with these
+	for _, e in dark do if base("bright", e, "Brightness") < 0 then keep("bright", e, "Brightness", 0) end end
 end)
-
 local passed = 0
 part("time", function(dt, first)
-	if first or val("time", 1) == "Stand still" then passed = 0 else passed += dt / 30 end -- an hour takes half a minute
+	if first or val("time", 1) == "Stand still" then passed = 0 else passed += dt / 30 end
 	keep("time", Light, "ClockTime", (val("time", 0) + passed) % 24)
 end)
-
 part("haze", function()
 	look()
 	local k = val("haze", 0) / 100
@@ -4062,8 +3799,6 @@ part("haze", function()
 	keep("haze", Light, "FogStart", k == 0 and 1e6 or 0)
 	keep("haze", Light, "FogEnd", k == 0 and 1e6 or 2500 * 0.02 ^ k)
 end)
-
--- Rain and snow: particles, beams and drops with such a name
 local WORDS = { rain = 1, rains = 1, raining = 1, rainfall = 1, raindrop = 1, raindrops = 1, drizzle = 1, snow = 1, snowing = 1, snowfall = 1, snowflake = 1, snowflakes = 1, hail = 1, blizzard = 1, weather = 1 }
 local function named(o)
 	for word in o.Name:gsub("(%l)(%u)", "%1 %2"):lower():gmatch("%a+") do if WORDS[word] then return true end end
@@ -4085,8 +3820,6 @@ part("weather", function(_, first)
 		else keep("weather", o, prop, 1) end
 	end
 end, function() if halt then halt() halt = nil end table.clear(found) end)
-
--- One extra colour layer of our own
 local LOOKS = { Warm = { rgb(255, 226, 190), 0.12, 0.08 }, Cold = { rgb(196, 222, 255), 0, 0.08 }, Vivid = { WHITE, 0.55, 0.12 }, Film = { rgb(255, 240, 222), -0.28, 0.22 }, ["Black and white"] = { WHITE, -1, 0.15 } }
 local layer
 local function plain() if layer then layer:Destroy() layer = nil end end
@@ -4096,21 +3829,14 @@ bind(function()
 	local l, k = LOOKS[val("look", 0)], val("look", 1) / 100
 	layer.TintColor, layer.Saturation, layer.Contrast = WHITE:Lerp(l[1], k), l[2] * k, l[3] * k
 end)
-
 act.off[#act.off + 1] = function() if halt then halt() end plain() end
-
 end) into = binds if not ok then warn("Zeko page world.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Farm: finds what can be collected, or learns it when you collect it yourself, and then collects it.
--- It stays away from jobs, shops, races and teleports, and leaves a game window that opens anyway.
--- act.farm = the engine. It only touches your own character.
 local CS, Pl, Run, Path = game:GetService("CollectionService"), game:GetService("Players"), game:GetService("RunService"), game:GetService("PathfindingService")
 local UIS, Http, me = game:GetService("UserInputService"), game:GetService("HttpService"), game:GetService("Players").LocalPlayer
 local FILE = "Zeko/farm/" .. tostring(game.GameId) .. ".json"
 pcall(makefolder, "Zeko/farm")
 local F = { groups = {}, no = {}, avoid = {}, move = "Auto", speed = 90, got = 0, state = "idle", log = {} }
-
----------------------------------------------------------------- words
 local function set(s) local t = {} for w in s:gmatch("%S+") do t[#t + 1] = w:gsub("_", " ") end return t end
 local GOOD = set("gingerbread coin cash money gem diamond crystal orb token ticket star candy present gift stocking egg crate chest loot drop pickup collect treasure ruby emerald gold heart key shard fruit apple berry mushroom flower shell scrap ore rock wood log trash pumpkin snowflake cookie bag battery fuel xp point reward bonus food herb fish bone skull box package parcel pollen honey seed crop plant feather ring pearl relic artifact")
 local VERB = set("collect pick take grab loot open harvest claim gather mine chop search steal smash dig")
@@ -4122,7 +3848,7 @@ local LIVE = set("collect pickup coin drop loot spawner spawned orb gem item rew
 local DECOR = set("decor foliage building structure interior exterior furniture scaffold vehicles visual lod props terrain scenery map lobby")
 local TAKE = set("collect pickup claim grab take loot harvest")
 local function plain(n) return (n:gsub("(%l)(%u)", "%1 %2")) end
-local function has(s, list) -- short words must stand at the start of a word: no "orb" in "forbidden"
+local function has(s, list)
 	s = plain(s):lower()
 	for _, w in list do
 		local from = 1
@@ -4140,10 +3866,9 @@ for _, w in set("part meshpart model handle main hitbox primary root rootpart un
 local function clean(n)
 	if n:match("^%x+%-%x+%-%x+") or #n > 12 and n:match("^[%x{}%-]+$") then return "?" end
 	n = n:gsub("[%d_%-#%.%(%)%s]+$", "")
-	n = n:gsub("(%l)%u$", "%1") -- BoxA, BoxB
+	n = n:gsub("(%l)%u$", "%1")
 	return n == "" and "?" or n
 end
--- What one is worth: the middle of the last ones, so a bonus that comes by itself doesn't count
 local function learn(g, by)
 	g.last = g.last or {}
 	table.insert(g.last, by)
@@ -4152,10 +3877,8 @@ local function learn(g, by)
 	table.sort(s)
 	g.worth = s[(#s + 1) // 2]
 end
-
----------------------------------------------------------------- things in the world
 local function sizeOf(o) return o:IsA("Model") and o:GetExtentsSize() or o:IsA("BasePart") and o.Size or Vector3.zero end
-local function big(o) -- how big it looks: many things sit in a large box nobody sees
+local function big(o)
 	local s = sizeOf(o)
 	local m = math.max(s.X, s.Y, s.Z)
 	if m <= 18 or m > 60 or not o:IsA("Model") then return m end
@@ -4181,11 +3904,10 @@ local function whole(o)
 	while x and x.Parent and x.Parent:IsA("Model") and x.Parent ~= workspace and big(x.Parent) <= 22 do x = x.Parent end
 	return x
 end
-local function alive(o) -- belongs to a player or a walking figure
+local function alive(o)
 	while o and o ~= workspace do if o:FindFirstChildOfClass("Humanoid") then return true end o = o.Parent end
 	return o == nil
 end
--- What is this, and how would you get it? Gives how, the whole thing, the sensor, the name and the key of its group
 local function classify(o, any)
 	local how, src
 	if o:IsA("ProximityPrompt") then how, src = "prompt", o
@@ -4207,10 +3929,8 @@ local function classify(o, any)
 	local live = p and p ~= workspace and not p:IsA("Model") and has(p.Name, LIVE) and true or false
 	if GENERIC[n:lower()] and p and p ~= workspace then n = clean(p.Name) end
 	if n == "?" and live then n = clean(p.Name) end
-	return { home = live and p:GetFullName() or nil, how = how, o = r, src = src, name = n, live = live, act = how == "prompt" and o.ActionText .. " " .. o.ObjectText or "", key = how .. "|" .. n .. "|" .. (how == "prompt" and o.ActionText or "") .. (live and "|" .. p.Name or "") } -- decorations can have the same names as the real ones
+	return { home = live and p:GetFullName() or nil, how = how, o = r, src = src, name = n, live = live, act = how == "prompt" and o.ActionText .. " " .. o.ObjectText or "", key = how .. "|" .. n .. "|" .. (how == "prompt" and o.ActionText or "") .. (live and "|" .. p.Name or "") }
 end
-
----------------------------------------------------------------- numbers of yours that go up
 local MULT = { k = 1e3, m = 1e6, b = 1e9, t = 1e12 }
 local function number(s)
 	s = s:gsub("<[^>]->", ""):gsub("[,%$%s%+]", ""):lower()
@@ -4226,8 +3946,8 @@ local function numbers()
 	end
 	return out
 end
-local noisy = {} -- numbers that change by themselves (clock, speed, FPS)
-local function rose(a, b) -- the number that counts what you collected
+local noisy = {}
+local function rose(a, b)
 	local best, by
 	for k, v in b do
 		if a[k] and v > a[k] and not noisy[k] then
@@ -4237,8 +3957,6 @@ local function rose(a, b) -- the number that counts what you collected
 	end
 	return by and by[1] or 0, by and by[2] or nil
 end
-
----------------------------------------------------------------- places of the game to stay out of
 local zones = {}
 local function findZones(all)
 	zones = {}
@@ -4271,8 +3989,6 @@ local function crosses(a, b)
 	for i = 0, d.Magnitude, 4 do if blocked(a + d.Unit * i) then return true end end
 	return false
 end
-
----------------------------------------------------------------- a window of the game opened: close it and don't come back here
 local Input = game:GetService("VirtualInputManager")
 local closers, known, trapped = {}, {}, nil
 local function isCloser(b)
@@ -4287,7 +4003,7 @@ local function shown(b)
 	local c = b.AbsolutePosition + b.AbsoluteSize / 2
 	return o ~= nil and o:IsA("ScreenGui") and o.Enabled and c.X > 0 and c.Y > 0 and c.X < view.X and c.Y < view.Y and most > view.X * view.Y * 0.12
 end
-local function guard() -- what is open now is fine, what opens later is not
+local function guard()
 	closers, known, trapped = {}, {}, nil
 	for _, b in me.PlayerGui:GetDescendants() do if b:IsA("GuiButton") then if isCloser(b) then closers[#closers + 1] = b known[b] = shown(b) end end end
 end
@@ -4296,10 +4012,8 @@ local function lookForWindow()
 	for _, b in closers do if b.Parent then local s = shown(b) if s and not known[b] then trapped = b return end known[b] = s end end
 end
 local function robux() return act and act.clicks and act.clicks.robux() end
-
----------------------------------------------------------------- moving
 local goal, pace, pulled = nil, 90, 0
-local function inCar(h) -- skates, a sled or a pet are fine, a car is not
+local function inCar(h)
 	local s = h.SeatPart
 	if not s then return false end
 	local m = s:FindFirstAncestorWhichIsA("Model")
@@ -4318,11 +4032,11 @@ local mover = Run.Heartbeat:Connect(function(dt)
 	end
 	if trapped then goal = nil return end
 	if userMoves() then handsAt = os.clock() end
-	if os.clock() - handsAt < 1.5 then lastSet = nil return end -- you move yourself: Farm waits
+	if os.clock() - handsAt < 1.5 then lastSet = nil return end
 	local h, r = body()
 	if not r or inCar(h) then lastSet = nil return end
-	if lastSet and (r.Position - lastSet).Magnitude > 200 then F.avoid[#F.avoid + 1] = lastSet goal = nil lastSet = nil trapped = true return end -- the game sent you somewhere else
-	if lastSet and (r.Position - lastSet).Magnitude > math.max(12, pace * dt * 3) then pulled += 1 end -- the game put you back
+	if lastSet and (r.Position - lastSet).Magnitude > 200 then F.avoid[#F.avoid + 1] = lastSet goal = nil lastSet = nil trapped = true return end
+	if lastSet and (r.Position - lastSet).Magnitude > math.max(12, pace * dt * 3) then pulled += 1 end
 	local d = goal - r.Position
 	local step = d.Magnitude > 0.05 and d.Unit * math.min(d.Magnitude, pace * dt) or Vector3.zero
 	r.AssemblyLinearVelocity, r.AssemblyAngularVelocity = Vector3.zero, Vector3.zero
@@ -4330,7 +4044,6 @@ local mover = Run.Heartbeat:Connect(function(dt)
 	lastSet = r.Position
 end)
 local going = false
--- Out of the window by its own X. Nothing else in it is ever pressed
 local function escape()
 	local b, _, r = trapped, body()
 	trapped, goal = nil, nil
@@ -4373,7 +4086,7 @@ function walkTo(at, x, again)
 			if trapped then return false, "a window opened" end
 			if x and not x.o:IsDescendantOf(workspace) then return true end
 			if os.clock() - t0 > 1.2 then h.Jump = true end
-			if os.clock() - t0 > 2.5 then -- another way from here, twice
+			if os.clock() - t0 > 2.5 then
 				if (again or 0) >= 2 then return false, "stuck" end
 				h:MoveTo(r.Position - r.CFrame.LookVector * 5) h.Jump = true
 				task.wait(0.5)
@@ -4404,9 +4117,9 @@ local function line(at, x)
 	return false
 end
 local flyTo
-local ride -- you sit on something small that collecting may need, like skates. It holds the names of the ground where it works
+local ride
 local under = RaycastParams.new()
-local function floorAt(p, deep) -- the first solid ground below, not a player or a pet
+local function floorAt(p, deep)
 	local skipped = { me.Character }
 	local h = body()
 	local seat = h and h.SeatPart
@@ -4421,7 +4134,7 @@ local function floorAt(p, deep) -- the first solid ground below, not a player or
 	end
 	return nil
 end
-local rideAt, rideLost = nil, 0 -- the last place where it worked
+local rideAt, rideLost = nil, 0
 local function rideHere(new)
 	local h, r = body()
 	if new then ride, rideAt, rideLost = h and h.SeatPart and {} or nil, nil, 0 end
@@ -4429,7 +4142,6 @@ local function rideHere(new)
 	local hit = floorAt(r.Position, 12)
 	if hit then ride[hit.Instance.Name] = true rideAt, rideLost = hit.Position, 0 end
 end
--- The ride is gone: back to where it worked, and wait until the game gives it again. False when it does not come
 local function rideBack()
 	local h = body()
 	if not ride or not h or h.SeatPart then return true end
@@ -4442,7 +4154,6 @@ local function rideBack()
 	repeat task.wait(0.1) h = body() until not going or os.clock() > e or h and h.SeatPart
 	return true
 end
--- Skates come off over snow. Returns how high to fly so that no other ground is close below, or nothing when the way is fine
 local function rideTop(from, at)
 	local n, high, other = math.clamp(math.ceil((at - from).Magnitude / 4), 1, 60), math.max(from.Y, at.Y), false
 	for i = 0, n do
@@ -4455,7 +4166,6 @@ local function rideTop(from, at)
 	end
 	return other and high + 18 or nil
 end
--- Long ways and ways past a shop go high over the map, then straight down
 function flyTo(at, x)
 	local _, r = body()
 	if not r then return false end
@@ -4477,13 +4187,12 @@ local function jumpTo(at)
 	if not r.Parent then return false end
 	r.AssemblyLinearVelocity = Vector3.zero
 	r.CFrame = CFrame.new(at) * r.CFrame.Rotation
-	lastSet = nil -- its own jump is not the game pulling you back
+	lastSet = nil
 	pulled, pace, goal = 0, 200, at
 	task.wait(0.25)
 	if (r.Position - at).Magnitude > 15 or pulled > 0 then goal = nil return false, "pulled back" end
 	return true
 end
--- Auto starts flying, gets slower when the game pulls you back, and walks when nothing else is left
 F.safeSpeed = 90
 local function go(at, x)
 	if F.move == "Walk" then return walkTo(at, x) end
@@ -4503,8 +4212,6 @@ local function go(at, x)
 	end
 	return ok, why
 end
-
----------------------------------------------------------------- collecting one thing, and checking that it worked
 local function gone(x)
 	if not x.o:IsDescendantOf(workspace) or not x.src:IsDescendantOf(workspace) then return true end
 	if x.how == "prompt" and x.src.Enabled == false then return true end
@@ -4513,7 +4220,7 @@ local function gone(x)
 	return (posOf(x.o) - x.at).Magnitude > 40
 end
 local WAYS = { touch = { "stand", "touch", "lower", "wiggle" }, prompt = { "prompt", "hold", "closer" }, click = { "click", "closer" }, near = { "stand", "lower", "wiggle" } }
-local function pull(x, r, way) -- one try of one way
+local function pull(x, r, way)
 	if x.how == "prompt" then
 		if way == "prompt" and fireproximityprompt then pcall(fireproximityprompt, x.src)
 		else
@@ -4534,7 +4241,7 @@ local function collect(x, G)
 	local ok, why = go(x.at + Vector3.new(0, 1.5 + reach * 0.5, 0), x)
 	if not ok then return false, why or "stopped" end
 	local before, ways = numbers(), table.clone(WAYS[x.how])
-	for k, v in start do if k:match("^[%*@]") then before[k] = v end end -- it can be collected on arrival; labels like a speed change on the way
+	for k, v in start do if k:match("^[%*@]") then before[k] = v end end
 	if G.way then table.insert(ways, 1, G.way) elseif x.how == "near" and (G.score or 9) < 6 then ways = { "stand", "lower" } end
 	for _, way in ways do
 		local e = os.clock() + 1.1
@@ -4546,7 +4253,7 @@ local function collect(x, G)
 				local p = posOf(x.o)
 				goal = p + (way == "lower" and Vector3.new(0, -1, 0) or way == "wiggle" and Vector3.new(math.sin(os.clock() * 7) * 3, 0.5, math.cos(os.clock() * 7) * 3) or way == "closer" and Vector3.new(0, 0.5, 0) or Vector3.new(0, 1.2 + reach * 0.5, 0))
 			end
-			if not goal and x.how ~= "click" and x.o:IsDescendantOf(workspace) then -- on foot: right up to it, and jump when it hangs higher
+			if not goal and x.how ~= "click" and x.o:IsDescendantOf(workspace) then
 				local h, p = body(), posOf(x.o)
 				h:MoveTo(p)
 				if p.Y - r.Position.Y > 2.5 then h.Jump = true end
@@ -4560,10 +4267,9 @@ local function collect(x, G)
 				return true, by, what, way
 			end
 		until os.clock() > e
-		-- It stays, but your number went up. Money can also come by itself, so it must happen again here and not happen away from it
 		local by, what = rose(before, numbers())
 		if by > 0 and G.stays then return true, by, what, way end
-		if by > 0 and G.stays == nil and x.how ~= "near" then -- without a sensor there is no proof that it was this thing
+		if by > 0 and G.stays == nil and x.how ~= "near" then
 			local again, away = 0, 0
 			for turn = 1, 2 do
 				local n0, t0 = numbers(), os.clock()
@@ -4582,9 +4288,7 @@ local function collect(x, G)
 	end
 	return false, "nothing happened"
 end
-
----------------------------------------------------------------- the scan
-local codes -- names in the game's own code
+local codes
 local function evidence(G)
 	if not codes then
 		codes = {}
@@ -4592,7 +4296,7 @@ local function evidence(G)
 	end
 	local w = G.name:lower():gsub("[^%a]", ""):gsub("s$", "")
 	if #w < 4 then return false end
-	local g = has(G.name, GOOD) -- "Gingerbread Rig": the game's code speaks of a gingerbread pickup
+	local g = has(G.name, GOOD)
 	if g and #g > 4 and #G.list > 2 and not has(G.path, DECOR) then for _, c in codes do if c:find(g, 1, true) and has(c:gsub(g, " ", 1), TAKE) then return true end end end
 	for _, c in codes do if c:find(w, 1, true) and has(c:gsub(w, " ", 1), TAKE) then return true end end
 	return false
@@ -4600,7 +4304,7 @@ end
 local function gather(look, any)
 	local G, taken, i = {}, {}, 0
 	local all = workspace:GetDescendants()
-	for pass = 1, 2 do -- things with a sensor first
+	for pass = 1, 2 do
 		for _, o in all do
 			i += 1
 			if i % 2500 == 0 then task.wait() end
@@ -4645,13 +4349,11 @@ local function judge(g, w)
 		if (hi - lo).Magnitude / n > 15 then pt(1, "spread out") end
 	end
 	if g.how == "near" then pt(-1, "no sensor") end
-	-- Only with real signs does Farm go and try it. A nice name alone is not enough
 	local there = g.how ~= "near"
 	for _, x in g.list do if there then break end there = seen(x.o) end
 	g.sure = there and not part and not bad and (g.live or (good and (code or sign)) or (g.how ~= "near" and (good or verb and g.how == "prompt") and n >= 2 and not d)) and true or false
 	g.n, g.score, g.why = n, s, table.concat(why, ", ")
 end
--- Everything that can be collected here. try = also prove the best ones by collecting one of each
 function F.scan(opt)
 	opt = opt or {}
 	F.state, F.note, going = "looking", nil, true
@@ -4670,7 +4372,7 @@ function F.scan(opt)
 		if not x then return end
 		local ok, p = pcall(posOf, o)
 		local _, r = body()
-		if not ok or not r or (p - r.Position).Magnitude > 220 then return end -- far away it may only be unloaded
+		if not ok or not r or (p - r.Position).Magnitude > 220 then return end
 		w.left[x.key] = true
 		for _, q in Pl:GetPlayers() do local c = q ~= me and q.Character if c and (c:GetPivot().Position - p).Magnitude < 14 then w.taken[x.key] = true end end
 	end)
@@ -4703,12 +4405,12 @@ local function near(list)
 	return list
 end
 local down = RaycastParams.new()
-local function ground(p) -- a place to stand below p: solid, no water, not a shop or a job
+local function ground(p)
 	local hit = workspace:Raycast(p, Vector3.new(0, -500, 0), down)
 	local at = hit and hit.Material ~= Enum.Material.Water and hit.Instance.CanCollide and not has(hit.Instance.Name, WET) and hit.Normal.Y > 0.7 and hit.Position + Vector3.new(0, 3.2, 0)
 	return at and not blocked(at) and at or nil
 end
-local function land(home) -- on the ground right below, else the nearest good ground, else back where you started
+local function land(home)
 	local _, r = body()
 	if not r then goal = nil return end
 	down.FilterDescendantsInstances = { me.Character }
@@ -4735,7 +4437,7 @@ local function land(home) -- on the ground right below, else the nearest good gr
 	if r then r.AssemblyLinearVelocity = Vector3.zero end
 	if h then h:ChangeState(Enum.HumanoidStateType.GettingUp) end
 end
-local function finish(home) -- on skates: down where they work, else on the ground
+local function finish(home)
 	local was = going
 	going = true
 	local _, r = body()
@@ -4744,7 +4446,6 @@ local function finish(home) -- on skates: down where they work, else on the grou
 	if ride and at then flyTo(at + Vector3.new(0, 3.5, 0)) goal = nil else land(home) end
 	going = was
 end
--- The group in the list, with a name people can read
 local function label(n)
 	n = plain((n:gsub("[_%-%./]+", " "))):gsub("%d+", " "):gsub("^%u%u?%u? (%u%l)", "%1"):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
 	return n == "" and "Item" or n:sub(1, 1):upper() .. n:sub(2, 28)
@@ -4767,7 +4468,7 @@ function F.prove(max)
 	F.state, going = "trying", true
 	guard()
 	rideHere(true)
-	local good = {} -- folders where one thing worked: the rest in there is the same kind
+	local good = {}
 	for i, g in F.maybe do
 		local ok = false
 		if not going then break end
@@ -4776,7 +4477,7 @@ function F.prove(max)
 		max -= 1
 		if max < 0 then break end
 		near(g.list)
-		for j = 1, math.min(g.score < 6 and g.how == "near" and 1 or 2, #g.list) do -- weak ones get one short try
+		for j = 1, math.min(g.score < 6 and g.how == "near" and 1 or 2, #g.list) do
 			local x = g.list[j]
 			if (x.far or 0) > 1500 then break end
 			rideBack()
@@ -4793,9 +4494,7 @@ function F.prove(max)
 	F.state = "idle"
 end
 function F.remove(key) local g, i = known_(key) if g then table.remove(F.groups, i) F.no[key] = true F.changed = os.clock() F.save() end end
-
----------------------------------------------------------------- memory of this game
-local spots = {} -- where things were, and how long they take to come back
+local spots = {}
 local function place(x) return x.home or x.key end
 local function spotOf(key, p) for _, s in spots[key] or {} do if (s.at - p).Magnitude < 8 then return s end end end
 local function saw(key, p)
@@ -4819,10 +4518,8 @@ function F.load()
 	for _, a in t.avoid or {} do F.avoid[#F.avoid + 1] = Vector3.new(a[1], a[2], a[3]) end
 	for k, l in t.spots or {} do spots[k] = {} for _, s in l do table.insert(spots[k], { at = Vector3.new(s[1], s[2], s[3]), back = s[4] }) end end
 end
-
----------------------------------------------------------------- the farm
 function F.stop() going = false goal = nil end
-function F.start(want) -- want = list of group keys, or nil for all that were proven
+function F.start(want)
 	if going then return end
 	local mine = {}
 	for _, g in F.groups do if want and table.find(want, g.key) or not want and g.on then mine[g.key] = g end end
@@ -4831,7 +4528,7 @@ function F.start(want) -- want = list of group keys, or nil for all that were pr
 	if not r then return end
 	local home, live, skip, kin, where = r.CFrame, {}, {}, {}, {}
 	for _, g in mine do where[place(g)] = true if g.home then kin[g.home] = true end end
-	local function ours(x) -- another kind from the same spawner joins by itself, unless you deleted or switched it off
+	local function ours(x)
 		if mine[x.key] then return true end
 		if want or not x.home or not kin[x.home] or F.no[x.key] or known_(x.key) or has(x.name, BAD) then return false end
 		mine[x.key] = put({ key = x.key, how = x.how, name = x.name, act = x.act, home = x.home, list = {}, n = 1 })
@@ -4845,7 +4542,6 @@ function F.start(want) -- want = list of group keys, or nil for all that were pr
 	local function add(o) local x = classify(o) if x and not live[x.o] and ours(x) then live[x.o] = x saw(place(x), posOf(x.o)) end end
 	for _, g in gather() do if ours(g.list[1]) then for _, x in g.list do live[x.o] = x saw(place(x), posOf(x.o)) end end end
 	local function all_() for _, g in gather() do if ours(g.list[1]) then for _, x in g.list do if not live[x.o] then live[x.o] = x saw(place(x), posOf(x.o)) end end end end end
-	-- Things load in empty and fill up a moment later, so look twice
 	local c = workspace.DescendantAdded:Connect(function(o)
 		task.defer(function() if o.Parent then pcall(add, o) end end)
 		if o:IsA("Model") or o:IsA("BasePart") then task.delay(0.7, function() if going and o.Parent and not live[o] then pcall(add, o) end end) end
@@ -4861,8 +4557,7 @@ function F.start(want) -- want = list of group keys, or nil for all that were pr
 			if not rideBack() then F.note = "Get your ride back, then start again" break end
 			continue
 		end
-		if os.clock() - zonesAt > 20 then zonesAt = os.clock() findZones() end -- the map loads around you
-		-- the best next thing: most worth for the time it takes to get there
+		if os.clock() - zonesAt > 20 then zonesAt = os.clock() findZones() end
 		local best, top, count = nil, -1, 0
 		for o, x in live do
 			if not o:IsDescendantOf(workspace) or not x.src:IsDescendantOf(workspace) then live[o] = nil
@@ -4891,10 +4586,10 @@ function F.start(want) -- want = list of group keys, or nil for all that were pr
 			elseif going and by ~= "died" and by ~= "stopped" and not trapped then
 				F.missed += 1
 				best.fails = (best.fails or 0) + 1
-				skip[best.o] = os.clock() + 20 * best.fails ^ 2 -- a bad one: later again, then ever more rarely
+				skip[best.o] = os.clock() + 20 * best.fails ^ 2
 				F.log[#F.log + 1] = "skipped " .. best.name .. ": " .. tostring(by)
 			end
-		else -- nothing here: go where something comes back first
+		else
 			F.state = "waiting"
 			local spot, least = nil, 1e9
 			for k in where do for _, s in spots[k] or {} do
@@ -4917,8 +4612,6 @@ function F.start(want) -- want = list of group keys, or nil for all that were pr
 end
 function F.paused() return os.clock() - handsAt < 1.5 and goal ~= nil end
 function F.rate() return F.since and F.got / math.max(os.clock() - F.since, 1) * 3600 or 0 end
-
----------------------------------------------------------------- learning: collect something yourself once, and it is saved for this game
 F.learn = true
 local watched, lastNum = {}, nil
 local function mineNow(x, before)
@@ -4933,13 +4626,13 @@ local function mineNow(x, before)
 	F.save()
 	if F.saved then F.saved(g) end
 end
-local function closest(p) -- you, and nobody else, are next to it
+local function closest(p)
 	local _, r = body()
 	if not r or (r.Position - p).Magnitude > 13 then return false end
 	for _, q in Pl:GetPlayers() do local c = q ~= me and q.Character if c and (c:GetPivot().Position - p).Magnitude < (r.Position - p).Magnitude then return false end end
 	return true
 end
-local eyes = { -- things near you, looked at twice a second, so it is known what they were before they went
+local eyes = {
 	workspace.DescendantRemoving:Connect(function(o)
 		local w = watched[o]
 		if not w or going then return end
@@ -4976,7 +4669,7 @@ task.spawn(function()
 		end
 		for o, w in watched do
 			if not here[o] then watched[o] = nil
-			elseif w.x.solid and not seen(o) and closest(w.x.at) then watched[o] = nil mineNow(w.x, lastNum or {}) end -- it only turned invisible
+			elseif w.x.solid and not seen(o) and closest(w.x.at) then watched[o] = nil mineNow(w.x, lastNum or {}) end
 		end
 		if next(watched) and now - (F.numAt or 0) > 2.5 then F.numAt = now lastNum = numbers() end
 	end
@@ -4984,15 +4677,12 @@ end)
 function F.off() F.stop() watching = false mover:Disconnect() guiAdded:Disconnect() for _, c in eyes do c:Disconnect() end end
 F.load()
 if act then act.farm = F act.off[#act.off + 1] = F.off end
-
 end) into = binds if not ok then warn("Zeko page z-farm.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Farm page: the list of this game, and the small bar on the screen. The work itself is in z-farm.lua
 local F, ID = act.farm, "farm"
 local parts, order = act.camera.parts, act.camera.order
 local function count() local n = 0 for _, g in F.groups do if g.on then n += 1 end end return n end
 local function here() return S.page == "farm" and not isShut end
-
 local function read()
 	F.move, F.speed, F.learn = val(ID, 2), val(ID, 3), val(ID, 4) == "On"
 	F.safeSpeed = math.min(F.safeSpeed, F.speed)
@@ -5038,9 +4728,6 @@ local function find()
 	if not isShut then shut(true) end
 end
 F.saved = function(g) say(g.label .. " is saved to Farm.") if here() then redraw() end end
-
----------------------------------------------------------------- the bar on the screen
--- A bar with one button to start and stop, and what it is doing. look() gives: busy, words
 function act.workbar(id, x, y, first, flip, look)
 	local bar, follow = act.float(id, x, y)
 	surface(bar, 0.72, "row")
@@ -5062,7 +4749,7 @@ function act.workbar(id, x, y, first, flip, look)
 	press(b, flip)
 	local doing = text(inside, 14, "medium", "ink", { AutomaticSize = AUTO.X, Size = dim(0, 0, 1, 0), LayoutOrder = 2, Visible = false })
 	make("UIPadding", doing, { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 8) })
-	return function() -- each frame
+	return function()
 		follow()
 		if os.clock() - drawn < 0.15 then return end
 		drawn = os.clock()
@@ -5089,8 +4776,6 @@ parts[ID] = function()
 	if F.changed ~= seenAt then seenAt = F.changed if here() then redraw() end end
 end
 order[#order + 1] = ID
-
----------------------------------------------------------------- the list in the menu
 local sure
 function special.farm(parent)
 	local top = make("Frame", parent, { Size = dim(1, 0, 0, 38), LayoutOrder = nextOrder() })
@@ -5116,12 +4801,8 @@ function special.farm(parent)
 		end)
 	end
 end
-
 end) into = binds if not ok then warn("Zeko page z-farm2.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Macros (Controls page): remembers your keys, your clicks and the way you went, and does it again. One file for each game in Zeko/macros.
--- It follows the way instead of pressing W, so it notices when it is stuck, gets out, and remembers what helped at that place.
--- The name starts with z because it needs the car, the clicker and the floating parts of the pages before it
 local Players, V, Paths = game:GetService("Players"), game:GetService("VirtualInputManager"), game:GetService("PathfindingService")
 local player, Car, Clicks, FLAT, UP = Players.LocalPlayer, act.car, act.clicks, Vector3.new(1, 0, 1), Vector3.yAxis
 local parts, order = act.camera.parts, act.camera.order
@@ -5129,9 +4810,6 @@ local ID, REC = "macros", "macrorec"
 local WALK, CAR, FLY = 0, 1, 2
 local FILE = ROOT .. "macros/" .. tostring(game.GameId) .. ".json"
 pcall(makefolder, ROOT .. "macros")
-
----------------------------------------------------------------- the saved ones
--- { name, long, still, p = { { t, x, y, z, yaw, pitch, mode, lookX, lookY, lookZ } }, j = { jump times }, e = { { t, "k", key, 1 or 0 } or { t, "m", 1 or 0, x, y, button, place } }, l = { learned places } }
 local M = { pick = false, list = {} }
 do
 	local ok, saved = pcall(function() return Http:JSONDecode(readfile(FILE)) end)
@@ -5148,7 +4826,7 @@ end
 local function keepFile() return pcall(function() writefile(FILE, Http:JSONEncode(M)) end) end
 local function named(n) for i, m in M.list do if m.name == n then return m, i end end end
 local function picked() return named(M.pick) or M.list[1] end
-local naming -- the one just recorded: the bar asks for its name
+local naming
 local function rename(m, words)
 	local to = words:gsub("^%s+", ""):gsub("%s+$", "")
 	to = to:sub(1, (utf8.offset(to, 25) or #to + 1) - 1)
@@ -5159,13 +4837,12 @@ local function rename(m, words)
 	say(keepFile() and "Saved as " .. to .. "." or "The name could not be saved.")
 	return true
 end
-
 local function me()
 	local c = player.Character
 	local h, r = c and c:FindFirstChildOfClass("Humanoid"), c and c:FindFirstChild("HumanoidRootPart")
 	if h and r and h.Health > 0 then return h, r end
 end
-local function body() -- how you move now, and the part that moves
+local function body()
 	local h, r = me()
 	if not h then return end
 	local c = h.SeatPart and Car.find()
@@ -5176,16 +4853,14 @@ local function menus() return Clicks.menus() end
 local MOVE = { W = 1, A = 1, S = 1, D = 1, Up = 1, Down = 1, Left = 1, Right = 1, Space = 1 }
 local NEVER = { Unknown = 1, Escape = 1, Slash = 1, LeftMeta = 1, RightMeta = 1, RightShift = 1, RightBracket = 1, Print = 1 }
 local function keyOf(id) for i, o in feats[id].o do if o.type == "key" then return val(id, i - 1) end end end
-local function own(name) -- keys of Zeko: pressing them again would switch the function off
+local function own(name)
 	if NEVER[name] or name == keyOf(ID) or name == keyOf(REC) then return true end
 	for id, f in feats do for i, o in f.o do if o.type == "key" and val(id, i - 1) == name and not (f.fixed and id ~= "alloff") and act.ready(id) then return true end end end
 	return false
 end
-
----------------------------------------------------------------- recording
 local rec
 local function r2(x) return math.round(x * 100) / 100 end
-local function buttonAt(m) -- the game's own button under the mouse, by its names
+local function buttonAt(m)
 	local top = player:FindFirstChildOfClass("PlayerGui")
 	local ok, all = pcall(function() return top:GetGuiObjectsAtPosition(m.X, m.Y - INSET) end)
 	for _, o in ok and all or {} do
@@ -5193,13 +4868,13 @@ local function buttonAt(m) -- the game's own button under the mouse, by its name
 			local way, up, down = {}, o, top
 			while up and up ~= top do table.insert(way, 1, up.Name) up = up.Parent end
 			for _, n in way do down = down and down:FindFirstChild(n) end
-			return down == o and way or nil -- two with the same name: the place on the screen has to do
+			return down == o and way or nil
 		end
 	end
 end
 local function stamp(e) if rec then e[1] = r2(os.clock() - rec.from) table.insert(rec.e, e) return e end end
 on(UIS.InputBegan, function(input)
-	if not rec or menus() or UIS:GetFocusedTextBox() then return end -- what you type is never kept
+	if not rec or menus() or UIS:GetFocusedTextBox() then return end
 	local kind = input.UserInputType
 	if kind == Enum.UserInputType.Keyboard then
 		local name = input.KeyCode.Name
@@ -5209,7 +4884,7 @@ on(UIS.InputBegan, function(input)
 		rec.down[name] = stamp({ 0, "k", name, 1, moves and 1 or nil })
 	elseif kind == Enum.UserInputType.MouseButton1 then
 		local now, r = os.clock(), rec
-		Run.RenderStepped:Wait() -- the mouse position is one frame late
+		Run.RenderStepped:Wait()
 		local m, cam = UIS:GetMouseLocation(), workspace.CurrentCamera
 		local way = buttonAt(m)
 		if rec ~= r or Clicks.onButton(m, way) then return end
@@ -5227,7 +4902,7 @@ on(UIS.InputEnded, function(input)
 	if not rec then return end
 	if input.UserInputType == Enum.UserInputType.MouseButton1 then
 		local now, r = os.clock(), rec
-		for _ = 1, 2 do Run.RenderStepped:Wait() end -- a quick click ends before its start is written down
+		for _ = 1, 2 do Run.RenderStepped:Wait() end
 		local from = r.down.mouse
 		if rec ~= r or not from then return end
 		r.down.mouse = nil
@@ -5250,11 +4925,11 @@ local function sample()
 		local moved = (p - Vector3.new(last[2], last[3], last[4])).Magnitude > 0.3
 		local turned = math.abs(math.atan2(math.sin(yaw - last[5]), math.cos(yaw - last[5]))) + math.abs(pitch - last[6]) > 0.03
 		if not moved and not turned and mode == last[7] then return end
-		if now - last[1] > 0.25 then local q = table.clone(last) q[1] = r2(now - 0.1) table.insert(rec.p, q) end -- you stood still until now
+		if now - last[1] > 0.25 then local q = table.clone(last) q[1] = r2(now - 0.1) table.insert(rec.p, q) end
 	end
 	table.insert(rec.p, { r2(now), r2(p.X), r2(p.Y), r2(p.Z), r2(yaw), r2(pitch), mode, r2(look.X), r2(look.Y), r2(look.Z) })
 end
-local function finish(r) -- cuts off the waiting before and after, and drops what the way already does
+local function finish(r)
 	for name, e in r.down do table.insert(r.e, name == "mouse" and { r.long, "m", 0, e[4], e[5] } or { r.long, "k", name, 0, e[5] }) end
 	table.sort(r.e, function(a, b) return a[1] < b[1] end)
 	local a, still = r.p[1], true
@@ -5268,7 +4943,7 @@ local function finish(r) -- cuts off the waiting before and after, and drops wha
 	local e = {}
 	for _, x in r.e do if still or not x[5] or x[2] == "m" then table.insert(e, x) first, last = math.min(first, x[1]), math.max(last, x[1]) end end
 	for _, x in r.j do first, last = math.min(first, x), math.max(last, x) end
-	if last == 0 then return end -- nothing happened
+	if last == 0 then return end
 	local cut, p, j = math.max(first - 0.2, 0), {}, {}
 	for i, q in r.p do
 		local after = r.p[i + 1]
@@ -5299,22 +4974,18 @@ end, stop = function()
 	local ok = keepFile()
 	task.defer(function() say(ok and "Saved. You can give it a name." or "The macro could not be saved.") if S.page == "controls" then redraw() end end)
 end }
-
----------------------------------------------------------------- the way, by time
-local function at(m, t) -- place, sample before, sample after, how far between them
+local function at(m, t)
 	local p, lo, hi = m.p, 1, #m.p
 	while hi - lo > 1 do local k = (lo + hi) // 2 if p[k][1] <= t then lo = k else hi = k end end
 	local a, b = p[lo], p[hi]
 	local k = hi == lo and 0 or math.clamp((t - a[1]) / math.max(b[1] - a[1], 1e-3), 0, 1)
 	return Vector3.new(a[2], a[3], a[4]):Lerp(Vector3.new(b[2], b[3], b[4]), k), a, b, k
 end
-local function nearestTime(m, p, from, to) -- the moment you were closest to p
+local function nearestTime(m, p, from, to)
 	local best, d = from, math.huge
 	for t = from, to, 0.1 do local x = (at(m, t) - p).Magnitude if x < d then best, d = t, x end end
 	return best, d
 end
-
----------------------------------------------------------------- playing
 local pl
 local function release()
 	for name in pl.held do V:SendKeyEvent(false, Enum.KeyCode[name], false, game) end
@@ -5338,7 +5009,7 @@ local function quit(words)
 	if h then h:Move(Vector3.zero) end
 	pl = nil
 	act.stopped(ID)
-	keepFile() -- what it learned
+	keepFile()
 	if words then task.defer(say, words) end
 end
 local function again() if pl.early then pl.early.ok = math.min(pl.early.ok + 1, 9) pl.early = nil end pl.t, pl.ei, pl.ji, pl.used, pl.way, pl.tried, pl.fails, pl.best, pl.back = 0, 1, 1, {}, nil, {}, 0, nil, false end
@@ -5357,8 +5028,6 @@ act.run[ID] = { start = function()
 	pl = { m = m, loops = 0, held = {}, sent = {}, free = false, stuck = 0 }
 	again()
 end, stop = function() quit() end }
-
--- Keys and clicks. False means: wait here for a moment
 local function find(way)
 	local o = player:FindFirstChildOfClass("PlayerGui")
 	for _, n in way do o = o and o:FindFirstChild(n) end
@@ -5395,11 +5064,11 @@ local function click(e)
 		end
 		pl.since, pl.aim = nil, to
 		V:SendMouseMoveEvent(to.X, to.Y, game)
-		return false -- the game sees the mouse there one picture later
+		return false
 	end
 	local to = pl.aim
 	pl.aim = nil
-	if Clicks.onButton(to, e[6]) then return true end -- never a button of Roblox or Zeko
+	if Clicks.onButton(to, e[6]) then return true end
 	pl.mouse, pl.onButton = to, e[6] ~= false and e[6] ~= nil
 	V:SendMouseButtonEvent(to.X, to.Y, 0, true, game, 0)
 	return true
@@ -5419,7 +5088,6 @@ local function events()
 		pl.ei += 1
 	end
 end
--- Your own hands always win
 local function hands()
 	if UIS:GetFocusedTextBox() or menus() then return false end
 	for k in MOVE do
@@ -5427,8 +5095,6 @@ local function hands()
 	end
 	return false
 end
-
----------------------------------------------------------------- stuck: ways out, and what helped at which place
 local FOOT, WING = { "jump", "around", "again", "left", "right", "back" }, { "up", "left", "right", "back" }
 local function spotNear(p, far, mode)
 	for i, s in pl.m.l do if s.mode == mode and ((s.p and Vector3.new(s.p[1], s.p[2], s.p[3]) or p + UP * 1e4) - p).Magnitude < far then return s, i end end
@@ -5436,7 +5102,7 @@ end
 local function begin(k, p, early) pl.way = { k = k, at = os.clock(), from = p, early = early, t = pl.t } pl.best = nil end
 local function stuck(p, mode)
 	local s, i = spotNear(p, mode == WALK and 6 or 30, mode)
-	if s and pl.early == s and os.clock() - pl.earlyAt < 4 then -- it did not help this time
+	if s and pl.early == s and os.clock() - pl.earlyAt < 4 then
 		s.bad = (s.bad or 0) + 1
 		if s.bad > s.ok then table.remove(pl.m.l, i) end
 		pl.early = nil
@@ -5461,7 +5127,6 @@ local function ended(ok, mode)
 	elseif #pl.m.l < 80 then table.insert(pl.m.l, { p = { r2(w.from.X), r2(w.from.Y), r2(w.from.Z) }, way = w.k, ok = 1, bad = 0, mode = mode }) end
 	pl.used[spotNear(w.from, 40, mode) or 0] = true
 end
--- Places it knows: do what helped before it gets stuck
 local function ahead(p, mode)
 	if pl.early and os.clock() - pl.earlyAt > 4 then pl.early.ok = math.min(pl.early.ok + 1, 9) pl.early = nil end
 	for _, s in pl.m.l do
@@ -5475,15 +5140,13 @@ local function noGain(d, time)
 	if not pl.best or d < pl.best - 0.7 then pl.best, pl.bestAt = d, os.clock() return false end
 	return os.clock() - pl.bestAt > time
 end
-
----------------------------------------------------------------- on foot
 local function walk(h, r, to, look)
 	local d = to - r.Position
 	local f = d * FLAT
 	if f.Magnitude > 0.3 then h:Move(f.Unit * math.min(f.Magnitude / 1.2, 1))
 	else h:Move(look and math.abs(d.Y) > 1.5 and h:GetState() == Enum.HumanoidStateType.Climbing and look or Vector3.zero) end
 end
-local function around(w, h, r) -- asks Roblox for a way around. Gives back nil while it walks, then if it got there
+local function around(w, h, r)
 	if not w.goal then
 		w.goalT = w.join and pl.t or math.min(pl.t + (w.early and 2 or 1), pl.m.long)
 		w.goal = at(pl.m, w.goalT)
@@ -5513,7 +5176,7 @@ local function onFoot(dt, h, r)
 	local w = pl.way
 	if w then
 		local past = os.clock() - w.at
-		if w.k == "again" and not w.goal then -- a missed jump: go back to where it still went well
+		if w.k == "again" and not w.goal then
 			pl.t = nearestTime(m, p, math.max(pl.t - 6, 0), math.max(pl.t - 0.6, 0))
 			for i, x in m.j do if x >= pl.t then pl.ji = i break end end
 		end
@@ -5532,9 +5195,9 @@ local function onFoot(dt, h, r)
 		if past > (w.k == "jump" and 0.3 or 0.9) and off < 2.6 then ended(true, WALK) elseif past > (w.k == "jump" and 0.9 or 1.5) then ended(false, WALK) end
 		return w.early and w.k == "jump"
 	end
-	if off > 9 and not pl.back then begin("around", p) pl.way.join = true return false end -- far off: find a way there
+	if off > 9 and not pl.back then begin("around", p) pl.way.join = true return false end
 	walk(h, r, to, Vector3.new(a[8], 0, a[10]))
-	if off > 3 then if noGain(off, 0.8) then stuck(p, WALK) end return false end -- well before the clock stands still, or it would never get here
+	if off > 3 then if noGain(off, 0.8) then stuck(p, WALK) end return false end
 	pl.best = nil
 	if not pl.back then
 		while m.j[pl.ji] and m.j[pl.ji] <= pl.t do h.Jump = true pl.ji += 1 end
@@ -5542,8 +5205,6 @@ local function onFoot(dt, h, r)
 	end
 	return true, math.clamp((3.4 - off) / 1.4, 0, 1)
 end
-
----------------------------------------------------------------- driving and flying: pushed along the way, never into a wall
 local function pushed(dt, mode, root, h, c)
 	local m, p = pl.m, root.Position
 	if mode == CAR and not pl.rig then pl.tapped = os.clock() + 0.6 if not Car.awake(c) then return false end end
@@ -5593,9 +5254,7 @@ local function pushed(dt, mode, root, h, c)
 	end
 	return go ~= false, go
 end
-
----------------------------------------------------------------- one step of time
-local function put_(mode, root, h, c) -- the way back by teleport
+local function put_(mode, root, h, c)
 	local to, a = at(pl.m, 0)
 	local cf = CFrame.lookAt(to, to + Car.flat(Vector3.new(a[8], 0, a[10])))
 	if mode == CAR then Car.put(c, cf) else act.travel(cf) end
@@ -5610,7 +5269,7 @@ local function tick_(dt, mode, root, h, c)
 	local go, k = true, 1
 	if not m.still then
 		local _, a = at(m, pl.t)
-		if a[7] == CAR and mode ~= CAR or a[7] ~= CAR and mode == CAR then -- it was in a car here, or on foot
+		if a[7] == CAR and mode ~= CAR or a[7] ~= CAR and mode == CAR then
 			unrig()
 			pl.away = pl.away or os.clock()
 			if a[7] ~= CAR then if os.clock() - pl.away > 0.5 then h.Sit = false h.Jump = true end
@@ -5645,7 +5304,7 @@ local function step(dt, late)
 	if not mode then if not pl.dead then pl.dead = true release() unrig() end return end
 	if pl.dead then pl.dead = nil again() say("You died, so the macro starts again.") end
 	local foot = pl.m.still or mode == WALK and at(pl.m, pl.t) and select(2, at(pl.m, pl.t))[7] ~= FLY
-	if foot ~= late then return end -- walking after Roblox's own controls, driving and flying before each physics step
+	if foot ~= late then return end
 	if hands() then
 		if pl.free then
 			if val(ID, 6) == "Stop" then return quit("You took over.") end
@@ -5667,10 +5326,8 @@ local function safe(dt, late)
 	pl = nil
 end
 on(Run.PreSimulation, function(dt) safe(dt, false) end)
-
----------------------------------------------------------------- the small bar on the screen
 local function time_(s) s = math.floor(s) return string.format("%d:%02d", s // 60, s % 60) end
-local function toggle(id) -- one click, from the screen, the page or the key
+local function toggle(id)
 	if not isOn(ID) then S.on[ID] = true save() apply() end
 	if act.active(id) then return act.halt(id) end
 	if not isShut then shut(true) end
@@ -5678,7 +5335,7 @@ local function toggle(id) -- one click, from the screen, the page or the key
 end
 local key = act.key
 function act.key(k)
-	if isOn(ID) then for _, id in { ID, REC } do if k.Name == keyOf(id) then return toggle(id) end end end -- while Macros is on its keys win, in a car too
+	if isOn(ID) then for _, id in { ID, REC } do if k.Name == keyOf(id) then return toggle(id) end end end
 	key(k)
 end
 local bar, follow = act.float(ID, 0.5, 0.2)
@@ -5753,8 +5410,6 @@ parts[ID] = function(dt)
 	end
 end
 order[#order + 1] = ID
-
----------------------------------------------------------------- the list in the menu
 local sure
 local WAYS = { [WALK] = "walking", [CAR] = "driving", [FLY] = "flying" }
 function special.macros(parent)
@@ -5803,30 +5458,24 @@ function special.macros(parent)
 end
 act.macro = { playing = function() return pl end, recording = function() return rec end, all = M, save = keepFile }
 act.off[#act.off + 1] = function() if rec then rec = nil end quit() end
-
 end) into = binds if not ok then warn("Zeko page z-macros.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
--- Driving Empire only: deliveries with teleports. The page itself is in roblox/games/driving-empire.json, not on the site.
--- The game's own rules: 25 studs around a circle count, on foot too. A delivery faster than 10 seconds is not paid.
--- A trailer adds boxes and keeps them when you get out, but it is gone when you are far away, so each pickup gets a new one.
 if game.GameId ~= 1202096104 then return end
 local ID = "delivery"
 local RS, parts, order = game:GetService("ReplicatedStorage"), act.camera.parts, act.camera.order
 local me, Rem = game:GetService("Players").LocalPlayer, RS:WaitForChild("Remotes", 10)
 local MODE = { Easy = "Safe", Hard = "HighRisk" }
-local LEAST = 10.8 -- seconds from the first box to the drop-off
-local s, last, run = nil, nil, 0 -- the delivery the game reports, how the last one ended, and the number of this run (a stop raises it)
+local LEAST = 10.8
+local s, last, run = nil, nil, 0
 local doing, done, money, least, best = "", 0, 0, LEAST, nil
-
 on(Rem.DeliveryStateChanged.OnClientEvent, function(x) s = x end)
 on(Rem.DeliveryCompleted.OnClientEvent, function(x) last = x end)
 local function send(name, ...) Rem[name]:FireServer(...) end
 local function root() local _, r = act.player.me() return r end
 local function comma(n) local t = tostring(math.floor(n)) repeat local k t, k = t:gsub("^(%d+)(%d%d%d)", "%1,%2") until k == 0 return t end
-
 local function work(n)
 	local function live() return n == run end
-	local function wait_(sec, f) -- true as soon as f is true
+	local function wait_(sec, f)
 		local till = os.clock() + sec
 		while live() do
 			if f and f() then return true end
@@ -5836,14 +5485,13 @@ local function work(n)
 		return false
 	end
 	local function hum() local c = me.Character return c and c:FindFirstChildOfClass("Humanoid") end
-	-- Leaves the seat. The game reports a car that teleports, and it measures a circle from the seat as long as there is one
 	local function out()
 		local h = hum()
 		if not h then return false end
 		for try = 1, 3 do
 			local seat = h.SeatPart
 			if not seat then return true end
-			if try == 2 and seat:IsA("VehicleSeat") then seat:Sit(h) wait_(0.4) end -- half out: sit down properly, then leave
+			if try == 2 and seat:IsA("VehicleSeat") then seat:Sit(h) wait_(0.4) end
 			if try == 3 and s and s.ItemsCarried == 0 then send("VehicleEvent", "Despawn") wait_(0.6) end
 			h.Sit = false
 			h:ChangeState(Enum.HumanoidStateType.Jumping)
@@ -5858,21 +5506,17 @@ local function work(n)
 		r.AssemblyLinearVelocity, r.AssemblyAngularVelocity = Vector3.zero, Vector3.zero
 		r.CFrame = CFrame.new(p + Vector3.new(0, 4, 0)) * r.CFrame.Rotation
 	end
-	-- Loads a far circle before the jump. Landing before it is there is what gets a delivery stuck
 	local ahead
 	local function load(p)
 		if ahead == p then return end
 		ahead = p
 		task.spawn(function() pcall(me.RequestStreamAroundAsync, me, p, 5) end)
 	end
-	-- After a jump the game asks for the boxes before its server has seen you arrive. That is refused, and it never
-	-- asks again while you stand there: the delivery is stuck. So the same question is sent once more a moment later
 	local function ask(p)
 		for _, x in game:GetService("CollectionService"):GetTagged("DeliveryLocation") do
 			if x:IsA("BasePart") and (x.Position - p).Magnitude < 1 then send("DeliveryLocationInteracted", x) return end
 		end
 	end
-	-- Stands in a circle until ready() is true. When nothing changes for a while: out of the circle and in again
 	local function stand(p, ready, change, sec)
 		go(p)
 		local first = change()
@@ -5887,30 +5531,29 @@ local function work(n)
 				if tries > 4 then return false end
 				doing = "Stuck, going out and in"
 				go(p + Vector3.new(60, 3, 0))
-				wait_(1.2) -- the game looks only once a second
+				wait_(1.2)
 				go(p)
 				since, again = os.clock(), os.clock() + 0.35
-			elseif r and (r.Position - p).Magnitude > 20 then go(p) end -- fell or was pushed out
+			elseif r and (r.Position - p).Magnitude > 20 then go(p) end
 			task.wait(0.05)
 		end
 		return live() and ready()
 	end
-
 	local function job(want)
-		if not s then -- the game only tells it when something changes, so after a restart ask its own file
+		if not s then
 			local x = act.delivery.ask(function() return require(RS.Modules.Client.Jobs.Tasks.DeliveryJobTask).GetCurrentDeliveryState() end)
 			if not s and type(x) == "table" and x.ItemsCarried then s = x end
 		end
 		if s and s.DeliveryMode == want then return true end
-		if s and s.ItemsCarried > 0 then return true end -- first bring what is on board
-		if me.Team and me.Team.Name == "Delivery Driver" then -- the game only tells the state when something changes
+		if s and s.ItemsCarried > 0 then return true end
+		if me.Team and me.Team.Name == "Delivery Driver" then
 			if not s then send("SetDeliveryMode", want == "Safe" and "HighRisk" or "Safe") wait_(1.2) end
 			send("SetDeliveryMode", want)
 		else
 			send("RequestStartJobSession", "Delivery", "jobPad", want)
 		end
 		if wait_(3, function() return s and s.DeliveryMode == want end) then return true end
-		local near, far = nil, math.huge -- at a job circle it always works
+		local near, far = nil, math.huge
 		for _, x in game:GetService("CollectionService"):GetTagged("DeliveryLocation") do
 			local r = root()
 			local d = r and x:IsA("BasePart") and (x.Position - r.Position).Magnitude or math.huge
@@ -5922,10 +5565,7 @@ local function work(n)
 		send("RequestStartJobSession", "Delivery", "jobPad", want)
 		return wait_(4, function() return s and s.DeliveryMode == want end)
 	end
-
 	local function mine() return workspace.Vehicles:FindFirstChild(me.Name) end
-	-- The game still says "towing" for a moment after the trailer is gone, so look where it really is.
-	-- It also takes away a trailer you were far from, so one that is not near you now doesn't count
 	local function towed(p)
 		local r = root()
 		for _, x in workspace.Towables:GetChildren() do
@@ -5947,7 +5587,6 @@ local function work(n)
 		v = Vector3.new(v.X, 0, v.Z)
 		send("VehicleEvent", "SpawnHere", best.car, nil, nil, v.Magnitude > 0.01 and v.Unit or Vector3.zAxis, false)
 		if not wait_(5, function() return mine() and mine() ~= old end) then return end
-		-- The seat comes a moment after the truck. Leaving before that ends in a seat you can't get out of
 		wait_(2, function() local h = hum() return h and h.SeatPart and mine() and h.SeatPart:IsDescendantOf(mine()) end)
 		wait_(0.15)
 		for _ = 1, 3 do
@@ -5957,7 +5596,6 @@ local function work(n)
 		end
 		wait_(4, function() return towed(p) and s.MaxCapacity > plain end)
 	end
-
 	local bad = 0
 	while live() do
 		local want, tow = MODE[val(ID, 2)], val(ID, 3) == "On"
@@ -6000,8 +5638,6 @@ local function work(n)
 		wait_(0.3)
 	end
 end
-
--- Reading the game's own files takes rights away from the thread, so each question gets its own one
 act.delivery = {}
 function act.delivery.ask(f)
 	local got, ended
@@ -6010,7 +5646,6 @@ function act.delivery.ask(f)
 	while not ended and os.clock() < till do task.wait(0.05) end
 	return got
 end
--- Your truck and trailer that carry the most
 function act.delivery.find()
 	return act.delivery.ask(function()
 		local got
@@ -6028,7 +5663,7 @@ function act.delivery.find()
 			local okx, extra = pcall(V.GetVehicleExtraCargoCapacity, car)
 			extra = okx and tonumber(extra) or 0
 			local okt, kind = pcall(V.GetVehicleType, car)
-			local semi = okt and tostring(kind) == "Semi" -- the long one, when two carry the same
+			local semi = okt and tostring(kind) == "Semi"
 			for _, t in can do
 				if got and (t.n + extra < got.n or t.n + extra == got.n and (got.semi or not semi)) then break end
 				local ok, yes = pcall(T.CanVehicleTowTowable, car, t.id, me)
@@ -6038,7 +5673,6 @@ function act.delivery.find()
 		return got
 	end)
 end
-
 local function here() return S.page == "drivingempire" and not isShut end
 act.run[ID] = {
 	start = function()
@@ -6071,16 +5705,12 @@ parts[ID] = function()
 end
 order[#order + 1] = ID
 function act.delivery.info() return { done = done, money = money, doing = doing, state = s, best = best } end
-
 function special.delivery(parent)
 	local top = make("Frame", parent, { Size = dim(1, 0, 0, 38), LayoutOrder = nextOrder() })
 	list(top, 6, true)
 	chip(top, act.active(ID) and "Stop" or "Start deliveries", { mode = "acc", order = 1 }, toggle)
 end
-
 end) into = binds if not ok then warn("Zeko page zz-driving-empire.lua: " .. tostring(err)) end end
-
----------------------------------------------------------------- mouse and keys
 local grab
 local Gui = game:GetService("GuiService")
 stage.InputBegan:Connect(function(input)
@@ -6109,7 +5739,6 @@ local function mouseMoved()
 		liveGrad.Offset = Vector2.new(x - 0.5, y - 0.5)
 	end
 end
--- Asked every frame: the move event can come before the new position is known
 local lastX, lastY
 on(Run.RenderStepped, function() local m = UIS:GetMouseLocation() if m.X ~= lastX or m.Y ~= lastY then lastX, lastY = m.X, m.Y mouseMoved() end end)
 on(UIS.InputEnded, function(input)
@@ -6130,7 +5759,6 @@ on(UIS.InputBegan, function(input)
 	elseif k == Enum.KeyCode.K and (UIS:IsKeyDown(Enum.KeyCode.LeftMeta) or UIS:IsKeyDown(Enum.KeyCode.LeftControl) or UIS:IsKeyDown(Enum.KeyCode.RightMeta)) then shut(false) task.defer(function() search:CaptureFocus() end)
 	elseif not Gui.MenuIsOpen then act.key(k) end
 end)
--- Roblox's own menu (Escape) always comes first
 on(Gui.MenuOpened, function() closeWheel(false) gui.Enabled = false end)
 on(Gui.MenuClosed, function() gui.Enabled = true end)
 on(UIS.WindowFocusReleased, function() closeWheel(false) slide, grab, pillGrab, L.hold = nil, nil, nil, false apply() end)
@@ -6153,7 +5781,6 @@ task.spawn(function()
 		end
 	end
 end)
-
 local Zeko = { version = D.version, state = S, look = L, act = act, put = put, val = val, apply = apply, redraw = redraw, shut = shut, openWheel = openWheel, closeWheel = closeWheel, point = point, facts = facts, gui = gui, rows = rows, stage = stage, link = link, scan = scan, peek = function(p) peek = p apply() end }
 function Zeko.stop()
 	if not alive then return end
@@ -6167,10 +5794,9 @@ function Zeko.stop()
 	if genv.Zeko == Zeko then genv.Zeko = nil end
 end
 genv.Zeko = Zeko
-
 apply()
 redraw()
 bar()
 gui.Parent = gethui()
 frost.Parent = game:GetService("Lighting")
-if genv.ZekoAuto then shut(true, true) else play(true) end -- started by itself: only the pill
+if genv.ZekoAuto then shut(true, true) else play(true) end

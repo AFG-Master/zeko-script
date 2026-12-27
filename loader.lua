@@ -1,4 +1,3 @@
--- Zeko loader: gets the pictures that are missing, then starts the newest Zeko
 local FROM = "https://raw.githubusercontent.com/AFG-Master/zeko-script/main/"
 if not game:IsLoaded() then game.Loaded:Wait() end
 for _, f in { "writefile", "isfile", "makefolder", "getcustomasset", "loadstring" } do

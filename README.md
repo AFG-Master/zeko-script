@@ -1,6 +1,6 @@
 # Zeko
 
-A clean Roblox menu for computers: movement, camera, world, screen, vehicles, farming, macros and themes. In Driving Empire it adds its own tab.
+Roblox menu for computers, with its own tab in Driving Empire.
 
 ## Start it
 
@@ -8,9 +8,6 @@ A clean Roblox menu for computers: movement, camera, world, screen, vehicles, fa
 loadstring(game:HttpGet("https://raw.githubusercontent.com/AFG-Master/zeko-script/main/loader.lua"))()
 ```
 
-Press `]` or click the Zeko pill to open the menu. The first start downloads the wallpapers, so it takes a little longer.
+Press `]` or click the Zeko pill to open the menu.
 
-## Good to know
-
-- Tested on a Mac with Opiumware. Windows is not tested yet.
-- Scripts can get your account banned. Use it at your own risk.
+Tested on a Mac with Opiumware, not on Windows yet. Scripts can get your account banned.
