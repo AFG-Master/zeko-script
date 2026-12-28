@@ -1,6 +1,6 @@
--- Zeko 1.18
+-- Zeko 1.19
 local Http, UIS, Run, Asset = game:GetService("HttpService"), game:GetService("UserInputService"), game:GetService("RunService"), game:GetService("AssetService")
-local D = Http:JSONDecode([==[{"version":"1.18","sprite":"1.18-42c178a9","logo":12,"games":[{"game":1202096104,"page":{"id":"drivingempire","name":"Driving Empire","fresh":0,"pic":49},"features":[{"id":"delivery","page":"drivingempire","name":"Deliveries","does":"Delivers again and again with teleports. Hard pays more, but outlaws can rob you. Trailer carries more boxes. The game can ban you for this.","opts":["delivery|Now|now","choice|Mode|Easy,Hard","choice|Trailer|Off,On"]}]}],"cell":76,"across":13,"icon":{"carfly":13,"roadster":14,"cartrick":15,"donut":16,"wheelie":17,"twowheels":18,"carhop":19,"corkscrew":20,"cardance":21,"carboost":22,"carnitro":23,"speedhold":24,"carbrake":25,"carsharp":26,"carcorner":27,"cargrip":28,"autopilot":29,"carrec":30,"carmark":31,"carwalls":32,"unstuck":33,"seatlock":34,"cardock":35,"cardash":36,"carshow":37,"panel":38,"star":39,"starred":40,"minus":41,"grow":42,"shrink":43,"down":44,"lock":45,"unlock":46,"plus":47,"close":48,"drivingempire":49},"themes":[{"id":"zeko","name":"Zeko Velvet","group":"Rich","wall":"velvet","bg":"#1e151d","w1":"#3e2c3a","w2":"#1c131b","acc":"#ff7566"},{"id":"oxblood","name":"Oxblood","group":"Rich","wall":"oxblood","bg":"#160a0c","w1":"#381418","w2":"#14080a","acc":"#ff7a6c"},{"id":"emerald","name":"Emerald","group":"Rich","wall":"emerald","bg":"#0a1713","w1":"#17382e","w2":"#091511","acc":"#e9d290"},{"id":"rose","name":"Rose Quartz","group":"Rich","wall":"rosequartz","bg":"#1f141a","w1":"#4a2c39","w2":"#1c1117","acc":"#ffb6c6"},{"id":"dusk","name":"Desert Dusk","group":"Rich","wall":"dunes","bg":"#1e1216","w1":"#48262a","w2":"#1a0f13","acc":"#ffb57d"},{"id":"black","name":"OLED Black","group":"Black","wall":"none","bg":"#000000","w1":"#000000","w2":"#000000","acc":"#f2f3f5","line":true,"set":{"opacity.0":100,"glass":false}},{"id":"obsidian","name":"Obsidian","group":"Black","wall":"obsidian","bg":"#0b0c0e","w1":"#24272c","w2":"#0a0b0d","acc":"#d3dce7"},{"id":"carbon","name":"Carbon","group":"Black","wall":"carbon","bg":"#0d0e10","w1":"#25272b","w2":"#0c0d0f","acc":"#ff7a4a"},{"id":"blackgold","name":"Black Gold","group":"Black","wall":"goldwaves","bg":"#0d0a05","w1":"#2b2110","w2":"#0b0804","acc":"#f2cb68"},{"id":"glacier","name":"Glacier","group":"Cool","wall":"glacier","bg":"#0a151d","w1":"#1a3a4b","w2":"#09131a","acc":"#a5e6fb"},{"id":"sapphire","name":"Sapphire","group":"Cool","wall":"sapphire","bg":"#0a0e20","w1":"#1a2658","w2":"#090c1c","acc":"#98baff"},{"id":"moonlight","name":"Moonlight","group":"Cool","wall":"moonlight","bg":"#0d131c","w1":"#24344a","w2":"#0b1018","acc":"#c6daf4"},{"id":"deepsea","name":"Deep Sea","group":"Cool","wall":"deepsea","bg":"#07161b","w1":"#103a46","w2":"#061318","acc":"#76e6d9"},{"id":"aurora","name":"Aurora","group":"Cool","wall":"aurora","bg":"#081418","w1":"#143640","w2":"#071114","acc":"#66f0bb"},{"id":"liquid","name":"Liquid","group":"From Future Hub","wall":"spheres","bg":"#0c0e16","w1":"#2a3147","w2":"#0a0c13","acc":"#6aaeff"},{"id":"neon","name":"Neon Circuit","group":"From Future Hub","wall":"neon","bg":"#120809","w1":"#331315","w2":"#100708","acc":"#ff6650"}],"walls":[{"id":"velvet","name":"Velvet"},{"id":"obsidian","name":"Obsidian"},{"id":"glacier","name":"Glacier"},{"id":"sapphire","name":"Sapphire"},{"id":"emerald","name":"Emerald"},{"id":"oxblood","name":"Oxblood"},{"id":"rosequartz","name":"Rose Quartz"},{"id":"moonlight","name":"Moonlight"},{"id":"dunes","name":"Desert Dusk"},{"id":"aurora","name":"Aurora"},{"id":"deepsea","name":"Deep Sea"},{"id":"carbon","name":"Carbon"},{"id":"goldwaves","name":"Gold Waves"},{"id":"spheres","name":"Spheres"},{"id":"neon","name":"Neon Circuit"}],"pages":[{"id":"home","name":"Home","pic":1,"fresh":0},{"id":"appearance","name":"Appearance","pic":2,"fresh":0},{"id":"player","name":"Player","pic":3,"fresh":0},{"id":"camera","name":"Camera","pic":4,"fresh":0},{"id":"world","name":"World","pic":5,"fresh":0},{"id":"screen","name":"Screen","pic":6,"fresh":0},{"id":"controls","name":"Controls","pic":7,"fresh":1},{"id":"farm","name":"Farm","pic":8,"fresh":1},{"id":"vehicle","name":"Vehicle","pic":9,"fresh":0},{"id":"speed","name":"Performance","pic":10,"fresh":0},{"id":"settings","name":"Settings","pic":11,"fresh":0}],"features":[{"id":"alloff","page":"home","name":"Everything off","does":"Stops every function. Your settings stay.","opts":["key|Key|BackSlash"],"fixed":true},{"id":"favourites","page":"home","name":"Favourites","does":"Functions you marked with the star.","opts":[],"fixed":true},{"id":"profiles","page":"home","name":"Settings for each game","does":"Each game keeps its own switches and values. Look, keys and favourites are the same everywhere.","opts":[],"on":true},{"id":"slots","page":"appearance","name":"My slots","does":"They keep the look only. Everything else saves by itself.","key":"]","opts":["slots|Slots|5"],"fixed":true},{"id":"theme","page":"appearance","name":"Themes","does":"Point to preview, click to keep.","opts":["gallery|Theme|themes|obsidian"],"fixed":true},{"id":"wallpaper","page":"appearance","name":"Wallpaper","does":"Goes with any theme.","opts":["gallery|Picture|walls|auto","slider|Strength|0|100|100|%","slider|Darken|0|90|15|%","slider|Zoom|100|200|100|%","choice|Motion|Still,Slow drift"],"fixed":true},{"id":"photo","page":"appearance","name":"Your own photo","does":"From your computer, a link or a Roblox image ID.","opts":["upload|Photo|image","link|Address|image"],"fixed":true},{"id":"glass","page":"appearance","name":"Liquid glass","does":"Turn it off for a flat look. Frosted blurs the game behind the menu.","opts":["choice|Style|Clear,Frosted,Dark","slider|Edge light|0|100|60|%","slider|Shine|0|100|40|%","slider|Follows mouse|0|100|70|%"],"on":true},{"id":"opacity","page":"appearance","name":"Window opacity","does":"0 keeps only the text and buttons.","opts":["slider|Opacity|0|100|86|%"],"fixed":true},{"id":"autocolor","page":"appearance","name":"Theme from picture","does":"Builds every colour from your wallpaper.","opts":["choice|Mood|Soft,Strong"]},{"id":"readable","page":"appearance","name":"Readable text","does":"Darkens bright pictures behind the text.","opts":["choice|Amount|Normal,Extra"],"on":true},{"id":"size","page":"appearance","name":"Size and spacing","does":"The button next to the page name hides the left side.","opts":["slider|Menu size|70|120|100|%","slider|Text size|85|125|100|%","slider|Row spacing|2|18|7|px","choice|Sidebar|Full,Icons only,Hidden"],"fixed":true},{"id":"shape","page":"appearance","name":"Shape and shadow","does":"Corners and how much the window floats.","opts":["slider|Round corners|0|32|18|px","slider|Shadow|0|100|60|%"],"fixed":true},{"id":"font","page":"appearance","name":"Font","does":"For the whole menu.","opts":["choice|Font|Inter,Nunito,Montserrat"],"fixed":true},{"id":"anim","page":"appearance","name":"Opening and pill","does":"How the menu opens. Drag the pill anywhere, or hide it and use Right Shift.","opts":["choice|Style|Grow from pill,Zoom,Slide,Fade","slider|Time|0.1|1|0.4|s","choice|Pill shows|Name,Clock,FPS,Hidden"],"on":true},{"id":"speed","page":"player","name":"Walk speed","section":"Move","does":"Walk and run faster. Try another method if a game locks your speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Speed|16|200|40|","choice|Method|Normal,CFrame,Velocity"]},{"id":"jump","page":"player","name":"Jump","section":"Move","does":"Air jumps let you jump again while you fall. Velocity is for games that lock your jump.","opts":["key|Key|J","choice|Key mode|Press,Hold","slider|Height|7|100|20|","choice|Air jumps|Off,On","choice|Method|Normal,Velocity"]},{"id":"fly","page":"player","name":"Fly","section":"Move","does":"W A S D, Space up, Q down, Shift faster. Try another method if a game stops you.","opts":["key|Key|F","choice|Key mode|Press,Hold","slider|Speed|10|200|50|","choice|Style|Normal,Superhero","choice|Method|Normal,Velocity,CFrame"]},{"id":"airwalk","page":"player","name":"Air walk","section":"Move","does":"Walk on air at the height you are. Jump to go a step higher, hold Q to go lower.","opts":["key|Key|X","choice|Key mode|Press,Hold"]},{"id":"noclip","page":"player","name":"Walk through walls","section":"Move","does":"Floors still hold you. CFrame is for games that keep making you solid.","opts":["key|Key|N","choice|Key mode|Press,Hold","choice|Method|Normal,CFrame"]},{"id":"water","page":"player","name":"Walk on water","section":"Move","does":"Water holds you like solid ground.","opts":["key|Key|H","choice|Key mode|Press,Hold"]},{"id":"clicktp","page":"player","name":"Click teleport","section":"Teleport and use","does":"Hold the key and click where you want to be.","opts":["key|Key|T","choice|Key mode|Hold,Press"]},{"id":"back","page":"player","name":"Back to where you died","section":"Teleport and use","does":"Takes you back to where you last stood before you died.","opts":["key|Key|Y","choice|When|I press the key,By itself"]},{"id":"instant","page":"player","name":"Instant interact","section":"Teleport and use","does":"E buttons work right away, without holding. Not in games that check it.","opts":[]},{"id":"antivoid","page":"player","name":"Anti-void","section":"Protection","does":"Catches you when you fall off the map. Safe spot puts you back, Bounce throws you up again.","opts":["choice|When you fall|Safe spot,Bounce"]},{"id":"nofall","page":"player","name":"No fall damage","section":"Protection","does":"Slows you down just before you land. Works in games that look at your landing speed.","opts":[]},{"id":"shield","page":"player","name":"Kill-part shield","section":"Protection","does":"Lava, spikes and other deadly parts can't touch you. It can miss some.","opts":[]},{"id":"antifling","page":"player","name":"Anti-fling","section":"Protection","does":"Other players can't push or fling you.","opts":[]},{"id":"antiragdoll","page":"player","name":"Anti-ragdoll","section":"Protection","does":"You stay on your feet when something tries to knock you over.","opts":[]},{"id":"fov","page":"camera","name":"Field of view","does":"See more of the game around you, or less.","opts":["slider|Angle|40|120|90|°"]},{"id":"zoom","page":"camera","name":"Zoom key","does":"Look closer with a key.","opts":["key|Key|Z","choice|Key mode|Hold,Press","slider|Strength|2|10|4|x"]},{"id":"freecam","page":"camera","name":"Free camera","does":"You stay where you are. Mouse to look, W A S D to move, Q and E down and up, Shift faster.","opts":["key|Key|G","choice|Key mode|Press,Hold","choice|Style|Fly,Circle me","slider|Speed|1|100|30|","slider|Smoothness|0|100|50|%","slider|Tilt|-45|45|0|°"]},{"id":"view","page":"camera","name":"First or third person","does":"Pick your view, also in games that lock it. Some games use their own camera and won't change.","opts":["choice|View|First,Third,Shoulder","slider|Distance|4|30|12|"]},{"id":"zoomout","page":"camera","name":"Zoom out further","does":"Scroll out much further than the game allows.","opts":["slider|Limit|100|1000|400|"]},{"id":"bright","page":"world","name":"Full bright","does":"See clearly at night and in dark places.","opts":["slider|Strength|20|100|70|%"]},{"id":"time","page":"world","name":"Time of day","does":"Pick the hour you see, only on your screen.","opts":["slider|Hour|0|24|14|h","choice|Time|Stand still,Slowly moving"]},{"id":"haze","page":"world","name":"Fog","does":"0 takes the fog away. More adds it.","opts":["slider|Amount|0|100|0|%"]},{"id":"weather","page":"world","name":"Hide rain and snow","does":"Turns off weather that blocks your view.","opts":[]},{"id":"look","page":"world","name":"Colour look","does":"Changes the mood of the whole picture.","opts":["choice|Look|Warm,Cold,Vivid,Film,Black and white","slider|Strength|10|100|70|%"]},{"id":"crosshair","page":"screen","name":"Crosshair","does":"Your own marker in the middle of the screen.","opts":["preview|Preview|crosshair","choice|Shape|Cross,Dot,Circle","slider|Size|4|40|14|","choice|Colour|White,Green,Red,Theme"]},{"id":"stats","page":"screen","name":"FPS, ping and speed","does":"A small bar. Drag it anywhere while Zeko is open.","opts":["choice|Show|All,FPS and ping,FPS","choice|Speed in|mph,km/h,studs"]},{"id":"keysview","page":"screen","name":"Key display","does":"Shows the keys you press, useful in videos. Drag it anywhere while Zeko is open.","opts":["choice|Show|Keys and mouse,Keys","slider|Size|60|160|100|%"]},{"id":"shiftlock","page":"controls","name":"Shift lock","section":"Mouse and walking","does":"Locks the mouse and turns you with the camera, also in games without it.","opts":["key|Key|V","choice|Key mode|Press,Hold"]},{"id":"autowalk","page":"controls","name":"Auto walk","section":"Mouse and walking","does":"Keeps you walking where you look. A and D steer, W or S stops it.","opts":["key|Key|U"]},{"id":"autoclick","page":"controls","name":"Auto clicker","section":"Mouse and walking","does":"Clicks where your mouse is. Waits while a menu is open.","opts":["key|Key|K","choice|Key mode|Press,Hold","slider|Clicks a second|1|30|10|"]},{"id":"sensitivity","page":"controls","name":"Mouse speed","section":"Mouse and walking","does":"Each game remembers its own speed.","opts":["slider|Speed|10|300|100|%"]},{"id":"macros","page":"controls","name":"Macros","section":"Macros","does":"Do something once and Zeko repeats it. Each game keeps its own. Repeat 0 goes on until you stop it.","opts":["macros|Macros|macros","slider|Repeat|0|200|1|x","slider|Wait between|0|60|0|s","slider|Faster|0.5|3|1|x","choice|Way back|Walk,Teleport","choice|When you move|Pause,Stop","choice|Turn the camera|On,Off"],"tag":"Updated"},{"id":"farm","page":"farm","name":"Farm","does":"Collect something once to save it, or let Zeko find things. Games that check for farming can ban you.","opts":["farm|Things|things","choice|How to move|Auto,Walk,Fly,Instant","slider|Speed|20|250|90|","choice|Save what I collect|On,Off"],"tag":"Updated"},{"id":"carfly","page":"vehicle","name":"Car fly","group":"Fly","short":"Fly","does":"W A S D, E up, Q down, Shift faster. Hold the right mouse button to steer.","opts":["key|Key|Y","choice|Key mode|Press,Hold","slider|Speed|10|1000|150|","slider|Faster with Shift|1.5|5|2|x","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Climb speed|10|100|50|%","slider|Smoothness|1|10|5|","slider|Lean in turns|0|45|20|°","choice|Tilt when climbing|On,Off","choice|Through walls|Off,On"]},{"id":"roadster","page":"vehicle","name":"Roadster","group":"Fly","short":"Roadster","does":"Hovers over the ground. W A S D, E up, Q down, Shift for thrust. Hold the right mouse button to steer.","opts":["key|Key|Semicolon","choice|Key mode|Press,Hold","slider|Speed|40|1000|160|","slider|Thrust with Shift|120|500|220|%","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Smoothness|1|10|5|","slider|Lean in turns|0|60|28|°","slider|Start height|0|80|0|","choice|Hold height|On,Off","choice|Float|On,Off","choice|Through walls|Off,On"]},{"id":"cartrick","page":"vehicle","name":"Car tricks","group":"Fly","short":"Tricks","does":"A roll while you fly. Hold W for a front flip, S for a back flip, A or D to pick the side.","opts":["key|Key|K"]},{"id":"donut","page":"vehicle","name":"Donut","group":"Show","short":"Donut","does":"Spins in tight circles on one spot. A or D picks the side, W and S move the circle.","opts":["key|Key|G","choice|Key mode|Press,Hold","slider|Spin speed|120|720|330|°","slider|Circle size|0|25|7|"]},{"id":"wheelie","page":"vehicle","name":"Wheelie","group":"Show","short":"Wheelie","does":"Drives on the back wheels. W A S D as always.","opts":["key|Key|Quote","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|How high|12|60|30|°"]},{"id":"twowheels","page":"vehicle","name":"Two wheels","group":"Show","short":"Two wheels","does":"Drives on one side. Hold A or D when you start to pick the side.","opts":["key|Key|LeftBracket","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|Lean|15|55|36|°"]},{"id":"carhop","page":"vehicle","name":"Hop and flip","group":"Show","short":"Hop","does":"Jumps off the road, flips and lands on its wheels. Front flip, S for a back flip, A or D for a roll.","opts":["key|Key|K","slider|Height|6|60|14|","choice|Trick|By your keys,Front flip,Back flip,Roll,Only hop"]},{"id":"corkscrew","page":"vehicle","name":"Corkscrew","group":"Show","short":"Corkscrew","does":"A big jump that turns and rolls at the same time. A or D picks the side.","opts":["key|Key|Backquote","slider|Height|12|80|22|","slider|Rolls|1|3|1|"]},{"id":"cardance","page":"vehicle","name":"Car dance","group":"Show","short":"Dance","does":"Bounces and rocks to a beat, like a lowrider. You can drive slowly too.","opts":["key|Key|Minus","choice|Key mode|Press,Hold","slider|Beats a minute|60|180|110|"]},{"id":"carboost","page":"vehicle","name":"Boost","group":"Drive","short":"Boost","does":"Hold the gas and the car keeps getting faster, up to your top speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Top speed|50|1500|450|","slider|Acceleration|10|400|70|"]},{"id":"carnitro","page":"vehicle","name":"Nitro","group":"Drive","short":"Nitro","does":"A burst of speed while you hold the button.","opts":["key|Key|LeftShift","choice|Key mode|Hold,Press","slider|Power|120|400|200|%"]},{"id":"speedhold","page":"vehicle","name":"Cruise","group":"Drive","short":"Cruise","does":"Keeps the speed you have. W takes it faster, S or Space stops it.","opts":["key|Key|Equals"]},{"id":"carbrake","page":"vehicle","name":"Strong brakes","group":"Drive","short":"Brakes","does":"Stops the car fast, also in the air. It can help when you reverse too.","opts":["key|Key|Space","choice|Key mode|Hold,Press","choice|When you reverse|Off,On"]},{"id":"carsharp","page":"vehicle","name":"Sharp turns","group":"Drive","short":"Sharp turns","does":"Turns tighter and slides less wide.","opts":["slider|Strength|10|100|50|%","slider|Softness|1|10|5|"]},{"id":"carcorner","page":"vehicle","name":"Corner brake","group":"Drive","short":"Corner brake","does":"Slows down when you take a tight turn too fast.","opts":["slider|Corner speed|40|400|120|"]},{"id":"cargrip","page":"vehicle","name":"Better handling","group":"Drive","short":"Handling","does":"Grip stops sliding, Steering help stops spin-outs, Stability stops rolling.","opts":["choice|Grip|On,Off","choice|Steering help|On,Off","choice|Stability|On,Off"]},{"id":"autopilot","page":"vehicle","name":"Autopilot","group":"Autopilot","short":"Autopilot","does":"Drives your route. 0 means no limit.","opts":["key|Key|P","routes|Routes|routes","choice|Speed|As recorded,Fixed","slider|Faster|0.5|4|1|x","slider|Fixed speed|20|1000|150|","slider|Speed limit|0|1000|0|","choice|At the end|Stop,Loop,Back and forth","choice|Way back|Drive,Teleport","choice|Direction|Forward,Backward","slider|Wait at the end|0|60|0|s","slider|Loops|0|200|0|","slider|Minutes|0|240|0|","choice|When you drive|Stop,Pause,Ignore","slider|Carry on after|1|10|2|s","choice|Through walls|On,Off","choice|Route line|Off,On"]},{"id":"carrec","page":"vehicle","name":"Record a route","group":"Autopilot","short":"Record","does":"Click, drive, and click again to save.","opts":["key|Key|Comma"]},{"id":"carmark","page":"vehicle","name":"Stops on the route","group":"Autopilot","short":"Mark a stop","does":"Mark a stop while you record. The autopilot can press the nearest E button there.","opts":["key|Key|Period","slider|Stop for|0|30|3|s","choice|Press E|On,Off","slider|Reach|5|60|20|"]},{"id":"carwalls","page":"vehicle","name":"Drive through walls","group":"Help","short":"Walls","does":"Walls and buildings let the car through, the road stays solid.","opts":["key|Key|J","choice|Key mode|Press,Hold"]},{"id":"unstuck","page":"vehicle","name":"Unstuck","group":"Help","short":"Unstuck","does":"Lifts the car and sets it level.","opts":["key|Key|U","choice|When upside down|Only the button,By itself"]},{"id":"seatlock","page":"vehicle","name":"Seat lock","group":"Help","short":"Seat lock","does":"The jump key can't throw you out of the car.","opts":[]},{"id":"cardock","page":"vehicle","name":"Car buttons","group":"On the screen","short":"Car buttons","does":"Buttons on the screen, and their keys, while you sit in a car. Open the lock to change them.","opts":["slider|Size|60|160|100|%"]},{"id":"cardash","page":"vehicle","name":"Speed display","group":"On the screen","short":"Speed","does":"Speed, gear, height and what is running. Drag it while the menu is open.","opts":["choice|Speed in|mph,km/h,studs"]},{"id":"fpscap","page":"speed","name":"FPS limit","does":"Lower means less heat and a longer battery.","opts":["slider|Limit|30|240|120|"]},{"id":"background","page":"speed","name":"Rest in the background","does":"Lowers the FPS while you use another app.","opts":["slider|FPS|5|60|15|"]},{"id":"presets","page":"speed","name":"Fewer effects","does":"Turns off shadows, blur, glow and waves. Strong hides particles too.","opts":["choice|Level|Light,Strong"]},{"id":"afk","page":"settings","name":"Anti-AFK","does":"Roblox won't kick you for standing still.","opts":[]}]}]==])
+local D = Http:JSONDecode([==[{"version":"1.19","sprite":"1.19-42c178a9","logo":12,"games":[{"game":1202096104,"page":{"id":"drivingempire","name":"Driving Empire","fresh":0,"pic":49},"features":[{"id":"delivery","page":"drivingempire","name":"Deliveries","does":"Delivers again and again with teleports. Hard pays more, but outlaws can rob you. Trailer carries more boxes. The game can ban you for this.","opts":["delivery|Now|now","choice|Mode|Easy,Hard","choice|Trailer|Off,On"]}]}],"cell":76,"across":13,"icon":{"carfly":13,"roadster":14,"cartrick":15,"donut":16,"wheelie":17,"twowheels":18,"carhop":19,"corkscrew":20,"cardance":21,"carboost":22,"carnitro":23,"speedhold":24,"carbrake":25,"carsharp":26,"carcorner":27,"cargrip":28,"autopilot":29,"carrec":30,"carmark":31,"carwalls":32,"unstuck":33,"seatlock":34,"cardock":35,"cardash":36,"carshow":37,"panel":38,"star":39,"starred":40,"minus":41,"grow":42,"shrink":43,"down":44,"lock":45,"unlock":46,"plus":47,"close":48,"drivingempire":49},"themes":[{"id":"zeko","name":"Zeko Velvet","group":"Rich","wall":"velvet","bg":"#1e151d","w1":"#3e2c3a","w2":"#1c131b","acc":"#ff7566"},{"id":"oxblood","name":"Oxblood","group":"Rich","wall":"oxblood","bg":"#160a0c","w1":"#381418","w2":"#14080a","acc":"#ff7a6c"},{"id":"emerald","name":"Emerald","group":"Rich","wall":"emerald","bg":"#0a1713","w1":"#17382e","w2":"#091511","acc":"#e9d290"},{"id":"rose","name":"Rose Quartz","group":"Rich","wall":"rosequartz","bg":"#1f141a","w1":"#4a2c39","w2":"#1c1117","acc":"#ffb6c6"},{"id":"dusk","name":"Desert Dusk","group":"Rich","wall":"dunes","bg":"#1e1216","w1":"#48262a","w2":"#1a0f13","acc":"#ffb57d"},{"id":"black","name":"OLED Black","group":"Black","wall":"none","bg":"#000000","w1":"#000000","w2":"#000000","acc":"#f2f3f5","line":true,"set":{"opacity.0":100,"glass":false}},{"id":"obsidian","name":"Obsidian","group":"Black","wall":"obsidian","bg":"#0b0c0e","w1":"#24272c","w2":"#0a0b0d","acc":"#d3dce7"},{"id":"carbon","name":"Carbon","group":"Black","wall":"carbon","bg":"#0d0e10","w1":"#25272b","w2":"#0c0d0f","acc":"#ff7a4a"},{"id":"blackgold","name":"Black Gold","group":"Black","wall":"goldwaves","bg":"#0d0a05","w1":"#2b2110","w2":"#0b0804","acc":"#f2cb68"},{"id":"glacier","name":"Glacier","group":"Cool","wall":"glacier","bg":"#0a151d","w1":"#1a3a4b","w2":"#09131a","acc":"#a5e6fb"},{"id":"sapphire","name":"Sapphire","group":"Cool","wall":"sapphire","bg":"#0a0e20","w1":"#1a2658","w2":"#090c1c","acc":"#98baff"},{"id":"moonlight","name":"Moonlight","group":"Cool","wall":"moonlight","bg":"#0d131c","w1":"#24344a","w2":"#0b1018","acc":"#c6daf4"},{"id":"deepsea","name":"Deep Sea","group":"Cool","wall":"deepsea","bg":"#07161b","w1":"#103a46","w2":"#061318","acc":"#76e6d9"},{"id":"aurora","name":"Aurora","group":"Cool","wall":"aurora","bg":"#081418","w1":"#143640","w2":"#071114","acc":"#66f0bb"},{"id":"liquid","name":"Liquid","group":"From Future Hub","wall":"spheres","bg":"#0c0e16","w1":"#2a3147","w2":"#0a0c13","acc":"#6aaeff"},{"id":"neon","name":"Neon Circuit","group":"From Future Hub","wall":"neon","bg":"#120809","w1":"#331315","w2":"#100708","acc":"#ff6650"}],"walls":[{"id":"velvet","name":"Velvet"},{"id":"obsidian","name":"Obsidian"},{"id":"glacier","name":"Glacier"},{"id":"sapphire","name":"Sapphire"},{"id":"emerald","name":"Emerald"},{"id":"oxblood","name":"Oxblood"},{"id":"rosequartz","name":"Rose Quartz"},{"id":"moonlight","name":"Moonlight"},{"id":"dunes","name":"Desert Dusk"},{"id":"aurora","name":"Aurora"},{"id":"deepsea","name":"Deep Sea"},{"id":"carbon","name":"Carbon"},{"id":"goldwaves","name":"Gold Waves"},{"id":"spheres","name":"Spheres"},{"id":"neon","name":"Neon Circuit"}],"pages":[{"id":"home","name":"Home","pic":1,"fresh":0},{"id":"appearance","name":"Appearance","pic":2,"fresh":0},{"id":"player","name":"Player","pic":3,"fresh":0},{"id":"camera","name":"Camera","pic":4,"fresh":0},{"id":"world","name":"World","pic":5,"fresh":0},{"id":"screen","name":"Screen","pic":6,"fresh":0},{"id":"controls","name":"Controls","pic":7,"fresh":0},{"id":"farm","name":"Farm","pic":8,"fresh":0},{"id":"vehicle","name":"Vehicle","pic":9,"fresh":2},{"id":"speed","name":"Performance","pic":10,"fresh":0},{"id":"settings","name":"Settings","pic":11,"fresh":0}],"features":[{"id":"alloff","page":"home","name":"Everything off","does":"Stops every function. Your settings stay.","opts":["key|Key|BackSlash"],"fixed":true},{"id":"favourites","page":"home","name":"Favourites","does":"Functions you marked with the star.","opts":[],"fixed":true},{"id":"profiles","page":"home","name":"Settings for each game","does":"Each game keeps its own switches and values. Look, keys and favourites are the same everywhere.","opts":[],"on":true},{"id":"slots","page":"appearance","name":"My slots","does":"They keep the look only. Everything else saves by itself.","key":"]","opts":["slots|Slots|5"],"fixed":true},{"id":"theme","page":"appearance","name":"Themes","does":"Point to preview, click to keep.","opts":["gallery|Theme|themes|obsidian"],"fixed":true},{"id":"wallpaper","page":"appearance","name":"Wallpaper","does":"Goes with any theme.","opts":["gallery|Picture|walls|auto","slider|Strength|0|100|100|%","slider|Darken|0|90|15|%","slider|Zoom|100|200|100|%","choice|Motion|Still,Slow drift"],"fixed":true},{"id":"photo","page":"appearance","name":"Your own photo","does":"From your computer, a link or a Roblox image ID.","opts":["upload|Photo|image","link|Address|image"],"fixed":true},{"id":"glass","page":"appearance","name":"Liquid glass","does":"Turn it off for a flat look. Frosted blurs the game behind the menu.","opts":["choice|Style|Clear,Frosted,Dark","slider|Edge light|0|100|60|%","slider|Shine|0|100|40|%","slider|Follows mouse|0|100|70|%"],"on":true},{"id":"opacity","page":"appearance","name":"Window opacity","does":"0 keeps only the text and buttons.","opts":["slider|Opacity|0|100|86|%"],"fixed":true},{"id":"autocolor","page":"appearance","name":"Theme from picture","does":"Builds every colour from your wallpaper.","opts":["choice|Mood|Soft,Strong"]},{"id":"readable","page":"appearance","name":"Readable text","does":"Darkens bright pictures behind the text.","opts":["choice|Amount|Normal,Extra"],"on":true},{"id":"size","page":"appearance","name":"Size and spacing","does":"The button next to the page name hides the left side.","opts":["slider|Menu size|70|120|100|%","slider|Text size|85|125|100|%","slider|Row spacing|2|18|7|px","choice|Sidebar|Full,Icons only,Hidden"],"fixed":true},{"id":"shape","page":"appearance","name":"Shape and shadow","does":"Corners and how much the window floats.","opts":["slider|Round corners|0|32|18|px","slider|Shadow|0|100|60|%"],"fixed":true},{"id":"font","page":"appearance","name":"Font","does":"For the whole menu.","opts":["choice|Font|Inter,Nunito,Montserrat"],"fixed":true},{"id":"anim","page":"appearance","name":"Opening and pill","does":"How the menu opens. Drag the pill anywhere, or hide it and use Right Shift.","opts":["choice|Style|Grow from pill,Zoom,Slide,Fade","slider|Time|0.1|1|0.4|s","choice|Pill shows|Name,Clock,FPS,Hidden"],"on":true},{"id":"speed","page":"player","name":"Walk speed","section":"Move","does":"Walk and run faster. Try another method if a game locks your speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Speed|16|200|40|","choice|Method|Normal,CFrame,Velocity"]},{"id":"jump","page":"player","name":"Jump","section":"Move","does":"Air jumps let you jump again while you fall. Velocity is for games that lock your jump.","opts":["key|Key|J","choice|Key mode|Press,Hold","slider|Height|7|100|20|","choice|Air jumps|Off,On","choice|Method|Normal,Velocity"]},{"id":"fly","page":"player","name":"Fly","section":"Move","does":"W A S D, Space up, Q down, Shift faster. Try another method if a game stops you.","opts":["key|Key|F","choice|Key mode|Press,Hold","slider|Speed|10|200|50|","choice|Style|Normal,Superhero","choice|Method|Normal,Velocity,CFrame"]},{"id":"airwalk","page":"player","name":"Air walk","section":"Move","does":"Walk on air at the height you are. Jump to go a step higher, hold Q to go lower.","opts":["key|Key|X","choice|Key mode|Press,Hold"]},{"id":"noclip","page":"player","name":"Walk through walls","section":"Move","does":"Floors still hold you. CFrame is for games that keep making you solid.","opts":["key|Key|N","choice|Key mode|Press,Hold","choice|Method|Normal,CFrame"]},{"id":"water","page":"player","name":"Walk on water","section":"Move","does":"Water holds you like solid ground.","opts":["key|Key|H","choice|Key mode|Press,Hold"]},{"id":"clicktp","page":"player","name":"Click teleport","section":"Teleport and use","does":"Hold the key and click where you want to be.","opts":["key|Key|T","choice|Key mode|Hold,Press"]},{"id":"back","page":"player","name":"Back to where you died","section":"Teleport and use","does":"Takes you back to where you last stood before you died.","opts":["key|Key|Y","choice|When|I press the key,By itself"]},{"id":"instant","page":"player","name":"Instant interact","section":"Teleport and use","does":"E buttons work right away, without holding. Not in games that check it.","opts":[]},{"id":"antivoid","page":"player","name":"Anti-void","section":"Protection","does":"Catches you when you fall off the map. Safe spot puts you back, Bounce throws you up again.","opts":["choice|When you fall|Safe spot,Bounce"]},{"id":"nofall","page":"player","name":"No fall damage","section":"Protection","does":"Slows you down just before you land. Works in games that look at your landing speed.","opts":[]},{"id":"shield","page":"player","name":"Kill-part shield","section":"Protection","does":"Lava, spikes and other deadly parts can't touch you. It can miss some.","opts":[]},{"id":"antifling","page":"player","name":"Anti-fling","section":"Protection","does":"Other players can't push or fling you.","opts":[]},{"id":"antiragdoll","page":"player","name":"Anti-ragdoll","section":"Protection","does":"You stay on your feet when something tries to knock you over.","opts":[]},{"id":"fov","page":"camera","name":"Field of view","does":"See more of the game around you, or less.","opts":["slider|Angle|40|120|90|°"]},{"id":"zoom","page":"camera","name":"Zoom key","does":"Look closer with a key.","opts":["key|Key|Z","choice|Key mode|Hold,Press","slider|Strength|2|10|4|x"]},{"id":"freecam","page":"camera","name":"Free camera","does":"You stay where you are. Mouse to look, W A S D to move, Q and E down and up, Shift faster.","opts":["key|Key|G","choice|Key mode|Press,Hold","choice|Style|Fly,Circle me","slider|Speed|1|100|30|","slider|Smoothness|0|100|50|%","slider|Tilt|-45|45|0|°"]},{"id":"view","page":"camera","name":"First or third person","does":"Pick your view, also in games that lock it. Some games use their own camera and won't change.","opts":["choice|View|First,Third,Shoulder","slider|Distance|4|30|12|"]},{"id":"zoomout","page":"camera","name":"Zoom out further","does":"Scroll out much further than the game allows.","opts":["slider|Limit|100|1000|400|"]},{"id":"bright","page":"world","name":"Full bright","does":"See clearly at night and in dark places.","opts":["slider|Strength|20|100|70|%"]},{"id":"time","page":"world","name":"Time of day","does":"Pick the hour you see, only on your screen.","opts":["slider|Hour|0|24|14|h","choice|Time|Stand still,Slowly moving"]},{"id":"haze","page":"world","name":"Fog","does":"0 takes the fog away. More adds it.","opts":["slider|Amount|0|100|0|%"]},{"id":"weather","page":"world","name":"Hide rain and snow","does":"Turns off weather that blocks your view.","opts":[]},{"id":"look","page":"world","name":"Colour look","does":"Changes the mood of the whole picture.","opts":["choice|Look|Warm,Cold,Vivid,Film,Black and white","slider|Strength|10|100|70|%"]},{"id":"crosshair","page":"screen","name":"Crosshair","does":"Your own marker in the middle of the screen.","opts":["preview|Preview|crosshair","choice|Shape|Cross,Dot,Circle","slider|Size|4|40|14|","choice|Colour|White,Green,Red,Theme"]},{"id":"stats","page":"screen","name":"FPS, ping and speed","does":"A small bar. Drag it anywhere while Zeko is open.","opts":["choice|Show|All,FPS and ping,FPS","choice|Speed in|mph,km/h,studs"]},{"id":"keysview","page":"screen","name":"Key display","does":"Shows the keys you press, useful in videos. Drag it anywhere while Zeko is open.","opts":["choice|Show|Keys and mouse,Keys","slider|Size|60|160|100|%"]},{"id":"shiftlock","page":"controls","name":"Shift lock","section":"Mouse and walking","does":"Locks the mouse and turns you with the camera, also in games without it.","opts":["key|Key|V","choice|Key mode|Press,Hold"]},{"id":"autowalk","page":"controls","name":"Auto walk","section":"Mouse and walking","does":"Keeps you walking where you look. A and D steer, W or S stops it.","opts":["key|Key|U"]},{"id":"autoclick","page":"controls","name":"Auto clicker","section":"Mouse and walking","does":"Clicks where your mouse is. Waits while a menu is open.","opts":["key|Key|K","choice|Key mode|Press,Hold","slider|Clicks a second|1|30|10|"]},{"id":"sensitivity","page":"controls","name":"Mouse speed","section":"Mouse and walking","does":"Each game remembers its own speed.","opts":["slider|Speed|10|300|100|%"]},{"id":"macros","page":"controls","name":"Macros","section":"Macros","does":"Do something once and Zeko repeats it. Each game keeps its own. Repeat 0 goes on until you stop it.","opts":["macros|Macros|macros","slider|Repeat|0|200|1|x","slider|Wait between|0|60|0|s","slider|Faster|0.5|3|1|x","choice|Way back|Walk,Teleport","choice|When you move|Pause,Stop","choice|Turn the camera|On,Off"]},{"id":"farm","page":"farm","name":"Farm","does":"Collect something once to save it, or let Zeko find things. Games that check for farming can ban you.","opts":["farm|Things|things","choice|How to move|Auto,Walk,Fly,Instant","slider|Speed|20|250|90|","choice|Save what I collect|On,Off"]},{"id":"carfly","page":"vehicle","name":"Car fly","group":"Fly","short":"Fly","does":"Flies what you sit in or ride: cars, boats, horses, chairs. W A S D, E up, Q down, Shift faster. Hold the right mouse button to steer.","opts":["key|Key|Y","choice|Key mode|Press,Hold","slider|Speed|10|1000|150|","slider|Faster with Shift|1.5|5|2|x","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Climb speed|10|100|50|%","slider|Smoothness|1|10|5|","slider|Lean in turns|0|45|20|°","choice|Tilt when climbing|On,Off","choice|Through walls|Off,On"],"tag":"Updated"},{"id":"roadster","page":"vehicle","name":"Roadster","group":"Fly","short":"Roadster","does":"Hovers over the ground. W A S D, E up, Q down, Shift for thrust. Hold the right mouse button to steer.","opts":["key|Key|Semicolon","choice|Key mode|Press,Hold","slider|Speed|40|1000|160|","slider|Thrust with Shift|120|500|220|%","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Smoothness|1|10|5|","slider|Lean in turns|0|60|28|°","slider|Start height|0|80|0|","choice|Hold height|On,Off","choice|Float|On,Off","choice|Through walls|Off,On"],"tag":"Updated"},{"id":"cartrick","page":"vehicle","name":"Car tricks","group":"Fly","short":"Tricks","does":"A roll while you fly. Hold W for a front flip, S for a back flip, A or D to pick the side.","opts":["key|Key|K"]},{"id":"donut","page":"vehicle","name":"Donut","group":"Show","short":"Donut","does":"Spins in tight circles on one spot. A or D picks the side, W and S move the circle.","opts":["key|Key|G","choice|Key mode|Press,Hold","slider|Spin speed|120|720|330|°","slider|Circle size|0|25|7|"]},{"id":"wheelie","page":"vehicle","name":"Wheelie","group":"Show","short":"Wheelie","does":"Drives on the back wheels. W A S D as always.","opts":["key|Key|Quote","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|How high|12|60|30|°"]},{"id":"twowheels","page":"vehicle","name":"Two wheels","group":"Show","short":"Two wheels","does":"Drives on one side. Hold A or D when you start to pick the side.","opts":["key|Key|LeftBracket","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|Lean|15|55|36|°"]},{"id":"carhop","page":"vehicle","name":"Hop and flip","group":"Show","short":"Hop","does":"Jumps off the road, flips and lands on its wheels. Front flip, S for a back flip, A or D for a roll.","opts":["key|Key|K","slider|Height|6|60|14|","choice|Trick|By your keys,Front flip,Back flip,Roll,Only hop"]},{"id":"corkscrew","page":"vehicle","name":"Corkscrew","group":"Show","short":"Corkscrew","does":"A big jump that turns and rolls at the same time. A or D picks the side.","opts":["key|Key|Backquote","slider|Height|12|80|22|","slider|Rolls|1|3|1|"]},{"id":"cardance","page":"vehicle","name":"Car dance","group":"Show","short":"Dance","does":"Bounces and rocks to a beat, like a lowrider. You can drive slowly too.","opts":["key|Key|Minus","choice|Key mode|Press,Hold","slider|Beats a minute|60|180|110|"]},{"id":"carboost","page":"vehicle","name":"Boost","group":"Drive","short":"Boost","does":"Hold the gas and the car keeps getting faster, up to your top speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Top speed|50|1500|450|","slider|Acceleration|10|400|70|"]},{"id":"carnitro","page":"vehicle","name":"Nitro","group":"Drive","short":"Nitro","does":"A burst of speed while you hold the button.","opts":["key|Key|LeftShift","choice|Key mode|Hold,Press","slider|Power|120|400|200|%"]},{"id":"speedhold","page":"vehicle","name":"Cruise","group":"Drive","short":"Cruise","does":"Keeps the speed you have. W takes it faster, S or Space stops it.","opts":["key|Key|Equals"]},{"id":"carbrake","page":"vehicle","name":"Strong brakes","group":"Drive","short":"Brakes","does":"Stops the car fast, also in the air. It can help when you reverse too.","opts":["key|Key|Space","choice|Key mode|Hold,Press","choice|When you reverse|Off,On"]},{"id":"carsharp","page":"vehicle","name":"Sharp turns","group":"Drive","short":"Sharp turns","does":"Turns tighter and slides less wide.","opts":["slider|Strength|10|100|50|%","slider|Softness|1|10|5|"]},{"id":"carcorner","page":"vehicle","name":"Corner brake","group":"Drive","short":"Corner brake","does":"Slows down when you take a tight turn too fast.","opts":["slider|Corner speed|40|400|120|"]},{"id":"cargrip","page":"vehicle","name":"Better handling","group":"Drive","short":"Handling","does":"Grip stops sliding, Steering help stops spin-outs, Stability stops rolling.","opts":["choice|Grip|On,Off","choice|Steering help|On,Off","choice|Stability|On,Off"]},{"id":"autopilot","page":"vehicle","name":"Autopilot","group":"Autopilot","short":"Autopilot","does":"Drives your route. 0 means no limit.","opts":["key|Key|P","routes|Routes|routes","choice|Speed|As recorded,Fixed","slider|Faster|0.5|4|1|x","slider|Fixed speed|20|1000|150|","slider|Speed limit|0|1000|0|","choice|At the end|Stop,Loop,Back and forth","choice|Way back|Drive,Teleport","choice|Direction|Forward,Backward","slider|Wait at the end|0|60|0|s","slider|Loops|0|200|0|","slider|Minutes|0|240|0|","choice|When you drive|Stop,Pause,Ignore","slider|Carry on after|1|10|2|s","choice|Through walls|On,Off","choice|Route line|Off,On"]},{"id":"carrec","page":"vehicle","name":"Record a route","group":"Autopilot","short":"Record","does":"Click, drive, and click again to save.","opts":["key|Key|Comma"]},{"id":"carmark","page":"vehicle","name":"Stops on the route","group":"Autopilot","short":"Mark a stop","does":"Mark a stop while you record. The autopilot can press the nearest E button there.","opts":["key|Key|Period","slider|Stop for|0|30|3|s","choice|Press E|On,Off","slider|Reach|5|60|20|"]},{"id":"carwalls","page":"vehicle","name":"Drive through walls","group":"Help","short":"Walls","does":"Walls and buildings let the car through, the road stays solid.","opts":["key|Key|J","choice|Key mode|Press,Hold"]},{"id":"unstuck","page":"vehicle","name":"Unstuck","group":"Help","short":"Unstuck","does":"Lifts the car and sets it level.","opts":["key|Key|U","choice|When upside down|Only the button,By itself"]},{"id":"seatlock","page":"vehicle","name":"Seat lock","group":"Help","short":"Seat lock","does":"The jump key can't throw you out of the car.","opts":[]},{"id":"cardock","page":"vehicle","name":"Car buttons","group":"On the screen","short":"Car buttons","does":"Buttons on the screen, and their keys, while you drive or ride. Open the lock to change them.","opts":["slider|Size|60|160|100|%"]},{"id":"cardash","page":"vehicle","name":"Speed display","group":"On the screen","short":"Speed","does":"Speed, gear, height and what is running. Drag it while the menu is open.","opts":["choice|Speed in|mph,km/h,studs"]},{"id":"fpscap","page":"speed","name":"FPS limit","does":"Lower means less heat and a longer battery.","opts":["slider|Limit|30|240|120|"]},{"id":"background","page":"speed","name":"Rest in the background","does":"Lowers the FPS while you use another app.","opts":["slider|FPS|5|60|15|"]},{"id":"presets","page":"speed","name":"Fewer effects","does":"Turns off shadows, blur, glow and waves. Strong hides particles too.","opts":["choice|Level|Light,Strong"]},{"id":"afk","page":"settings","name":"Anti-AFK","does":"Roblox won't kick you for standing still.","opts":[]}]}]==])
 for _, g in D.games do if g.game == game.GameId then
 	for i, p in D.pages do if p.id == "home" then table.insert(D.pages, i + 1, g.page) break end end
 	for _, f in g.features do D.features[#D.features + 1] = f end
@@ -2330,43 +2330,131 @@ local function keys()
 	return one("W", "Up") - one("S", "Down"), one("D", "Right") - one("A", "Left"), one("E") - one("Q")
 end
 local car, seenAt = nil, 0
-local ray, touch = RaycastParams.new(), OverlapParams.new()
-ray.RespectCanCollide, touch.RespectCanCollide = true, true
-local function mine(root) if not isnetworkowner then return true end local ok, r = pcall(isnetworkowner, root) return not ok or r end
-local function find()
-	local c = player.Character
-	local h = c and c:FindFirstChildOfClass("Humanoid")
-	local seat = h and h.Health > 0 and h.SeatPart
-	if not seat or not seat:IsDescendantOf(workspace) then car = nil return end
-	local root = seat.AssemblyRootPart or seat
-	if not seat:IsA("VehicleSeat") and (root.Anchored or not mine(root)) then car = nil return end
-	if car and car.seat == seat and car.root == root and os.clock() - seenAt < 3 then return car end
-	seenAt = os.clock()
-	local model, up = nil, seat.Parent
-	while up and up ~= workspace and up ~= game do
-		if up:IsA("Model") then if up:GetExtentsSize().Magnitude < 160 then model = up else break end end
-		up = up.Parent
+local ray, dry, touch = RaycastParams.new(), RaycastParams.new(), OverlapParams.new()
+ray.RespectCanCollide, dry.RespectCanCollide, touch.RespectCanCollide, dry.IgnoreWater = true, true, true, true
+local function mine(root)
+	if not isnetworkowner or root.ReceiveAge == 0 and not root.Anchored then return true end
+	local ok, r = pcall(isnetworkowner, root)
+	return not ok or r
+end
+local function rider(p)
+	local m = p:FindFirstAncestorOfClass("Model")
+	while m do local who = Players:GetPlayerFromCharacter(m) if who then return who end m = m:FindFirstAncestorOfClass("Model") end
+end
+local function around(parts, frame)
+	local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
+	for _, p in parts do
+		local cf, z = frame:ToObjectSpace(p.CFrame), p.Size / 2
+		local x, y, w = cf.RightVector * z.X, cf.UpVector * z.Y, cf.LookVector * z.Z
+		local half = Vector3.new(math.abs(x.X) + math.abs(y.X) + math.abs(w.X), math.abs(x.Y) + math.abs(y.Y) + math.abs(w.Y), math.abs(x.Z) + math.abs(y.Z) + math.abs(w.Z))
+		low, high = low:Min(cf.Position - half), high:Max(cf.Position + half)
 	end
-	local all, loose, known = {}, {}, { [root] = true }
-	for _, p in (model or seat):GetDescendants() do
-		if p:IsA("BasePart") then
-			all[#all + 1] = p
-			local top = p.AssemblyRootPart
-			if top and not known[top] and not p.Anchored then known[top] = true loose[#loose + 1] = top end
+	return (low + high) / 2, high - low
+end
+local mount, mountAt = nil, 0
+local function mounted(c, h, r)
+	local root = r.AssemblyRootPart
+	if not root then return end
+	if mount and mount.root == root and mount.body == r and mount.part.Parent and os.clock() - mountAt < 0.5 then return mount.ok and mount.part end
+	mountAt = os.clock()
+	local parts, big = {}, nil
+	for _, p in root:GetConnectedParts(true) do
+		local own = p.Parent == c or p:FindFirstAncestorOfClass("Accessory") or p:FindFirstAncestorOfClass("Tool")
+		if not own then
+			local who = rider(p)
+			if who and who ~= player then parts = {} big = nil break end
+			parts[#parts + 1] = p
+			if not big or p.Size.Magnitude > big.Size.Magnitude then big = p end
 		end
 	end
-	for _, p in c:GetDescendants() do if p:IsA("BasePart") then all[#all + 1] = p end end
-	local cf, size = seat.CFrame, seat.Size
-	if model then cf, size = model:GetBoundingBox() end
-	car = { seat = seat, model = model, root = root, hum = h, all = all, loose = loose, offset = root.CFrame:ToObjectSpace(cf), size = size }
-	ray.FilterDescendantsInstances = { model or seat, c, workspace.CurrentCamera }
-	touch.FilterDescendantsInstances = ray.FilterDescendantsInstances
+	local ok = false
+	if big then
+		local mid, size = around(parts, CFrame.new(r.Position))
+		ok = size.Magnitude > 3.5 and (h.Sit or mid.Y < -0.8)
+	end
+	mount = { root = root, body = r, part = big or r, ok = ok }
+	return ok and big
+end
+local AXES = { Vector3.xAxis, Vector3.yAxis, Vector3.zAxis, -Vector3.xAxis, -Vector3.yAxis, -Vector3.zAxis }
+local function facing(root, face)
+	local to = root.CFrame.Rotation:ToObjectSpace(face.CFrame.Rotation)
+	local function near(v) local best for _, a in AXES do if not best or a:Dot(v) > best:Dot(v) then best = a end end return best end
+	local look, up = near(to.LookVector), near(to.UpVector)
+	if look:Dot(to.LookVector) > 0.85 and up:Dot(to.UpVector) > 0.7 and math.abs(look:Dot(up)) < 0.1 then return CFrame.lookAt(Vector3.zero, look, up) end
+	return to
+end
+local MOVERS = { LinearVelocity = "Enabled", AngularVelocity = "Enabled", AlignPosition = "Enabled", AlignOrientation = "Enabled", VectorForce = "Enabled", Torque = "Enabled", LineForce = "Enabled", BodyVelocity = "MaxForce", BodyPosition = "MaxForce", BodyGyro = "MaxTorque", BodyAngularVelocity = "MaxTorque", BodyForce = "Force", BodyThrust = "Force" }
+local function find()
+	local c = player.Character
+	local h, r = c and c:FindFirstChildOfClass("Humanoid"), c and c:FindFirstChild("HumanoidRootPart")
+	if not h or h.Health <= 0 then car = nil return end
+	local seat, base = h.SeatPart, nil
+	if seat then base = seat:IsDescendantOf(workspace) and seat or nil elseif r then base = mounted(c, h, r) end
+	if not base then car = nil return end
+	local root = base.AssemblyRootPart or base
+	if not seat or not seat:IsA("VehicleSeat") then
+		if root.Anchored then car = nil return nil, "This one is fixed in place, so it can't move." end
+		if not mine(root) then car = nil return nil, "You don't steer this one. Take the driver's seat." end
+	end
+	if car and car.base == base and car.root == root and os.clock() - seenAt < (#car.all > 1500 and 15 or 3) then return car end
+	seenAt = os.clock()
+	local joined, count = {}, 0
+	for _, p in root:GetConnectedParts(true) do if not p:IsDescendantOf(c) or seat and p == seat then joined[p] = true count += 1 end end
+	if base ~= r and not joined[base] then joined[base] = true count += 1 end
+	local model, up = nil, base.Parent
+	while up and up ~= workspace and up ~= game and up ~= c do
+		if up:IsA("Model") then
+			if up:GetExtentsSize().Magnitude < 160 then model = up
+			else
+				local all_, of = 0, 0
+				for _, p in up:GetDescendants() do if p:IsA("BasePart") then all_ += 1 if joined[p] then of += 1 end end end
+				if of >= all_ * 0.5 and of > 0 then model = up else break end
+			end
+		end
+		up = up.Parent
+	end
+	local all, loose, known, movers, minds = {}, {}, { [root] = true }, {}, {}
+	local body = {}
+	local function add(o)
+		if o:IsA("BasePart") then
+			all[#all + 1] = o
+			local top = o.AssemblyRootPart
+			if top and not known[top] and not o.Anchored then known[top] = true loose[#loose + 1] = top end
+		elseif MOVERS[o.ClassName] then movers[#movers + 1] = o
+		elseif o:IsA("Humanoid") and o ~= h then minds[#minds + 1] = o end
+	end
+	for _, o in (model or base):GetDescendants() do add(o) end
+	if not model then add(base) end
+	local skip = { model or base, c, workspace.CurrentCamera }
+	for p in joined do
+		body[#body + 1] = p
+		if p ~= base and not (model and p:IsDescendantOf(model)) then
+			skip[#skip + 1] = p
+			add(p)
+			for _, o in p:GetDescendants() do if not joined[o] then add(o) end end
+		end
+	end
+	for _, o in c:GetDescendants() do if o:IsA("BasePart") and not joined[o] then all[#all + 1] = o elseif not seat and MOVERS[o.ClassName] then movers[#movers + 1] = o end end
+	local face = seat or r
+	local turn = facing(root, face)
+	local cf, size
+	if model and turn == CFrame.identity then cf, size = model:GetBoundingBox() cf = root.CFrame:ToObjectSpace(cf)
+	else
+		local mid
+		mid, size = around(body, root.CFrame * turn)
+		cf = turn * CFrame.new(mid)
+	end
+	car = { seat = seat, base = base, face = face, turn = turn, model = model, root = root, hum = h, all = all, loose = loose, movers = movers, minds = minds, offset = cf, size = size }
+	ray.FilterDescendantsInstances, touch.FilterDescendantsInstances, dry.FilterDescendantsInstances = skip, skip, skip
 	return car
 end
-local function need() local c = find() if not c then say("Sit in the driver's seat first.") end return c end
+local function need() local c, why = find() if not c then say(why or "Sit in or on something first: a car, a boat, a horse.") end return c end
+local function frame(c) return c.root.CFrame * c.turn end
+local function look(c) return frame(c).LookVector end
 local function ground(at, far) local hit = workspace:Raycast(at, Vector3.new(0, -far, 0), ray) return hit and at.Y - hit.Position.Y or nil end
 local function put_(c, cf)
 	local parts = { c.root, unpack(c.loose) }
+	cf *= c.turn:Inverse()
 	if c.model then c.model:PivotTo(cf * c.root.CFrame:ToObjectSpace(c.model:GetPivot())) else c.root.CFrame = cf end
 	for _, p in parts do if p.Parent then p.AssemblyLinearVelocity, p.AssemblyAngularVelocity = Vector3.zero, Vector3.zero end end
 end
@@ -2378,11 +2466,29 @@ local function awake(c)
 	if os.clock() - tapAt > 1.5 then letGo() c.root.Anchored = false return true end
 	return false
 end
-local function rig(root)
-	local a = make("Attachment", root)
+local ours = setmetatable({}, { __mode = "k" })
+local function rig(root, turn)
+	local a = make("Attachment", root, { CFrame = turn or CFrame.identity })
 	local go = make("LinearVelocity", root, { Attachment0 = a, RelativeTo = Enum.ActuatorRelativeTo.World, ForceLimitsEnabled = false, VectorVelocity = root.AssemblyLinearVelocity })
-	local face = make("AlignOrientation", root, { Attachment0 = a, Mode = Enum.OrientationAlignmentMode.OneAttachment, RigidityEnabled = true, CFrame = CFrame.lookAt(Vector3.zero, flat(root.CFrame.LookVector)) })
+	local face = make("AlignOrientation", root, { Attachment0 = a, Mode = Enum.OrientationAlignmentMode.OneAttachment, RigidityEnabled = true, CFrame = CFrame.lookAt(Vector3.zero, flat((root.CFrame * (turn or CFrame.identity)).LookVector)) })
+	ours[go], ours[face] = true, true
 	return { go = go, face = face, root = root, off = function() for _, o in { go, face, a } do o:Destroy() end end }
+end
+local resting = {}
+local function wake() for o, v in resting do resting[o] = nil if o.Parent then pcall(function() o[v[1]] = v[2] end) end end end
+local function rest(o, prop, none)
+	if ours[o] or not o.Parent then return end
+	local now = o[prop]
+	if now ~= none then resting[o] = { prop, now } o[prop] = none end
+end
+local function calm(c)
+	for _, o in c.movers do
+		local prop = MOVERS[o.ClassName]
+		if prop ~= "Enabled" then rest(o, prop, Vector3.zero)
+		elseif not o.Attachment1 or o.Attachment1:IsDescendantOf(workspace) and o.Attachment1:FindFirstAncestorWhichIsA("BasePart").AssemblyRootPart ~= c.root and (not c.model or not o.Attachment1:IsDescendantOf(c.model)) then rest(o, prop, false) end
+	end
+	for _, o in c.minds do rest(o, "PlatformStand", true) end
+	if not c.seat then rest(c.hum, "PlatformStand", true) end
 end
 local function clear(c, v, dt)
 	local brake, box = math.max(dt * 2, 1 / 30), Vector3.new(math.min(c.size.X * 0.85, 500), math.max(c.size.Y * 0.6, 1), math.min(c.size.Z * 0.9, 500))
@@ -2391,7 +2497,7 @@ local function clear(c, v, dt)
 		if v.Magnitude < 1 then break end
 		local far = v * brake * 1.5 + v.Unit * 1.5
 		if far.Magnitude > 900 then far = far.Unit * 900 end
-		local hit = workspace:Blockcast(at, box, far, ray)
+		local hit = workspace:Blockcast(at, box, far, c.wet and dry or ray)
 		if not hit then break end
 		local into_ = v:Dot(hit.Normal)
 		local most = math.max(hit.Distance - 1, 0) * math.abs(into_) / v.Magnitude / brake
@@ -2413,11 +2519,16 @@ local function sink(want)
 	if want then CAS:BindActionAtPriority("ZekoCar", function() return Enum.ContextActionResult.Sink end, false, Enum.ContextActionPriority.High.Value + 1, unpack(SINK)) else pcall(CAS.UnbindAction, CAS, "ZekoCar") end
 end
 local fl
+local function under(c)
+	local cf, half = c.root.CFrame * c.offset, c.size / 2
+	return c.root.Position.Y - cf.Position.Y + math.abs(cf.RightVector.Y) * half.X + math.abs(cf.UpVector.Y) * half.Y + math.abs(cf.LookVector.Y) * half.Z
+end
 local function drop()
 	if not fl then return end
 	local id = fl.id
 	if fl.rig then fl.rig.off() end
 	fl = nil
+	wake()
 	letGo()
 	sink(false)
 	solid()
@@ -2435,7 +2546,10 @@ local function begin(id)
 		return
 	end
 	drop()
-	fl = { id = id, root = c.root, yaw = flat(c.root.CFrame.LookVector), rest = math.clamp(ground(c.root.Position, 40) or 3, 0.5, 9), f = 0, s = 0, u = 0, bank = 0, pitch = 0, fast = 1 }
+	local high = under(c)
+	local top = workspace:Raycast(c.root.Position + Vector3.yAxis * (c.size.Y + 2), Vector3.new(0, -c.size.Y * 2 - 4, 0), ray)
+	c.wet = top ~= nil and top.Material == Enum.Material.Water
+	fl = { id = id, root = c.root, base = c.base, wet = c.wet, yaw = flat(look(c)), rest = c.wet and c.root.Position.Y - top.Position.Y or math.clamp(ground(c.root.Position, 40 + high) or high, 0.5, math.max(9, high + 3)), f = 0, s = 0, u = 0, bank = 0, pitch = 0, fast = 1 }
 end
 local function finish(id) if fl and fl.id == id then if fl.rig then fl.land = os.clock() else drop() end end end
 for _, id in { "carfly", "roadster" } do act.run[id] = { start = function() return begin(id) end, stop = function() finish(id) end } end
@@ -2452,12 +2566,18 @@ local function turnTo(from, to, share)
 	return flat(CFrame.Angles(0, a, 0) * from), a
 end
 local function flyStep(dt, c)
-	if fl.root ~= c.root then return drop() end
+	if fl.root ~= c.root then
+		if fl.base ~= c.base then return drop() end
+		if fl.rig then fl.rig.off() end
+		fl.root, fl.rig = c.root, nil
+	end
+	c.wet = fl.wet
 	if not fl.rig then
 		if not awake(c) then return end
-		fl.rig, fl.vel = rig(c.root), c.root.AssemblyLinearVelocity
+		fl.rig, fl.vel = rig(c.root, c.turn), fl.vel or c.root.AssemblyLinearVelocity
 		sink(true)
 	end
+	calm(c)
 	if not fl.rig.go.Parent then return drop() end
 	if c.root.Anchored then c.root.Anchored = false end
 	local id, hover = fl.id, fl.id == "roadster"
@@ -2485,7 +2605,14 @@ local function flyStep(dt, c)
 	if braking then dir = Vector3.zero end
 	fl.fast += (((down("LeftShift") and not still() or active("carnitro") or active("carboost")) and val(id, 3) * (hover and 0.01 or 1) or 1) - fl.fast) * soft(dt, 4)
 	local speed, at = val(id, 2) * fl.fast, c.root.Position
-	local h = ground(at, 2000)
+	if fl.was and not mine(c.root) and fl.vel.Magnitude > 15 and (at - fl.was).Magnitude < fl.vel.Magnitude * dt * 0.2 then
+		fl.stuck = (fl.stuck or 0) + dt
+		if fl.stuck > 1.5 then say("Only the game's server moves this one, so it can't fly.") return drop() end
+	else fl.stuck = 0 end
+	fl.was = at
+	local lift = fl.wet and c.size.Y + 2 or 0
+	local h = ground(at + Vector3.yAxis * lift, 2000 + lift)
+	h = h and h - lift
 	if hover or fl.land then local next_ = ground(at + fl.vel * FLAT * 0.35 + Vector3.yAxis * 2, 2000) if next_ and h then h = math.min(h, math.max(next_ - 2, 0)) end end
 	if fl.land then
 		dir *= 0.4
@@ -2537,7 +2664,7 @@ local function speedWords(v) local u = val("cardash", 0) return math.round(v * U
 act.run.speedhold = { start = function()
 	local c = need()
 	if not c then return false end
-	local v = c.root.AssemblyLinearVelocity:Dot(flat(c.seat.CFrame.LookVector))
+	local v = c.root.AssemblyLinearVelocity:Dot(flat(c.face.CFrame.LookVector))
 	if v < 8 then say("Drive first. Cruise keeps the speed you have.") return false end
 	cruise = v
 	task.defer(function() if cruise then say("Cruise at " .. speedWords(cruise) .. ".") end end)
@@ -2549,7 +2676,7 @@ local function unstuck()
 	if fl then return end
 	if Car.stopShow then Car.stopShow() end
 	local at = c.root.Position + Vector3.yAxis * 4
-	local look = flat(c.root.CFrame.LookVector)
+	local look = flat(look(c))
 	local probe = Instance.new("Part")
 	probe.Anchored, probe.CanCollide, probe.CanTouch, probe.CanQuery, probe.Transparency, probe.Size = true, false, false, false, 1, Vector3.new(math.min(c.size.X, 12), 3, math.min(c.size.Z, 30))
 	probe.Parent = workspace
@@ -2567,10 +2694,10 @@ act.run.unstuck = { once = unstuck }
 local function drive(dt, c)
 	local root = c.root
 	if root.Anchored then cruise = cruise and act.stopped("speedhold") return end
-	local v, fwd, right = root.AssemblyLinearVelocity, flat(c.seat.CFrame.LookVector), flat(c.seat.CFrame.RightVector)
+	local v, fwd, right = root.AssemblyLinearVelocity, flat(c.face.CFrame.LookVector), flat(c.face.CFrame.RightVector)
 	local fast, along, lat = (v * FLAT).Magnitude, v:Dot(fwd), v:Dot(right)
 	local gas, turn = keys()
-	if gas == 0 and turn == 0 and c.seat:IsA("VehicleSeat") and not still() then gas, turn = c.seat.ThrottleFloat, c.seat.SteerFloat end
+	if gas == 0 and turn == 0 and c.seat and c.seat:IsA("VehicleSeat") and not still() then gas, turn = c.seat.ThrottleFloat, c.seat.SteerFloat end
 	local h = ground(root.Position, 14)
 	local onRoad = h ~= nil
 	local braking, nitro, boost = active("carbrake"), active("carnitro"), active("carboost")
@@ -2590,7 +2717,8 @@ local function drive(dt, c)
 	end
 	if braking then dv -= v * FLAT * soft(dt, 3.5)
 	elseif val("carbrake", 2) == "On" and gas * along < 0 and math.abs(along) > 1 then dv -= fwd * along * soft(dt, 3) end
-	local spin = root.CFrame:VectorToObjectSpace(root.AssemblyAngularVelocity)
+	local own = frame(c)
+	local spin = own:VectorToObjectSpace(root.AssemblyAngularVelocity)
 	local was = spin
 	if onRoad then
 		local yaw = spin.Y
@@ -2610,10 +2738,10 @@ local function drive(dt, c)
 			if val("cargrip", 1) == "On" and math.abs(turn) < 0.1 and fast > 20 then spin *= Vector3.new(1, math.exp(-dt * 5), 1) end
 		end
 	end
-	if isOn("cargrip") and val("cargrip", 2) == "On" and root.CFrame.UpVector.Y > 0.2 then local k = math.exp(-dt * 6) spin *= Vector3.new(k, 1, k) end
+	if isOn("cargrip") and val("cargrip", 2) == "On" and own.UpVector.Y > 0.2 then local k = math.exp(-dt * 6) spin *= Vector3.new(k, 1, k) end
 	if dv.Magnitude > 0 then root.AssemblyLinearVelocity = v + dv end
-	if spin ~= was then root.AssemblyAngularVelocity = root.CFrame:VectorToWorldSpace(spin) end
-	if val("unstuck", 1) == "By itself" and root.CFrame.UpVector.Y < 0.2 and v.Magnitude < 12 then
+	if spin ~= was then root.AssemblyAngularVelocity = own:VectorToWorldSpace(spin) end
+	if val("unstuck", 1) == "By itself" and own.UpVector.Y < 0.2 and v.Magnitude < 12 then
 		overAt = overAt or os.clock()
 		if os.clock() - overAt > 1 then overAt = nil unstuck() end
 	else overAt = nil end
@@ -2625,7 +2753,7 @@ local function lock(h)
 	if h and h:GetStateEnabled(Enum.HumanoidStateType.Jumping) then h:SetStateEnabled(Enum.HumanoidStateType.Jumping, false) locked = h end
 end
 Car.find, Car.need, Car.rig, Car.clear, Car.thin, Car.awake, Car.letGo, Car.put, Car.ground, Car.flat, Car.soft, Car.keys, Car.drop = find, need, rig, clear, thin, awake, letGo, put_, ground, flat, soft, keys, drop
-Car.ray = ray
+Car.ray, Car.look = ray, look
 Car.flying, Car.cruise, Car.words = function() return fl end, function() return cruise end, nil
 local idle = true
 local function step(name, f, ...)
@@ -2654,7 +2782,7 @@ on(Run.PreSimulation, function(dt)
 	end
 	local busy = false
 	for name, f in Car.steps do if step(name, f, dt, c) then busy = true end end
-	lock(c and (fl or busy or isOn("seatlock") or jump and (active("carbrake") or (c.root.AssemblyLinearVelocity * FLAT).Magnitude > 8)) and c.hum or nil)
+	lock(c and (fl or busy or isOn("seatlock") or jump and c.seat and (active("carbrake") or (c.root.AssemblyLinearVelocity * FLAT).Magnitude > 8)) and c.hum or nil)
 	if not c then return end
 	if fl then step("fly", flyStep, dt, c) elseif not busy then step("drive", drive, dt, c) end
 end)
@@ -2680,7 +2808,7 @@ do
 		if not f.Visible or os.clock() - shownAt < 0.05 then return end
 		shownAt = os.clock()
 		local v = c and c.root.AssemblyLinearVelocity or Vector3.zero
-		local along = c and v:Dot(flat(c.seat.CFrame.LookVector)) or 0
+		local along = c and v:Dot(flat(c.face.CFrame.LookVector)) or 0
 		speed.Text, unit.Text = tostring(math.round((fl and v or v * FLAT).Magnitude * UNIT[val("cardash", 0)])), val("cardash", 0)
 		gear.Text = not c and "P" or fl and "F" or c.root.Anchored and "P" or along < -2 and "R" or math.abs(along) < 1 and "N" or "D"
 		high.Text = fl and fl.above and math.round(fl.above * 0.28) .. " m up" or ""
@@ -2690,7 +2818,7 @@ do
 	end
 	table.insert(act.camera.order, "cardash")
 end
-act.off[#act.off + 1] = function() drop() letGo() solid() lock(nil) sink(false) end
+act.off[#act.off + 1] = function() drop() wake() letGo() solid() lock(nil) sink(false) end
 end) into = binds if not ok then warn("Zeko page vehicle.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
 local Car, player = act.car, game:GetService("Players").LocalPlayer
@@ -2734,7 +2862,7 @@ local function tenth(x) return math.round(x * 10) / 10 end
 local function record(c)
 	if os.clock() - rec.at < 0.1 then return end
 	rec.at = os.clock()
-	local p, v, look, last = c.root.Position, c.root.AssemblyLinearVelocity, c.root.CFrame.LookVector, rec.p[#rec.p]
+	local p, v, look, last = c.root.Position, c.root.AssemblyLinearVelocity, Car.look(c), rec.p[#rec.p]
 	if last and (p - Vector3.new(last[1], last[2], last[3])).Magnitude < 0.8 then return end
 	if #rec.p < 9000 then table.insert(rec.p, { tenth(p.X), tenth(p.Y), tenth(p.Z), tenth(v.Magnitude), math.round(look.X * 100) / 100, math.round(look.Z * 100) / 100 }) end
 end
@@ -2860,7 +2988,7 @@ function Car.steps.autopilot(dt, c)
 		aim(ap, c.root.Position)
 		return true
 	end
-	if not ap.rig then ap.rig, ap.vel, ap.yaw = Car.rig(c.root), c.root.AssemblyLinearVelocity, flat(c.root.CFrame.LookVector) ap.speed = ap.vel.Magnitude end
+	if not ap.rig then ap.rig, ap.vel, ap.yaw = Car.rig(c.root, c.turn), c.root.AssemblyLinearVelocity, flat(Car.look(c)) ap.speed = ap.vel.Magnitude end
 	if not ap.rig.go.Parent then return quit("The game stopped the autopilot.") end
 	if c.root.Anchored then c.root.Anchored = false end
 	local through = val("autopilot", 14) == "On"
@@ -3287,7 +3415,9 @@ bind(function() keyWord.Text = pick and tap[pick] and act.keyName(pick) or "" en
 local function arm()
 	local all = inCar and isOn("cardock")
 	local air = inCar and Car.flying() ~= nil
-	for id in tap do act.armed[id] = (all or inCar and (wanted[id] or act.active(id) or air and (id == "carbrake" or id == "cartrick"))) and true or nil end
+	local c = inCar and not air and Car.find()
+	local legs = c and not c.seat
+	for id in tap do act.armed[id] = (all and not (legs and HOLDS[id]) or inCar and (wanted[id] or act.active(id) or air and (id == "carbrake" or id == "cartrick"))) and true or nil end
 end
 local function shape()
 	if isShut and L.listen and tap[L.listen] and L.listen ~= pick then L.listen = nil end
@@ -3629,11 +3759,12 @@ local LOOPS = { donut = true, wheelie = true, twowheels = true, cardance = true 
 local TAU = math.pi * 2
 local m
 local function feet(c, rest)
-	local mid, half = c.offset.Position, c.size / 2
+	local own = c.turn:Inverse()
+	local mid, half = own * c.offset.Position, c.size / 2
 	local front, back, wide = mid.Z - half.Z * 0.62, mid.Z + half.Z * 0.62, half.X * 0.9
 	local z0, z1, x1 = 0, 0, 0
 	for _, p in c.loose do
-		local at = c.root.CFrame:PointToObjectSpace(p.Position) - mid
+		local at = own * c.root.CFrame:PointToObjectSpace(p.Position) - mid
 		if math.abs(at.X) > half.X * 0.35 and math.abs(at.Z) < half.Z and at.Y < half.Y * 0.4 then z0, z1, x1 = math.min(z0, at.Z), math.max(z1, at.Z), math.max(x1, math.abs(at.X)) end
 	end
 	if z0 < -half.Z * 0.3 and z1 > half.Z * 0.3 then front, back, wide = mid.Z + z0, mid.Z + z1, math.min(x1 + 0.4, half.X) end
@@ -3687,7 +3818,7 @@ local function begin(id)
 	if old and old.root ~= c.root then drop() old = nil end
 	if old and LOOPS[old.id] and old.id ~= id then act.stopped(old.id) end
 	local v = c.root.AssemblyLinearVelocity * FLAT
-	local yaw = old and old.yaw or flat(c.root.CFrame.LookVector)
+	local yaw = old and old.yaw or flat(Car.look(c))
 	local rest = old and old.rest or math.clamp(h, 0.5, 9)
 	m = { id = id, root = c.root, at = os.clock(), rig = old and old.rig, yaw = yaw, rest = rest, v = old and old.v or v, speed = (old and old.v or v):Dot(yaw), p = old and old.p or 0, r = old and old.r or 0, up = old and old.up or Vector3.yAxis, power = 0, side = 1 }
 	m.feet = old and old.feet or feet(c, rest)
@@ -3726,7 +3857,7 @@ local function show(dt, c)
 	if not c or c.root ~= m.root or Car.flying() then return drop() end
 	if not m.rig then
 		if not Car.awake(c) then m.at = os.clock() return true end
-		m.rig = Car.rig(c.root)
+		m.rig = Car.rig(c.root, c.turn)
 	end
 	if not m.rig.go.Parent then return drop() end
 	if c.root.Anchored then c.root.Anchored = false end
@@ -4915,12 +5046,12 @@ on(UIS.InputEnded, function(input)
 	end
 end)
 local function sample()
-	local mode, root = body()
+	local mode, root, _, c = body()
 	if not mode then return end
 	rec.mode = mode
 	local now, last = os.clock() - rec.from, rec.p[#rec.p]
 	if last and now - last[1] < 0.1 or #rec.p > 20000 then return end
-	local p, cam, look = root.Position, workspace.CurrentCamera.CFrame, root.CFrame.LookVector
+	local p, cam, look = root.Position, workspace.CurrentCamera.CFrame, c and Car.look(c) or root.CFrame.LookVector
 	local pitch, yaw = cam:ToEulerAnglesYXZ()
 	if last then
 		local moved = (p - Vector3.new(last[2], last[3], last[4])).Magnitude > 0.3
@@ -5208,7 +5339,7 @@ local function pushed(dt, mode, root, h, c)
 	local m, p = pl.m, root.Position
 	if mode == CAR and not pl.rig then pl.tapped = os.clock() + 0.6 if not Car.awake(c) then return false end end
 	if pl.rig and pl.rig.root ~= root then unrig() end
-	if not pl.rig then pl.rig, pl.vel = Car.rig(root), root.AssemblyLinearVelocity if mode ~= CAR then pl.stand = h end end
+	if not pl.rig then pl.rig, pl.vel = Car.rig(root, c and c.turn), root.AssemblyLinearVelocity if mode ~= CAR then pl.stand = h end end
 	if not pl.rig.go.Parent then quit("The game stopped the macro.") return false end
 	if pl.stand then act.hold(h, "PlatformStand", true) elseif root.Anchored then root.Anchored = false end
 	local dir = pl.back and -1 or 1
@@ -5248,7 +5379,7 @@ local function pushed(dt, mode, root, h, c)
 	local look = Vector3.new(a[8], a[9], a[10]):Lerp(Vector3.new(b[8], b[9], b[10]), k)
 	if (pl.back or off > limit) and (pl.vel * FLAT).Magnitude > 6 then look = Car.flat(pl.vel) end
 	if look.Magnitude > 0.1 and math.abs(look.Unit.Y) < 0.98 then
-		pl.look = (pl.look or root.CFrame.LookVector):Lerp(look.Unit, Car.soft(dt, 10))
+		pl.look = (pl.look or c and Car.look(c) or root.CFrame.LookVector):Lerp(look.Unit, Car.soft(dt, 10))
 		if pl.look.Magnitude > 0.1 and math.abs(pl.look.Unit.Y) < 0.98 then pl.rig.face.CFrame = CFrame.lookAt(Vector3.zero, pl.look) end
 	end
 	return go ~= false, go
