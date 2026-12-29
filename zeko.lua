@@ -1,6 +1,6 @@
--- Zeko 1.20
+-- Zeko 1.21
 local Http, UIS, Run, Asset = game:GetService("HttpService"), game:GetService("UserInputService"), game:GetService("RunService"), game:GetService("AssetService")
-local D = Http:JSONDecode([==[{"version":"1.20","sprite":"1.20-e61702bc","logo":12,"games":[{"game":1202096104,"page":{"id":"drivingempire","name":"Driving Empire","fresh":0,"pic":50},"features":[{"id":"delivery","page":"drivingempire","name":"Deliveries","does":"Delivers again and again with teleports. Hard pays more, but outlaws can rob you. Trailer carries more boxes. The game can ban you for this.","opts":["delivery|Now|now","choice|Mode|Easy,Hard","choice|Trailer|Off,On"]}]}],"cell":76,"across":13,"icon":{"carfly":13,"roadster":14,"cartrick":15,"donut":16,"wheelie":17,"twowheels":18,"carhop":19,"corkscrew":20,"cardance":21,"carboost":22,"carnitro":23,"speedhold":24,"carbrake":25,"carsharp":26,"carcorner":27,"cargrip":28,"autopilot":29,"carrec":30,"carmark":31,"carwalls":32,"unstuck":33,"seatlock":34,"cardock":35,"cardash":36,"carshow":37,"panel":38,"star":39,"starred":40,"pointer":41,"minus":42,"grow":43,"shrink":44,"down":45,"lock":46,"unlock":47,"plus":48,"close":49,"drivingempire":50},"themes":[{"id":"zeko","name":"Zeko Velvet","group":"Rich","wall":"velvet","bg":"#1e151d","w1":"#3e2c3a","w2":"#1c131b","acc":"#ff7566"},{"id":"oxblood","name":"Oxblood","group":"Rich","wall":"oxblood","bg":"#160a0c","w1":"#381418","w2":"#14080a","acc":"#ff7a6c"},{"id":"emerald","name":"Emerald","group":"Rich","wall":"emerald","bg":"#0a1713","w1":"#17382e","w2":"#091511","acc":"#e9d290"},{"id":"rose","name":"Rose Quartz","group":"Rich","wall":"rosequartz","bg":"#1f141a","w1":"#4a2c39","w2":"#1c1117","acc":"#ffb6c6"},{"id":"dusk","name":"Desert Dusk","group":"Rich","wall":"dunes","bg":"#1e1216","w1":"#48262a","w2":"#1a0f13","acc":"#ffb57d"},{"id":"black","name":"OLED Black","group":"Black","wall":"none","bg":"#000000","w1":"#000000","w2":"#000000","acc":"#f2f3f5","line":true,"set":{"opacity.0":100,"glass":false}},{"id":"obsidian","name":"Obsidian","group":"Black","wall":"obsidian","bg":"#0b0c0e","w1":"#24272c","w2":"#0a0b0d","acc":"#d3dce7"},{"id":"carbon","name":"Carbon","group":"Black","wall":"carbon","bg":"#0d0e10","w1":"#25272b","w2":"#0c0d0f","acc":"#ff7a4a"},{"id":"blackgold","name":"Black Gold","group":"Black","wall":"goldwaves","bg":"#0d0a05","w1":"#2b2110","w2":"#0b0804","acc":"#f2cb68"},{"id":"glacier","name":"Glacier","group":"Cool","wall":"glacier","bg":"#0a151d","w1":"#1a3a4b","w2":"#09131a","acc":"#a5e6fb"},{"id":"sapphire","name":"Sapphire","group":"Cool","wall":"sapphire","bg":"#0a0e20","w1":"#1a2658","w2":"#090c1c","acc":"#98baff"},{"id":"moonlight","name":"Moonlight","group":"Cool","wall":"moonlight","bg":"#0d131c","w1":"#24344a","w2":"#0b1018","acc":"#c6daf4"},{"id":"deepsea","name":"Deep Sea","group":"Cool","wall":"deepsea","bg":"#07161b","w1":"#103a46","w2":"#061318","acc":"#76e6d9"},{"id":"aurora","name":"Aurora","group":"Cool","wall":"aurora","bg":"#081418","w1":"#143640","w2":"#071114","acc":"#66f0bb"},{"id":"liquid","name":"Liquid","group":"From Future Hub","wall":"spheres","bg":"#0c0e16","w1":"#2a3147","w2":"#0a0c13","acc":"#6aaeff"},{"id":"neon","name":"Neon Circuit","group":"From Future Hub","wall":"neon","bg":"#120809","w1":"#331315","w2":"#100708","acc":"#ff6650"}],"walls":[{"id":"velvet","name":"Velvet"},{"id":"obsidian","name":"Obsidian"},{"id":"glacier","name":"Glacier"},{"id":"sapphire","name":"Sapphire"},{"id":"emerald","name":"Emerald"},{"id":"oxblood","name":"Oxblood"},{"id":"rosequartz","name":"Rose Quartz"},{"id":"moonlight","name":"Moonlight"},{"id":"dunes","name":"Desert Dusk"},{"id":"aurora","name":"Aurora"},{"id":"deepsea","name":"Deep Sea"},{"id":"carbon","name":"Carbon"},{"id":"goldwaves","name":"Gold Waves"},{"id":"spheres","name":"Spheres"},{"id":"neon","name":"Neon Circuit"}],"pages":[{"id":"home","name":"Home","pic":1,"fresh":0},{"id":"appearance","name":"Appearance","pic":2,"fresh":0},{"id":"player","name":"Player","pic":3,"fresh":0},{"id":"camera","name":"Camera","pic":4,"fresh":0},{"id":"world","name":"World","pic":5,"fresh":0},{"id":"screen","name":"Screen","pic":6,"fresh":1},{"id":"controls","name":"Controls","pic":7,"fresh":0},{"id":"farm","name":"Farm","pic":8,"fresh":0},{"id":"vehicle","name":"Vehicle","pic":9,"fresh":0},{"id":"speed","name":"Performance","pic":10,"fresh":0},{"id":"settings","name":"Settings","pic":11,"fresh":5}],"features":[{"id":"alloff","page":"home","name":"Everything off","does":"Stops every function. Your settings stay.","opts":["key|Key|BackSlash"],"fixed":true},{"id":"favourites","page":"home","name":"Favourites","does":"Functions you marked with the star.","opts":[],"fixed":true},{"id":"profiles","page":"home","name":"Settings for each game","does":"Each game keeps its own switches and values. Look, keys and favourites are the same everywhere.","opts":[],"on":true},{"id":"slots","page":"appearance","name":"My slots","does":"They keep the look only. Everything else saves by itself.","key":"]","opts":["slots|Slots|5"],"fixed":true},{"id":"theme","page":"appearance","name":"Themes","does":"Point to preview, click to keep.","opts":["gallery|Theme|themes|obsidian"],"fixed":true},{"id":"wallpaper","page":"appearance","name":"Wallpaper","does":"Goes with any theme.","opts":["gallery|Picture|walls|auto","slider|Strength|0|100|100|%","slider|Darken|0|90|15|%","slider|Zoom|100|200|100|%","choice|Motion|Still,Slow drift"],"fixed":true},{"id":"photo","page":"appearance","name":"Your own photo","does":"From your computer, a link or a Roblox image ID.","opts":["upload|Photo|image","link|Address|image"],"fixed":true},{"id":"glass","page":"appearance","name":"Liquid glass","does":"Turn it off for a flat look. Frosted blurs the game behind the menu.","opts":["choice|Style|Clear,Frosted,Dark","slider|Edge light|0|100|60|%","slider|Shine|0|100|40|%","slider|Follows mouse|0|100|70|%"],"on":true},{"id":"opacity","page":"appearance","name":"Window opacity","does":"0 keeps only the text and buttons.","opts":["slider|Opacity|0|100|86|%"],"fixed":true},{"id":"autocolor","page":"appearance","name":"Theme from picture","does":"Builds every colour from your wallpaper.","opts":["choice|Mood|Soft,Strong"]},{"id":"readable","page":"appearance","name":"Readable text","does":"Darkens bright pictures behind the text.","opts":["choice|Amount|Normal,Extra"],"on":true},{"id":"size","page":"appearance","name":"Size and spacing","does":"The button next to the page name hides the left side.","opts":["slider|Menu size|70|120|100|%","slider|Text size|85|125|100|%","slider|Row spacing|2|18|7|px","choice|Sidebar|Full,Icons only,Hidden"],"fixed":true},{"id":"shape","page":"appearance","name":"Shape and shadow","does":"Corners and how much the window floats.","opts":["slider|Round corners|0|32|18|px","slider|Shadow|0|100|60|%"],"fixed":true},{"id":"font","page":"appearance","name":"Font","does":"For the whole menu.","opts":["choice|Font|Inter,Nunito,Montserrat"],"fixed":true},{"id":"anim","page":"appearance","name":"Opening and pill","does":"How the menu opens. Drag the pill anywhere, or hide it and use the key in Settings.","opts":["choice|Style|Grow from pill,Zoom,Slide,Fade","slider|Time|0.1|1|0.4|s","choice|Pill shows|Name,Clock,FPS,Hidden"],"on":true},{"id":"speed","page":"player","name":"Walk speed","section":"Move","does":"Walk and run faster. Try another method if a game locks your speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Speed|16|200|40|","choice|Method|Normal,CFrame,Velocity"]},{"id":"jump","page":"player","name":"Jump","section":"Move","does":"Air jumps let you jump again while you fall. Velocity is for games that lock your jump.","opts":["key|Key|J","choice|Key mode|Press,Hold","slider|Height|7|100|20|","choice|Air jumps|Off,On","choice|Method|Normal,Velocity"]},{"id":"fly","page":"player","name":"Fly","section":"Move","does":"W A S D, Space up, Q down, Shift faster. Try another method if a game stops you.","opts":["key|Key|F","choice|Key mode|Press,Hold","slider|Speed|10|200|50|","choice|Style|Normal,Superhero","choice|Method|Normal,Velocity,CFrame"]},{"id":"airwalk","page":"player","name":"Air walk","section":"Move","does":"Walk on air at the height you are. Jump to go a step higher, hold Q to go lower.","opts":["key|Key|X","choice|Key mode|Press,Hold"]},{"id":"noclip","page":"player","name":"Walk through walls","section":"Move","does":"Floors still hold you. CFrame is for games that keep making you solid.","opts":["key|Key|N","choice|Key mode|Press,Hold","choice|Method|Normal,CFrame"]},{"id":"water","page":"player","name":"Walk on water","section":"Move","does":"Water holds you like solid ground.","opts":["key|Key|H","choice|Key mode|Press,Hold"]},{"id":"clicktp","page":"player","name":"Click teleport","section":"Teleport and use","does":"Hold the key and click where you want to be.","opts":["key|Key|T","choice|Key mode|Hold,Press"]},{"id":"back","page":"player","name":"Back to where you died","section":"Teleport and use","does":"Takes you back to where you last stood before you died.","opts":["key|Key|Y","choice|When|I press the key,By itself"]},{"id":"instant","page":"player","name":"Instant interact","section":"Teleport and use","does":"E buttons work right away, without holding. Not in games that check it.","opts":[]},{"id":"antivoid","page":"player","name":"Anti-void","section":"Protection","does":"Catches you when you fall off the map. Safe spot puts you back, Bounce throws you up again.","opts":["choice|When you fall|Safe spot,Bounce"]},{"id":"nofall","page":"player","name":"No fall damage","section":"Protection","does":"Slows you down just before you land. Works in games that look at your landing speed.","opts":[]},{"id":"shield","page":"player","name":"Kill-part shield","section":"Protection","does":"Lava, spikes and other deadly parts can't touch you. It can miss some.","opts":[]},{"id":"antifling","page":"player","name":"Anti-fling","section":"Protection","does":"Other players can't push or fling you.","opts":[]},{"id":"antiragdoll","page":"player","name":"Anti-ragdoll","section":"Protection","does":"You stay on your feet when something tries to knock you over.","opts":[]},{"id":"fov","page":"camera","name":"Field of view","does":"See more of the game around you, or less.","opts":["slider|Angle|40|120|90|°"]},{"id":"zoom","page":"camera","name":"Zoom key","does":"Look closer with a key.","opts":["key|Key|Z","choice|Key mode|Hold,Press","slider|Strength|2|10|4|x"]},{"id":"freecam","page":"camera","name":"Free camera","does":"You stay where you are. Mouse to look, W A S D to move, Q and E down and up, Shift faster.","opts":["key|Key|G","choice|Key mode|Press,Hold","choice|Style|Fly,Circle me","slider|Speed|1|100|30|","slider|Smoothness|0|100|50|%","slider|Tilt|-45|45|0|°"]},{"id":"view","page":"camera","name":"First or third person","does":"Pick your view, also in games that lock it. Some games use their own camera and won't change.","opts":["choice|View|First,Third,Shoulder","slider|Distance|4|30|12|"]},{"id":"zoomout","page":"camera","name":"Zoom out further","does":"Scroll out much further than the game allows.","opts":["slider|Limit|100|1000|400|"]},{"id":"bright","page":"world","name":"Full bright","does":"See clearly at night and in dark places.","opts":["slider|Strength|20|100|70|%"]},{"id":"time","page":"world","name":"Time of day","does":"Pick the hour you see, only on your screen.","opts":["slider|Hour|0|24|14|h","choice|Time|Stand still,Slowly moving"]},{"id":"haze","page":"world","name":"Fog","does":"0 takes the fog away. More adds it.","opts":["slider|Amount|0|100|0|%"]},{"id":"weather","page":"world","name":"Hide rain and snow","does":"Turns off weather that blocks your view.","opts":[]},{"id":"look","page":"world","name":"Colour look","does":"Changes the mood of the whole picture.","opts":["choice|Look|Warm,Cold,Vivid,Film,Black and white","slider|Strength|10|100|70|%"]},{"id":"crosshair","page":"screen","name":"Crosshair","does":"Your own marker in the middle of the screen.","opts":["preview|Preview|crosshair","choice|Shape|Cross,Dot,Circle","slider|Size|4|40|14|","choice|Colour|White,Green,Red,Theme"]},{"id":"stats","page":"screen","name":"FPS, ping and speed","does":"A small bar. Drag it anywhere while Zeko is open.","opts":["choice|Show|All,FPS and ping,FPS","choice|Speed in|mph,km/h,studs"]},{"id":"keysview","page":"screen","name":"Key display","does":"Shows the keys you press, useful in videos. Drag it anywhere while Zeko is open.","opts":["choice|Show|Keys and mouse,Keys","slider|Size|60|160|100|%"]},{"id":"cursor","page":"screen","name":"Cursor","does":"Your own cursor in every game, also in first person.","opts":["choice|Shape|Arrow,Dot,Ring","slider|Size|60|200|100|%","choice|Colour|White,Theme,Green,Red"],"tag":"New"},{"id":"shiftlock","page":"controls","name":"Shift lock","section":"Mouse and walking","does":"Locks the mouse and turns you with the camera, also in games without it.","opts":["key|Key|V","choice|Key mode|Press,Hold"]},{"id":"autowalk","page":"controls","name":"Auto walk","section":"Mouse and walking","does":"Keeps you walking where you look. A and D steer, W or S stops it.","opts":["key|Key|U"]},{"id":"autoclick","page":"controls","name":"Auto clicker","section":"Mouse and walking","does":"Clicks where your mouse is. Waits while a menu is open.","opts":["key|Key|K","choice|Key mode|Press,Hold","slider|Clicks a second|1|30|10|"]},{"id":"sensitivity","page":"controls","name":"Mouse speed","section":"Mouse and walking","does":"Each game remembers its own speed.","opts":["slider|Speed|10|300|100|%"]},{"id":"macros","page":"controls","name":"Macros","section":"Macros","does":"Do something once and Zeko repeats it. Each game keeps its own. Repeat 0 goes on until you stop it.","opts":["macros|Macros|macros","slider|Repeat|0|200|1|x","slider|Wait between|0|60|0|s","slider|Faster|0.5|3|1|x","choice|Way back|Walk,Teleport","choice|When you move|Pause,Stop","choice|Turn the camera|On,Off"]},{"id":"farm","page":"farm","name":"Farm","does":"Collect something once to save it, or let Zeko find things. Games that check for farming can ban you.","opts":["farm|Things|things","choice|How to move|Auto,Walk,Fly,Instant","slider|Speed|20|250|90|","choice|Save what I collect|On,Off"]},{"id":"carfly","page":"vehicle","name":"Car fly","group":"Fly","short":"Fly","does":"Flies what you sit in or ride: cars, boats, horses, chairs. W A S D, E up, Q down, Shift faster. Hold the right mouse button to steer.","opts":["key|Key|Y","choice|Key mode|Press,Hold","slider|Speed|10|1000|150|","slider|Faster with Shift|1.5|5|2|x","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Climb speed|10|100|50|%","slider|Smoothness|1|10|5|","slider|Lean in turns|0|45|20|°","choice|Tilt when climbing|On,Off","choice|Through walls|Off,On"]},{"id":"roadster","page":"vehicle","name":"Roadster","group":"Fly","short":"Roadster","does":"Hovers over the ground. W A S D, E up, Q down, Shift for thrust. Hold the right mouse button to steer.","opts":["key|Key|Semicolon","choice|Key mode|Press,Hold","slider|Speed|40|1000|160|","slider|Thrust with Shift|120|500|220|%","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Smoothness|1|10|5|","slider|Lean in turns|0|60|28|°","slider|Start height|0|80|0|","choice|Hold height|On,Off","choice|Float|On,Off","choice|Through walls|Off,On"]},{"id":"cartrick","page":"vehicle","name":"Car tricks","group":"Fly","short":"Tricks","does":"A roll while you fly. Hold W for a front flip, S for a back flip, A or D to pick the side.","opts":["key|Key|K"]},{"id":"donut","page":"vehicle","name":"Donut","group":"Show","short":"Donut","does":"Spins in tight circles on one spot. A or D picks the side, W and S move the circle.","opts":["key|Key|G","choice|Key mode|Press,Hold","slider|Spin speed|120|720|330|°","slider|Circle size|0|25|7|"]},{"id":"wheelie","page":"vehicle","name":"Wheelie","group":"Show","short":"Wheelie","does":"Drives on the back wheels. W A S D as always.","opts":["key|Key|Quote","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|How high|12|60|30|°"]},{"id":"twowheels","page":"vehicle","name":"Two wheels","group":"Show","short":"Two wheels","does":"Drives on one side. Hold A or D when you start to pick the side.","opts":["key|Key|LeftBracket","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|Lean|15|55|36|°"]},{"id":"carhop","page":"vehicle","name":"Hop and flip","group":"Show","short":"Hop","does":"Jumps off the road, flips and lands on its wheels. Front flip, S for a back flip, A or D for a roll.","opts":["key|Key|K","slider|Height|6|60|14|","choice|Trick|By your keys,Front flip,Back flip,Roll,Only hop"]},{"id":"corkscrew","page":"vehicle","name":"Corkscrew","group":"Show","short":"Corkscrew","does":"A big jump that turns and rolls at the same time. A or D picks the side.","opts":["key|Key|Backquote","slider|Height|12|80|22|","slider|Rolls|1|3|1|"]},{"id":"cardance","page":"vehicle","name":"Car dance","group":"Show","short":"Dance","does":"Bounces and rocks to a beat, like a lowrider. You can drive slowly too.","opts":["key|Key|Minus","choice|Key mode|Press,Hold","slider|Beats a minute|60|180|110|"]},{"id":"carboost","page":"vehicle","name":"Boost","group":"Drive","short":"Boost","does":"Hold the gas and the car keeps getting faster, up to your top speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Top speed|50|1500|450|","slider|Acceleration|10|400|70|"]},{"id":"carnitro","page":"vehicle","name":"Nitro","group":"Drive","short":"Nitro","does":"A burst of speed while you hold the button.","opts":["key|Key|LeftShift","choice|Key mode|Hold,Press","slider|Power|120|400|200|%"]},{"id":"speedhold","page":"vehicle","name":"Cruise","group":"Drive","short":"Cruise","does":"Keeps the speed you have. W takes it faster, S or Space stops it.","opts":["key|Key|Equals"]},{"id":"carbrake","page":"vehicle","name":"Strong brakes","group":"Drive","short":"Brakes","does":"Stops the car fast, also in the air. It can help when you reverse too.","opts":["key|Key|Space","choice|Key mode|Hold,Press","choice|When you reverse|Off,On"]},{"id":"carsharp","page":"vehicle","name":"Sharp turns","group":"Drive","short":"Sharp turns","does":"Turns tighter and slides less wide.","opts":["slider|Strength|10|100|50|%","slider|Softness|1|10|5|"]},{"id":"carcorner","page":"vehicle","name":"Corner brake","group":"Drive","short":"Corner brake","does":"Slows down when you take a tight turn too fast.","opts":["slider|Corner speed|40|400|120|"]},{"id":"cargrip","page":"vehicle","name":"Better handling","group":"Drive","short":"Handling","does":"Grip stops sliding, Steering help stops spin-outs, Stability stops rolling.","opts":["choice|Grip|On,Off","choice|Steering help|On,Off","choice|Stability|On,Off"]},{"id":"autopilot","page":"vehicle","name":"Autopilot","group":"Autopilot","short":"Autopilot","does":"Drives your route. 0 means no limit.","opts":["key|Key|P","routes|Routes|routes","choice|Speed|As recorded,Fixed","slider|Faster|0.5|4|1|x","slider|Fixed speed|20|1000|150|","slider|Speed limit|0|1000|0|","choice|At the end|Stop,Loop,Back and forth","choice|Way back|Drive,Teleport","choice|Direction|Forward,Backward","slider|Wait at the end|0|60|0|s","slider|Loops|0|200|0|","slider|Minutes|0|240|0|","choice|When you drive|Stop,Pause,Ignore","slider|Carry on after|1|10|2|s","choice|Through walls|On,Off","choice|Route line|Off,On"]},{"id":"carrec","page":"vehicle","name":"Record a route","group":"Autopilot","short":"Record","does":"Click, drive, and click again to save.","opts":["key|Key|Comma"]},{"id":"carmark","page":"vehicle","name":"Stops on the route","group":"Autopilot","short":"Mark a stop","does":"Mark a stop while you record. The autopilot can press the nearest E button there.","opts":["key|Key|Period","slider|Stop for|0|30|3|s","choice|Press E|On,Off","slider|Reach|5|60|20|"]},{"id":"carwalls","page":"vehicle","name":"Drive through walls","group":"Help","short":"Walls","does":"Walls and buildings let the car through, the road stays solid.","opts":["key|Key|J","choice|Key mode|Press,Hold"]},{"id":"unstuck","page":"vehicle","name":"Unstuck","group":"Help","short":"Unstuck","does":"Lifts the car and sets it level.","opts":["key|Key|U","choice|When upside down|Only the button,By itself"]},{"id":"seatlock","page":"vehicle","name":"Seat lock","group":"Help","short":"Seat lock","does":"The jump key can't throw you out of the car.","opts":[]},{"id":"cardock","page":"vehicle","name":"Car buttons","group":"On the screen","short":"Car buttons","does":"Buttons on the screen, and their keys, while you drive or ride. Open the lock to change them.","opts":["slider|Size|60|160|100|%"]},{"id":"cardash","page":"vehicle","name":"Speed display","group":"On the screen","short":"Speed","does":"Speed, gear, height and what is running. Drag it while the menu is open.","opts":["choice|Speed in|mph,km/h,studs"]},{"id":"fpscap","page":"speed","name":"FPS limit","does":"Lower means less heat and a longer battery.","opts":["slider|Limit|30|240|120|"]},{"id":"background","page":"speed","name":"Rest in the background","does":"Lowers the FPS while you use another app.","opts":["slider|FPS|5|60|15|"]},{"id":"presets","page":"speed","name":"Fewer effects","does":"Turns off shadows, blur, glow and waves. Strong hides particles too.","opts":["choice|Level|Light,Strong"]},{"id":"menukey","page":"settings","name":"Open and close Zeko","section":"Keys","does":"Works in first person and in the Roblox menu too.","opts":["key|Key|RightShift"],"fixed":true,"tag":"New"},{"id":"barskey","page":"settings","name":"Hide the bars","section":"Keys","does":"Hides the pill, the car buttons and everything else on the screen. Press again to show it.","opts":["key|Key|RightAlt"],"fixed":true,"tag":"New"},{"id":"freemouse","page":"settings","name":"Free the mouse","section":"Keys","does":"For games that lock your mouse: now you can click the buttons on the screen. Press again to play on.","opts":["key|Key|LeftAlt","choice|Key mode|Press,Hold"],"fixed":true,"tag":"New"},{"id":"wheelkey","page":"settings","name":"Slot wheel","section":"Keys","does":"Hold it and point at one of your looks.","opts":["key|Key|RightBracket"],"fixed":true,"tag":"New"},{"id":"allkeys","page":"settings","name":"All keys","section":"Keys","does":"Every key of Zeko. Click one to change it.","opts":["keys|Keys|keys"],"fixed":true,"tag":"New"},{"id":"afk","page":"settings","name":"Anti-AFK","section":"Playing","does":"Roblox won't kick you for standing still.","opts":[]}]}]==])
+local D = Http:JSONDecode([==[{"version":"1.21","sprite":"1.21-e61702bc","logo":12,"games":[{"game":1202096104,"page":{"id":"drivingempire","name":"Driving Empire","fresh":0,"pic":50},"features":[{"id":"delivery","page":"drivingempire","name":"Deliveries","does":"Delivers again and again with teleports. Hard pays more, but outlaws can rob you. Trailer carries more boxes. The game can ban you for this.","opts":["delivery|Now|now","choice|Mode|Easy,Hard","choice|Trailer|Off,On"]}]}],"cell":76,"across":13,"icon":{"carfly":13,"roadster":14,"cartrick":15,"donut":16,"wheelie":17,"twowheels":18,"carhop":19,"corkscrew":20,"cardance":21,"carboost":22,"carnitro":23,"speedhold":24,"carbrake":25,"carsharp":26,"carcorner":27,"cargrip":28,"autopilot":29,"carrec":30,"carmark":31,"carwalls":32,"unstuck":33,"seatlock":34,"cardock":35,"cardash":36,"carshow":37,"panel":38,"star":39,"starred":40,"pointer":41,"minus":42,"grow":43,"shrink":44,"down":45,"lock":46,"unlock":47,"plus":48,"close":49,"drivingempire":50},"themes":[{"id":"zeko","name":"Zeko Velvet","group":"Rich","wall":"velvet","bg":"#1e151d","w1":"#3e2c3a","w2":"#1c131b","acc":"#ff7566"},{"id":"oxblood","name":"Oxblood","group":"Rich","wall":"oxblood","bg":"#160a0c","w1":"#381418","w2":"#14080a","acc":"#ff7a6c"},{"id":"emerald","name":"Emerald","group":"Rich","wall":"emerald","bg":"#0a1713","w1":"#17382e","w2":"#091511","acc":"#e9d290"},{"id":"rose","name":"Rose Quartz","group":"Rich","wall":"rosequartz","bg":"#1f141a","w1":"#4a2c39","w2":"#1c1117","acc":"#ffb6c6"},{"id":"dusk","name":"Desert Dusk","group":"Rich","wall":"dunes","bg":"#1e1216","w1":"#48262a","w2":"#1a0f13","acc":"#ffb57d"},{"id":"black","name":"OLED Black","group":"Black","wall":"none","bg":"#000000","w1":"#000000","w2":"#000000","acc":"#f2f3f5","line":true,"set":{"opacity.0":100,"glass":false}},{"id":"obsidian","name":"Obsidian","group":"Black","wall":"obsidian","bg":"#0b0c0e","w1":"#24272c","w2":"#0a0b0d","acc":"#d3dce7"},{"id":"carbon","name":"Carbon","group":"Black","wall":"carbon","bg":"#0d0e10","w1":"#25272b","w2":"#0c0d0f","acc":"#ff7a4a"},{"id":"blackgold","name":"Black Gold","group":"Black","wall":"goldwaves","bg":"#0d0a05","w1":"#2b2110","w2":"#0b0804","acc":"#f2cb68"},{"id":"glacier","name":"Glacier","group":"Cool","wall":"glacier","bg":"#0a151d","w1":"#1a3a4b","w2":"#09131a","acc":"#a5e6fb"},{"id":"sapphire","name":"Sapphire","group":"Cool","wall":"sapphire","bg":"#0a0e20","w1":"#1a2658","w2":"#090c1c","acc":"#98baff"},{"id":"moonlight","name":"Moonlight","group":"Cool","wall":"moonlight","bg":"#0d131c","w1":"#24344a","w2":"#0b1018","acc":"#c6daf4"},{"id":"deepsea","name":"Deep Sea","group":"Cool","wall":"deepsea","bg":"#07161b","w1":"#103a46","w2":"#061318","acc":"#76e6d9"},{"id":"aurora","name":"Aurora","group":"Cool","wall":"aurora","bg":"#081418","w1":"#143640","w2":"#071114","acc":"#66f0bb"},{"id":"liquid","name":"Liquid","group":"From Future Hub","wall":"spheres","bg":"#0c0e16","w1":"#2a3147","w2":"#0a0c13","acc":"#6aaeff"},{"id":"neon","name":"Neon Circuit","group":"From Future Hub","wall":"neon","bg":"#120809","w1":"#331315","w2":"#100708","acc":"#ff6650"}],"walls":[{"id":"velvet","name":"Velvet"},{"id":"obsidian","name":"Obsidian"},{"id":"glacier","name":"Glacier"},{"id":"sapphire","name":"Sapphire"},{"id":"emerald","name":"Emerald"},{"id":"oxblood","name":"Oxblood"},{"id":"rosequartz","name":"Rose Quartz"},{"id":"moonlight","name":"Moonlight"},{"id":"dunes","name":"Desert Dusk"},{"id":"aurora","name":"Aurora"},{"id":"deepsea","name":"Deep Sea"},{"id":"carbon","name":"Carbon"},{"id":"goldwaves","name":"Gold Waves"},{"id":"spheres","name":"Spheres"},{"id":"neon","name":"Neon Circuit"}],"pages":[{"id":"home","name":"Home","pic":1,"fresh":0},{"id":"appearance","name":"Appearance","pic":2,"fresh":0},{"id":"player","name":"Player","pic":3,"fresh":2},{"id":"camera","name":"Camera","pic":4,"fresh":0},{"id":"world","name":"World","pic":5,"fresh":1},{"id":"screen","name":"Screen","pic":6,"fresh":0},{"id":"controls","name":"Controls","pic":7,"fresh":0},{"id":"farm","name":"Farm","pic":8,"fresh":0},{"id":"vehicle","name":"Vehicle","pic":9,"fresh":0},{"id":"speed","name":"Performance","pic":10,"fresh":0},{"id":"settings","name":"Settings","pic":11,"fresh":1}],"features":[{"id":"alloff","page":"home","name":"Everything off","does":"Stops every function. Your settings stay.","opts":["key|Key|BackSlash"],"fixed":true},{"id":"favourites","page":"home","name":"Favourites","does":"Functions you marked with the star.","opts":[],"fixed":true},{"id":"profiles","page":"home","name":"Settings for each game","does":"Each game keeps its own switches and values. Look, keys and favourites are the same everywhere.","opts":[],"on":true},{"id":"slots","page":"appearance","name":"My slots","does":"They keep the look only. Everything else saves by itself.","key":"]","opts":["slots|Slots|5"],"fixed":true},{"id":"theme","page":"appearance","name":"Themes","does":"Point to preview, click to keep.","opts":["gallery|Theme|themes|obsidian"],"fixed":true},{"id":"wallpaper","page":"appearance","name":"Wallpaper","does":"Goes with any theme.","opts":["gallery|Picture|walls|auto","slider|Strength|0|100|100|%","slider|Darken|0|90|15|%","slider|Zoom|100|200|100|%","choice|Motion|Still,Slow drift"],"fixed":true},{"id":"photo","page":"appearance","name":"Your own photo","does":"From your computer, a link or a Roblox image ID.","opts":["upload|Photo|image","link|Address|image"],"fixed":true},{"id":"glass","page":"appearance","name":"Liquid glass","does":"Turn it off for a flat look. Frosted blurs the game behind the menu.","opts":["choice|Style|Clear,Frosted,Dark","slider|Edge light|0|100|60|%","slider|Shine|0|100|40|%","slider|Follows mouse|0|100|70|%"],"on":true},{"id":"opacity","page":"appearance","name":"Window opacity","does":"0 keeps only the text and buttons.","opts":["slider|Opacity|0|100|86|%"],"fixed":true},{"id":"autocolor","page":"appearance","name":"Theme from picture","does":"Builds every colour from your wallpaper.","opts":["choice|Mood|Soft,Strong"]},{"id":"readable","page":"appearance","name":"Readable text","does":"Darkens bright pictures behind the text.","opts":["choice|Amount|Normal,Extra"],"on":true},{"id":"size","page":"appearance","name":"Size and spacing","does":"The button next to the page name hides the left side.","opts":["slider|Menu size|70|120|100|%","slider|Text size|85|125|100|%","slider|Row spacing|2|18|7|px","choice|Sidebar|Full,Icons only,Hidden"],"fixed":true},{"id":"shape","page":"appearance","name":"Shape and shadow","does":"Corners and how much the window floats.","opts":["slider|Round corners|0|32|18|px","slider|Shadow|0|100|60|%"],"fixed":true},{"id":"font","page":"appearance","name":"Font","does":"For the whole menu.","opts":["choice|Font|Inter,Nunito,Montserrat"],"fixed":true},{"id":"anim","page":"appearance","name":"Opening and pill","does":"How the menu opens. Drag the pill anywhere, or hide it and use the key in Settings.","opts":["choice|Style|Grow from pill,Zoom,Slide,Fade","slider|Time|0.1|1|0.4|s","choice|Pill shows|Name,Clock,FPS,Hidden"],"on":true},{"id":"speed","page":"player","name":"Walk speed","section":"Move","does":"Walk and run faster. Try another method if a game locks your speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Speed|16|200|40|","choice|Method|Normal,CFrame,Velocity"]},{"id":"jump","page":"player","name":"Jump","section":"Move","does":"Air jumps let you jump again while you fall. Velocity is for games that lock your jump.","opts":["key|Key|J","choice|Key mode|Press,Hold","slider|Height|7|100|20|","choice|Air jumps|Off,On","choice|Method|Normal,Velocity"]},{"id":"fly","page":"player","name":"Fly","section":"Move","does":"W A S D, Space up, Q down, Shift faster. Try another method if a game stops you.","opts":["key|Key|F","choice|Key mode|Press,Hold","slider|Speed|10|200|50|","choice|Style|Normal,Superhero","choice|Method|Normal,Velocity,CFrame"]},{"id":"airwalk","page":"player","name":"Air walk","section":"Move","does":"Walk on air at the height you are. Jump to go a step higher, hold Q to go lower.","opts":["key|Key|X","choice|Key mode|Press,Hold"]},{"id":"noclip","page":"player","name":"Walk through walls","section":"Move","does":"Floors still hold you. CFrame is for games that keep making you solid.","opts":["key|Key|N","choice|Key mode|Press,Hold","choice|Method|Normal,CFrame"]},{"id":"water","page":"player","name":"Walk on water","section":"Move","does":"Water holds you like solid ground.","opts":["key|Key|H","choice|Key mode|Press,Hold"]},{"id":"clicktp","page":"player","name":"Click teleport","section":"Teleport and use","does":"Hold the key and click where you want to be.","opts":["key|Key|T","choice|Key mode|Hold,Press"]},{"id":"back","page":"player","name":"Back to where you died","section":"Teleport and use","does":"Takes you back to where you last stood before you died.","opts":["key|Key|Y","choice|When|I press the key,By itself"]},{"id":"instant","page":"player","name":"Instant interact","section":"Teleport and use","does":"E buttons work right away, without holding. Not in games that check it.","opts":[]},{"id":"interact","page":"player","name":"Auto interact","section":"Teleport and use","does":"Presses E buttons for you when you walk past.","opts":["interact|Things|interact","choice|The same thing|Once each visit,Again and again"],"tag":"New"},{"id":"obby","page":"player","name":"Obby helper","section":"Teleport and use","does":"Takes you to the next checkpoint. Some obbies notice when you skip.","opts":["key|Key|C","obby|Go to|obby","slider|Wait at each|0.5|10|1.5|s"],"tag":"New"},{"id":"antivoid","page":"player","name":"Anti-void","section":"Protection","does":"Catches you when you fall off the map. Safe spot puts you back, Bounce throws you up again.","opts":["choice|When you fall|Safe spot,Bounce"]},{"id":"nofall","page":"player","name":"No fall damage","section":"Protection","does":"Slows you down just before you land. Works in games that look at your landing speed.","opts":[]},{"id":"shield","page":"player","name":"Kill-part shield","section":"Protection","does":"Lava, spikes and other deadly parts can't touch you. It can miss some.","opts":[]},{"id":"antifling","page":"player","name":"Anti-fling","section":"Protection","does":"Other players can't push or fling you.","opts":[]},{"id":"antiragdoll","page":"player","name":"Anti-ragdoll","section":"Protection","does":"You stay on your feet when something tries to knock you over.","opts":[]},{"id":"fov","page":"camera","name":"Field of view","does":"See more of the game around you, or less.","opts":["slider|Angle|40|120|90|°"]},{"id":"zoom","page":"camera","name":"Zoom key","does":"Look closer with a key.","opts":["key|Key|Z","choice|Key mode|Hold,Press","slider|Strength|2|10|4|x"]},{"id":"freecam","page":"camera","name":"Free camera","does":"You stay where you are. Mouse to look, W A S D to move, Q and E down and up, Shift faster.","opts":["key|Key|G","choice|Key mode|Press,Hold","choice|Style|Fly,Circle me","slider|Speed|1|100|30|","slider|Smoothness|0|100|50|%","slider|Tilt|-45|45|0|°"]},{"id":"view","page":"camera","name":"First or third person","does":"Pick your view, also in games that lock it. Some games use their own camera and won't change.","opts":["choice|View|First,Third,Shoulder","slider|Distance|4|30|12|"]},{"id":"zoomout","page":"camera","name":"Zoom out further","does":"Scroll out much further than the game allows.","opts":["slider|Limit|100|1000|400|"]},{"id":"find","page":"world","name":"Find anything","section":"Find","does":"Type a word like key, chest or door. It glows through walls and shows how far it is. Click one to go there.","opts":["find|Find|find"],"tag":"New"},{"id":"bright","page":"world","name":"Full bright","section":"Light and weather","does":"See clearly at night and in dark places.","opts":["slider|Strength|20|100|70|%"]},{"id":"time","page":"world","name":"Time of day","section":"Light and weather","does":"Pick the hour you see, only on your screen.","opts":["slider|Hour|0|24|14|h","choice|Time|Stand still,Slowly moving"]},{"id":"haze","page":"world","name":"Fog","section":"Light and weather","does":"0 takes the fog away. More adds it.","opts":["slider|Amount|0|100|0|%"]},{"id":"weather","page":"world","name":"Hide rain and snow","section":"Light and weather","does":"Turns off weather that blocks your view.","opts":[]},{"id":"look","page":"world","name":"Colour look","section":"Light and weather","does":"Changes the mood of the whole picture.","opts":["choice|Look|Warm,Cold,Vivid,Film,Black and white","slider|Strength|10|100|70|%"]},{"id":"crosshair","page":"screen","name":"Crosshair","does":"Your own marker in the middle of the screen.","opts":["preview|Preview|crosshair","choice|Shape|Cross,Dot,Circle","slider|Size|4|40|14|","choice|Colour|White,Green,Red,Theme"]},{"id":"stats","page":"screen","name":"FPS, ping and speed","does":"A small bar. Drag it anywhere while Zeko is open.","opts":["choice|Show|All,FPS and ping,FPS","choice|Speed in|mph,km/h,studs"]},{"id":"keysview","page":"screen","name":"Key display","does":"Shows the keys you press, useful in videos. Drag it anywhere while Zeko is open.","opts":["choice|Show|Keys and mouse,Keys","slider|Size|60|160|100|%"]},{"id":"cursor","page":"screen","name":"Cursor","does":"Your own cursor in every game, also in first person.","opts":["choice|Shape|Arrow,Dot,Ring","slider|Size|60|200|100|%","choice|Colour|White,Theme,Green,Red"]},{"id":"shiftlock","page":"controls","name":"Shift lock","section":"Mouse and walking","does":"Locks the mouse and turns you with the camera, also in games without it.","opts":["key|Key|V","choice|Key mode|Press,Hold"]},{"id":"autowalk","page":"controls","name":"Auto walk","section":"Mouse and walking","does":"Keeps you walking where you look. A and D steer, W or S stops it.","opts":["key|Key|U"]},{"id":"autoclick","page":"controls","name":"Auto clicker","section":"Mouse and walking","does":"Clicks where your mouse is. Waits while a menu is open.","opts":["key|Key|K","choice|Key mode|Press,Hold","slider|Clicks a second|1|30|10|"]},{"id":"sensitivity","page":"controls","name":"Mouse speed","section":"Mouse and walking","does":"Each game remembers its own speed.","opts":["slider|Speed|10|300|100|%"]},{"id":"macros","page":"controls","name":"Macros","section":"Macros","does":"Do something once and Zeko repeats it. Each game keeps its own. Repeat 0 goes on until you stop it.","opts":["macros|Macros|macros","slider|Repeat|0|200|1|x","slider|Wait between|0|60|0|s","slider|Faster|0.5|3|1|x","choice|Way back|Walk,Teleport","choice|When you move|Pause,Stop","choice|Turn the camera|On,Off"]},{"id":"farm","page":"farm","name":"Farm","does":"Collect something once to save it, or let Zeko find things. Games that check for farming can ban you.","opts":["farm|Things|things","choice|How to move|Auto,Walk,Fly,Instant","slider|Speed|20|250|90|","choice|Save what I collect|On,Off"]},{"id":"carfly","page":"vehicle","name":"Car fly","group":"Fly","short":"Fly","does":"Flies what you sit in or ride: cars, boats, horses, chairs. W A S D, E up, Q down, Shift faster. Hold the right mouse button to steer.","opts":["key|Key|Y","choice|Key mode|Press,Hold","slider|Speed|10|1000|150|","slider|Faster with Shift|1.5|5|2|x","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Climb speed|10|100|50|%","slider|Smoothness|1|10|5|","slider|Lean in turns|0|45|20|°","choice|Tilt when climbing|On,Off","choice|Through walls|Off,On"]},{"id":"roadster","page":"vehicle","name":"Roadster","group":"Fly","short":"Roadster","does":"Hovers over the ground. W A S D, E up, Q down, Shift for thrust. Hold the right mouse button to steer.","opts":["key|Key|Semicolon","choice|Key mode|Press,Hold","slider|Speed|40|1000|160|","slider|Thrust with Shift|120|500|220|%","choice|Steering|Steer,Look,Free","slider|Turn speed|30|240|100|°","slider|Smoothness|1|10|5|","slider|Lean in turns|0|60|28|°","slider|Start height|0|80|0|","choice|Hold height|On,Off","choice|Float|On,Off","choice|Through walls|Off,On"]},{"id":"cartrick","page":"vehicle","name":"Car tricks","group":"Fly","short":"Tricks","does":"A roll while you fly. Hold W for a front flip, S for a back flip, A or D to pick the side.","opts":["key|Key|K"]},{"id":"donut","page":"vehicle","name":"Donut","group":"Show","short":"Donut","does":"Spins in tight circles on one spot. A or D picks the side, W and S move the circle.","opts":["key|Key|G","choice|Key mode|Press,Hold","slider|Spin speed|120|720|330|°","slider|Circle size|0|25|7|"]},{"id":"wheelie","page":"vehicle","name":"Wheelie","group":"Show","short":"Wheelie","does":"Drives on the back wheels. W A S D as always.","opts":["key|Key|Quote","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|How high|12|60|30|°"]},{"id":"twowheels","page":"vehicle","name":"Two wheels","group":"Show","short":"Two wheels","does":"Drives on one side. Hold A or D when you start to pick the side.","opts":["key|Key|LeftBracket","choice|Key mode|Press,Hold","slider|Top speed|20|300|90|","slider|Lean|15|55|36|°"]},{"id":"carhop","page":"vehicle","name":"Hop and flip","group":"Show","short":"Hop","does":"Jumps off the road, flips and lands on its wheels. Front flip, S for a back flip, A or D for a roll.","opts":["key|Key|K","slider|Height|6|60|14|","choice|Trick|By your keys,Front flip,Back flip,Roll,Only hop"]},{"id":"corkscrew","page":"vehicle","name":"Corkscrew","group":"Show","short":"Corkscrew","does":"A big jump that turns and rolls at the same time. A or D picks the side.","opts":["key|Key|Backquote","slider|Height|12|80|22|","slider|Rolls|1|3|1|"]},{"id":"cardance","page":"vehicle","name":"Car dance","group":"Show","short":"Dance","does":"Bounces and rocks to a beat, like a lowrider. You can drive slowly too.","opts":["key|Key|Minus","choice|Key mode|Press,Hold","slider|Beats a minute|60|180|110|"]},{"id":"carboost","page":"vehicle","name":"Boost","group":"Drive","short":"Boost","does":"Hold the gas and the car keeps getting faster, up to your top speed.","opts":["key|Key|B","choice|Key mode|Press,Hold","slider|Top speed|50|1500|450|","slider|Acceleration|10|400|70|"]},{"id":"carnitro","page":"vehicle","name":"Nitro","group":"Drive","short":"Nitro","does":"A burst of speed while you hold the button.","opts":["key|Key|LeftShift","choice|Key mode|Hold,Press","slider|Power|120|400|200|%"]},{"id":"speedhold","page":"vehicle","name":"Cruise","group":"Drive","short":"Cruise","does":"Keeps the speed you have. W takes it faster, S or Space stops it.","opts":["key|Key|Equals"]},{"id":"carbrake","page":"vehicle","name":"Strong brakes","group":"Drive","short":"Brakes","does":"Stops the car fast, also in the air. It can help when you reverse too.","opts":["key|Key|Space","choice|Key mode|Hold,Press","choice|When you reverse|Off,On"]},{"id":"carsharp","page":"vehicle","name":"Sharp turns","group":"Drive","short":"Sharp turns","does":"Turns tighter and slides less wide.","opts":["slider|Strength|10|100|50|%","slider|Softness|1|10|5|"]},{"id":"carcorner","page":"vehicle","name":"Corner brake","group":"Drive","short":"Corner brake","does":"Slows down when you take a tight turn too fast.","opts":["slider|Corner speed|40|400|120|"]},{"id":"cargrip","page":"vehicle","name":"Better handling","group":"Drive","short":"Handling","does":"Grip stops sliding, Steering help stops spin-outs, Stability stops rolling.","opts":["choice|Grip|On,Off","choice|Steering help|On,Off","choice|Stability|On,Off"]},{"id":"autopilot","page":"vehicle","name":"Autopilot","group":"Autopilot","short":"Autopilot","does":"Drives your route. 0 means no limit.","opts":["key|Key|P","routes|Routes|routes","choice|Speed|As recorded,Fixed","slider|Faster|0.5|4|1|x","slider|Fixed speed|20|1000|150|","slider|Speed limit|0|1000|0|","choice|At the end|Stop,Loop,Back and forth","choice|Way back|Drive,Teleport","choice|Direction|Forward,Backward","slider|Wait at the end|0|60|0|s","slider|Loops|0|200|0|","slider|Minutes|0|240|0|","choice|When you drive|Stop,Pause,Ignore","slider|Carry on after|1|10|2|s","choice|Through walls|On,Off","choice|Route line|Off,On"]},{"id":"carrec","page":"vehicle","name":"Record a route","group":"Autopilot","short":"Record","does":"Click, drive, and click again to save.","opts":["key|Key|Comma"]},{"id":"carmark","page":"vehicle","name":"Stops on the route","group":"Autopilot","short":"Mark a stop","does":"Mark a stop while you record. The autopilot can press the nearest E button there.","opts":["key|Key|Period","slider|Stop for|0|30|3|s","choice|Press E|On,Off","slider|Reach|5|60|20|"]},{"id":"carwalls","page":"vehicle","name":"Drive through walls","group":"Help","short":"Walls","does":"Walls and buildings let the car through, the road stays solid.","opts":["key|Key|J","choice|Key mode|Press,Hold"]},{"id":"unstuck","page":"vehicle","name":"Unstuck","group":"Help","short":"Unstuck","does":"Lifts the car and sets it level.","opts":["key|Key|U","choice|When upside down|Only the button,By itself"]},{"id":"seatlock","page":"vehicle","name":"Seat lock","group":"Help","short":"Seat lock","does":"The jump key can't throw you out of the car.","opts":[]},{"id":"cardock","page":"vehicle","name":"Car buttons","group":"On the screen","short":"Car buttons","does":"Buttons on the screen, and their keys, while you drive or ride. Open the lock to change them.","opts":["slider|Size|60|160|100|%"]},{"id":"cardash","page":"vehicle","name":"Speed display","group":"On the screen","short":"Speed","does":"Speed, gear, height and what is running. Drag it while the menu is open.","opts":["choice|Speed in|mph,km/h,studs"]},{"id":"fpscap","page":"speed","name":"FPS limit","does":"Lower means less heat and a longer battery.","opts":["slider|Limit|30|240|120|"]},{"id":"background","page":"speed","name":"Rest in the background","does":"Lowers the FPS while you use another app.","opts":["slider|FPS|5|60|15|"]},{"id":"presets","page":"speed","name":"Fewer effects","does":"Turns off shadows, blur, glow and waves. Strong hides particles too.","opts":["choice|Level|Light,Strong"]},{"id":"menukey","page":"settings","name":"Open and close Zeko","section":"Keys","does":"Works in first person and in the Roblox menu too.","opts":["key|Key|RightShift"],"fixed":true},{"id":"barskey","page":"settings","name":"Hide the bars","section":"Keys","does":"Hides the pill, the car buttons and everything else on the screen. Press again to show it.","opts":["key|Key|RightAlt"],"fixed":true},{"id":"freemouse","page":"settings","name":"Free the mouse","section":"Keys","does":"For games that lock your mouse: now you can click the buttons on the screen. Press again to play on.","opts":["key|Key|LeftAlt","choice|Key mode|Press,Hold"],"fixed":true},{"id":"wheelkey","page":"settings","name":"Slot wheel","section":"Keys","does":"Hold it and point at one of your looks.","opts":["key|Key|RightBracket"],"fixed":true},{"id":"allkeys","page":"settings","name":"All keys","section":"Keys","does":"Every key of Zeko. Click one to change it.","opts":["keys|Keys|keys"],"fixed":true},{"id":"afk","page":"settings","name":"Anti-AFK","section":"Playing","does":"Roblox won't kick you for standing still.","opts":[]},{"id":"stayon","page":"settings","name":"Stay on","section":"Playing","does":"Zeko starts again when a game moves you to another server.","opts":[],"on":true,"tag":"New"}]}]==])
 for _, g in D.games do if g.game == game.GameId then
 	for i, p in D.pages do if p.id == "home" then table.insert(D.pages, i + 1, g.page) break end end
 	for _, f in g.features do D.features[#D.features + 1] = f end
@@ -2442,6 +2442,27 @@ function special.keys(parent)
 		end end end end
 	end
 end
+local QUEUE = queue_on_teleport or queueonteleport or syn and syn.queue_on_teleport or fluxus and fluxus.queue_on_teleport
+local AGAIN = [[
+if not game:IsLoaded() then game.Loaded:Wait() end
+while not (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X > 10 and game:GetService("Players").LocalPlayer) do task.wait(0.2) end
+task.wait(3)
+if getgenv().Zeko then return end
+getgenv().ZekoAuto = true
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/AFG-Master/zeko-script/main/loader.lua"))() end)
+getgenv().ZekoAuto = nil
+]]
+on(game:GetService("Players").LocalPlayer.OnTeleport, function(state)
+	if state == Enum.TeleportState.Failed or not QUEUE or genv.ZekoQueued or not isOn("stayon") then return end
+	genv.ZekoQueued = true
+	pcall(QUEUE, AGAIN)
+end)
+local turned = act.turned
+function act.turned(id)
+	if id == "stayon" and isOn(id) and not QUEUE then S.on.stayon = false return say("This executor can't do that.") end
+	return turned(id)
+end
+act.stay = { code = AGAIN, can = QUEUE ~= nil }
 end) into = binds if not ok then warn("Zeko page settings.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
 local Players, V, CAS = game:GetService("Players"), game:GetService("VirtualInputManager"), game:GetService("ContextActionService")
@@ -5067,6 +5088,516 @@ function special.farm(parent)
 	end
 end
 end) into = binds if not ok then warn("Zeko page z-farm2.lua: " .. tostring(err)) end end
+do local ok, err = pcall(function()
+local Players = game:GetService("Players")
+local player, parts, order = Players.LocalPlayer, act.camera.parts, act.camera.order
+local me, sweep, UP = act.player.me, act.kit.sweep, Vector3.yAxis
+for _, id in { "find", "interact", "obby" } do S.on[id] = nil end
+pcall(makefolder, ROOT .. "find")
+local FILE = ROOT .. "find/" .. tostring(game.GameId) .. ".json"
+local M = { words = {}, picks = {} }
+do
+	local ok, saved = pcall(function() return Http:JSONDecode(readfile(FILE)) end)
+	if ok and type(saved) == "table" then for k in M do if type(saved[k]) == "table" then M[k] = saved[k] end end end
+end
+local function keepFile() pcall(function() writefile(FILE, Http:JSONEncode(M)) end) end
+local function here(id) return not isShut and S.open == id end
+local function part(id, f) parts[id] = f order[#order + 1] = id end
+local known = {}
+local function plain(name)
+	local s = known[name]
+	if s then return s end
+	s = string.gsub(name, "(%l)(%u)", "%1 %2")
+	s = string.gsub(s, "[%s%p]+", " ")
+	s = " " .. string.lower(s)
+	known[name] = s
+	return s
+end
+local function nice(name)
+	local s = name:gsub("(%l)(%u)", "%1 %2"):gsub("[%s_%-%.]+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+	return (s:gsub("^%l", string.upper))
+end
+local function has_(name, words)
+	local s = plain(name)
+	for _, w in words do if not s:find(" " .. w, 1, true) then return false end end
+	return true
+end
+local function person(o)
+	while o and o ~= workspace do
+		if o:IsA("Model") and Players:GetPlayerFromCharacter(o) then return true end
+		o = o.Parent
+	end
+	return o == nil
+end
+local function box(o)
+	if o:IsA("BasePart") then return o.Position, o.Size end
+	if o:IsA("Attachment") then return o.WorldPosition, Vector3.one end
+	if o:IsA("Model") then local cf, size = o:GetBoundingBox() if size.Magnitude > 0.05 then return cf.Position, size end end
+end
+local ray, room = RaycastParams.new(), OverlapParams.new()
+ray.RespectCanCollide, room.RespectCanCollide = true, true
+local function feet(h, r) return h.HipHeight + r.Size.Y / 2 end
+local function nextTo(o)
+	local h, r = me()
+	local p, size = box(o)
+	if not h or not p then return end
+	local skip = { player.Character }
+	ray.FilterDescendantsInstances, room.FilterDescendantsInstances = skip, skip
+	local way = (r.Position - p) * Vector3.new(1, 0, 1)
+	way = way.Magnitude > 0.1 and way.Unit or Vector3.zAxis
+	local far = math.clamp(math.max(size.X, size.Z) / 2, 0, 40) + 3
+	for i = 0, 7 do
+		local side = CFrame.Angles(0, (i % 2 == 0 and 1 or -1) * math.ceil(i / 2) * math.pi / 4, 0):VectorToWorldSpace(way)
+		local from = p + side * far + UP * 3
+		local hit = workspace:Raycast(from, -UP * (size.Y / 2 + 14), ray)
+		if hit and hit.Normal.Y > 0.6 then
+			local at = hit.Position + UP * (feet(h, r) + 0.2)
+			if #workspace:GetPartBoundsInBox(CFrame.new(at + UP * 0.4), Vector3.new(1.8, 4, 1.8), room) == 0 then return CFrame.lookAt(at, Vector3.new(p.X, at.Y, p.Z)) end
+		end
+	end
+	return CFrame.new(p + UP * (size.Y / 2 + feet(h, r) + 0.5))
+end
+local MOST = 20
+local F = { words = nil, hits = {}, near = {}, stop = nil, looking = false }
+local function folder(o) return o and (o:IsA("Folder") or o.ClassName == "Configuration") end
+local function add(o)
+	if F.hits[o] or person(o) or o:IsDescendantOf(workspace.CurrentCamera) then return end
+	local a = o.Parent
+	while a and a ~= workspace do if F.hits[a] then return end a = a.Parent end
+	local p, size = box(o)
+	if not p or size.Magnitude > 400 then return end
+	local exact = plain(o.Name):gsub("[%d%s]+", "") == table.concat(F.words)
+	F.hits[o] = (exact or o:FindFirstChildWhichIsA("ProximityPrompt", true) or o:FindFirstChildWhichIsA("ClickDetector", true)) and 1 or 0
+end
+local function check(o)
+	local w = F.words
+	if not w then return end
+	if o:IsA("BasePart") and not o:IsA("Terrain") or o:IsA("Model") then
+		if o.Name:sub(1, 7) == "Meshes/" then return end
+		if has_(o.Name, w) or folder(o.Parent) and has_(o.Parent.Name, w) then add(o) end
+	elseif o:IsA("ProximityPrompt") and has_(o.ActionText .. " " .. o.ObjectText, w) then
+		local on_ = o:FindFirstAncestorWhichIsA("Model")
+		if not on_ or on_ == workspace or select(2, box(on_)) and select(2, box(on_)).Magnitude > 60 then on_ = o:FindFirstAncestorWhichIsA("BasePart") end
+		if on_ then add(on_) end
+	end
+end
+local function forgetAll()
+	if F.stop then F.stop() F.stop = nil end
+	F.hits, F.near, F.looking = {}, {}, false
+end
+local function look_(word_)
+	local w = {}
+	for x in plain(word_):gmatch("%S+") do w[#w + 1] = #x > 3 and x:gsub("s$", "") or x end
+	if #w == 0 then return false end
+	forgetAll()
+	F.words, F.word, F.looking = w, nice(word_), true
+	local i = table.find(M.words, F.word)
+	if i then table.remove(M.words, i) end
+	table.insert(M.words, 1, F.word)
+	M.words[6] = nil
+	keepFile()
+	local mineW = w
+	F.stop = sweep(check, function() if F.words == mineW then F.looking = false end end)
+	return true
+end
+local seen_, seenAt = {}, -100
+local function useful()
+	if os.clock() - seenAt < 20 then return seen_ end
+	seenAt = os.clock()
+	local n, l = {}, {}
+	local function count(name) if name and #name > 2 and #name < 22 and not name:match("^%d") then name = nice((name:gsub("[%d_]+$", ""))) if #name > 2 then n[name] = (n[name] or 0) + 1 end end end
+	for _, o in workspace:GetDescendants() do
+		if o:IsA("ProximityPrompt") then count(o.ObjectText ~= "" and o.ObjectText or nil)
+		elseif o:IsA("ClickDetector") then local m_ = o.Parent if m_ and m_:IsA("BasePart") and m_.Name ~= "Part" and m_.Name ~= "MeshPart" then count(m_.Name) end
+		elseif o:IsA("Tool") and not person(o) then count(o.Name) end
+	end
+	for name in n do l[#l + 1] = name end
+	table.sort(l, function(a, b) if n[a] ~= n[b] then return n[a] > n[b] end return a < b end)
+	seen_ = l
+	return l
+end
+local marks = {}
+for i = 1, MOST do
+	local tag = make("Frame", act.hud, { AnchorPoint = Vector2.new(0.5, 1), Size = px(0, 26), AutomaticSize = AUTO.X, Visible = false, ZIndex = 0 })
+	surface(tag, 0.5, "edit")
+	local l = text(tag, 13, "semi", "ink", { AutomaticSize = AUTO.X, Size = dim(0, 0, 1, 0) })
+	make("UIPadding", l, { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9) })
+	local glow = make("Highlight", gui, { Enabled = false, DepthMode = Enum.HighlightDepthMode.AlwaysOnTop, FillTransparency = 0.6 })
+	bind(function() glow.FillColor, glow.OutlineColor = L.acc, WHITE end)
+	marks[i] = { tag = tag, word = l, glow = glow }
+end
+local function hide() for _, m in marks do m.tag.Visible, m.glow.Enabled, m.glow.Adornee, m.o = false, false, nil, nil end end
+act.run.find = {
+	start = function()
+		if not F.word and not M.words[1] then say("Type what you want to find first.") return false end
+		return look_(F.word or M.words[1])
+	end,
+	stop = function() forgetAll() hide() end,
+}
+local sortedAt = 0
+part("find", function()
+	if not act.active("find") then return end
+	local _, r = me()
+	local cam = workspace.CurrentCamera
+	if os.clock() - sortedAt > 0.3 then
+		sortedAt = os.clock()
+		local from, l = r and r.Position or cam.CFrame.Position, {}
+		for o in F.hits do
+			local p, size = nil, nil
+			if o:IsDescendantOf(workspace) and not person(o) then p, size = box(o) end
+			if p then l[#l + 1] = { o = o, p = p, top = p + UP * (size.Y / 2 + 0.5), d = (p - from).Magnitude } elseif not o.Parent then F.hits[o] = nil end
+		end
+		table.sort(l, function(a, b) return a.d < b.d end)
+		local kept = {}
+		for _, x in l do
+			local same
+			for _, y in kept do
+				local d = (y.p - x.p).Magnitude
+				if d < 5 or d < 9 and y.o.Name == x.o.Name then same = y break end
+			end
+			if not same then kept[#kept + 1] = x
+			elseif F.hits[same.o] == 0 and F.hits[x.o] > 0 then same.o, same.p, same.top, same.d = x.o, x.p, x.top, x.d end
+			if #kept >= 200 then break end
+		end
+		table.sort(kept, function(a, b) local x, y = F.hits[a.o], F.hits[b.o] if x ~= y then return x > y end return a.d < b.d end)
+		l = kept
+		F.near = l
+		for i, m in marks do
+			local x = l[i]
+			m.o = x
+			m.glow.Adornee, m.glow.Enabled = x and x.o or nil, x ~= nil and act.hud.Visible
+			if x then m.word.Text = nice(x.o.Name) .. "  " .. math.round(x.d) end
+		end
+	end
+	for _, m in marks do
+		local q = m.o and cam:WorldToViewportPoint(m.o.top)
+		m.tag.Visible = q ~= nil and q.Z > 0
+		if m.tag.Visible then m.tag.Position = px(q.X, q.Y) end
+	end
+end)
+local function findNow(word_)
+	if not look_(word_) then return say("Type what you want to find first.") end
+	if not act.active("find") then if act.begin("find") then S.on.find = true save() end end
+	apply()
+	redraw()
+end
+function special.find(parent)
+	local row_ = make("Frame", parent, { Size = dim(1, 0, 0, 44), LayoutOrder = nextOrder() })
+	local _, b = field(row_, 0.66, "Key, chest, door", { Size = dim(1, -84, 1, 0) })
+	b.Text = F.word or ""
+	local go = chip(row_, "Find", { h = 44, mode = "acc", pad = 20 }, function() findNow(b.Text) end)
+	go.AnchorPoint, go.Position = Vector2.new(1, 0), UDim2.fromScale(1, 0)
+	b.FocusLost:Connect(function(enter) if enter then findNow(b.Text) end end)
+	local box_ = make("Frame", parent, { Size = dim(1, 0, 0, 38), AutomaticSize = AUTO.Y, LayoutOrder = nextOrder() })
+	list(box_, 5, true, { Wraps = true })
+	local n, had = 0, {}
+	for _, l in { M.words, useful() } do for _, w in l do
+		if n < 9 and not had[w:lower()] then
+			had[w:lower()] = true n += 1
+			chip(box_, w, { order = n, mode = function() return act.active("find") and F.word == w and "acc" or "soft" end }, function() findNow(w) end)
+		end
+	end end
+	box_.Visible = n > 0
+	act.status(parent, function()
+		if not act.active("find") then return "" end
+		return #F.near == 0 and (F.looking and "Looking around" or "Nothing found. Try another word.") or (#F.near >= 200 and "Over 200" or #F.near) .. " found. Click one to go there."
+	end)
+	local lines = {}
+	for i = 1, 6 do
+		local line = make("TextButton", parent, { Size = dim(1, 0, 0, 38), LayoutOrder = nextOrder(), Visible = false })
+		surface(line, 0.55, "soft")
+		local name = text(line, 14, "medium", "ink", { Position = px(14, 0), Size = dim(1, -110, 1, 0), TextTruncate = Enum.TextTruncate.AtEnd })
+		local far = text(line, 14, "normal", "dim", { AnchorPoint = Vector2.new(1, 0), Position = dim(1, -14, 0, 0), Size = dim(0, 90, 1, 0), TextXAlignment = Enum.TextXAlignment.Right })
+		local it = { b = line, name = name, far = far }
+		press(line, function()
+			local o = it.o
+			if not o or not o.Parent then return end
+			local cf = nextTo(o)
+			if cf and act.travel(cf) then say("You are at " .. nice(o.Name) .. ".") end
+		end)
+		lines[i] = it
+	end
+	task.spawn(function()
+		while parent.Parent do
+			local held = os.clock() - clickedAt < 0.3
+			for i, it in lines do
+				local x = act.active("find") and F.near[i]
+				if not held then it.o = x and x.o end
+				it.b.Visible = x ~= nil and x ~= false
+				if x then it.name.Text, it.far.Text = nice(x.o.Name), math.round(x.d) .. " away" end
+			end
+			task.wait(0.3)
+		end
+	end)
+end
+local GOOD = { "collect", "pick", "grab", "take", "loot", "harvest", "gather", "claim", "search" }
+local BAD = { "buy", "purchase", "sell", "pay", "trade", "donate", "gift", "unlock", "upgrade", "rebirth", "reset", "delete", "remove", "leave", "exit", "quit", "vip", "gamepass", "teleport", "start", "vote", "price", "cost" }
+local CHEST = { "chest", "crate", "box", "present", "drawer", "locker" }
+local function anyOf(s, words) for _, w in words do if s:find(" " .. w, 1, true) then return true end end return false end
+local I = { all = {}, kinds = {}, list = {}, count = 0, at = {}, changed = 0 }
+local function kindOf(p)
+	local a, o = p.ActionText, p.ObjectText
+	if o == "" then local on_ = p:FindFirstAncestorWhichIsA("Model") on_ = on_ and on_ ~= workspace and on_ or p.Parent o = on_ and nice(on_.Name) or "" end
+	local name = a == "" and o or o == "" and a or a .. " (" .. o .. ")"
+	return (name:gsub("%d[%d,%.]*", "#")), name, a .. " " .. o
+end
+local function robuxy(s) return s:lower():find("robux", 1, true) ~= nil or s:find("R$", 1, true) ~= nil or s:find(utf8.char(0xE002), 1, true) ~= nil end
+local function note(p)
+	if not p:IsA("ProximityPrompt") or I.all[p] or person(p) then return end
+	local id, name, words = kindOf(p)
+	if name == "" then return end
+	local k = I.kinds[id]
+	if not k then
+		local s = plain(words)
+		local safe = not anyOf(s, BAD) and not words:find("%$") and (anyOf(s, GOOD) or s:find(" open", 1, true) ~= nil and anyOf(s, CHEST))
+		k = { id = id, name = name, n = 0, safe = safe, never = robuxy(words) }
+		if k.never then return end
+		I.kinds[id] = k
+		I.list[#I.list + 1] = k
+		I.changed += 1
+	end
+	k.n += 1
+	I.all[p] = k
+end
+local function on_(k) local x = M.picks[k.id] if x == nil then return k.safe end return x end
+local function know() if not I.stop then I.stop = sweep(note) end end
+local function where(p) local a = p.Parent local q = a and box(a) return q end
+local pressing = false
+local function pressIt(p)
+	pressing = true
+	task.spawn(function()
+		local done_ = false
+		local c = p.Triggered:Connect(function() done_ = true end)
+		if fireproximityprompt then pcall(fireproximityprompt, p) task.wait(0.12) end
+		if not done_ and p.Parent and p.Enabled then
+			pcall(p.InputHoldBegin, p)
+			local e = os.clock() + p.HoldDuration + 0.1
+			while os.clock() < e and act.active("interact") do task.wait() end
+			pcall(p.InputHoldEnd, p)
+			task.wait(0.05)
+		end
+		c:Disconnect()
+		if done_ then I.count += 1 end
+		pressing = false
+	end)
+end
+act.run.interact = { start = function() know() I.count, I.at = 0, {} end, stop = function() end }
+local askedAt, drawn = 0, 0
+part("interact", function()
+	if here("interact") then know() if I.changed ~= drawn and os.clock() - askedAt > 1 then askedAt, drawn = os.clock(), I.changed redraw() end end
+	if not act.active("interact") or pressing or os.clock() - askedAt < 0.1 then return end
+	askedAt = os.clock()
+	if act.clicks.menus() or act.clicks.robux() or UIS:GetFocusedTextBox() then return end
+	local h, r = me()
+	if not h or h.SeatPart then return end
+	local again, best, dist = val("interact", 1) == "Again and again", nil, math.huge
+	for p, k in I.all do
+		if not p.Parent then I.all[p], I.at[p] = nil, nil k.n -= 1 continue end
+		local q = on_(k) and where(p)
+		if not q then continue end
+		local d = (q - r.Position).Magnitude
+		if d > p.MaxActivationDistance then if d > p.MaxActivationDistance + 3 then I.at[p] = nil end continue end
+		if not p.Enabled or d >= dist or I.at[p] and (not again or os.clock() - I.at[p] < 0.6) or robuxy(p.ActionText .. p.ObjectText) then continue end
+		if p.RequiresLineOfSight then
+			ray.FilterDescendantsInstances = { player.Character, p:FindFirstAncestorWhichIsA("Model") ~= workspace and p:FindFirstAncestorWhichIsA("Model") or p.Parent }
+			if workspace:Raycast(r.Position + UP, q - r.Position - UP, ray) then continue end
+		end
+		best, dist = p, d
+	end
+	if best then I.at[best] = os.clock() pressIt(best) end
+end)
+function special.interact(parent)
+	know()
+	drawn = I.changed
+	act.status(parent, function() return act.active("interact") and (I.count == 0 and "On. Close Zeko and walk past things." or I.count .. " pressed") or "" end)
+	local l = table.clone(I.list)
+	for i = #l, 1, -1 do if l[i].n < 1 then table.remove(l, i) end end
+	table.sort(l, function(a, b) local x, y = on_(a), on_(b) if x ~= y then return x end if a.n ~= b.n then return a.n > b.n end return a.id < b.id end)
+	text(parent, 13, "normal", "dim", { Text = #l == 0 and "No E buttons near you yet." or "Click what Zeko may press. Only in this game.", TextWrapped = true, Size = dim(1, 0, 0, 0), AutomaticSize = AUTO.Y, LayoutOrder = nextOrder() })
+	if #l == 0 then return end
+	local box_ = make("Frame", parent, { Size = dim(1, 0, 0, 38), AutomaticSize = AUTO.Y, LayoutOrder = nextOrder() })
+	list(box_, 5, true, { Wraps = true })
+	for i, k in l do
+		if i > 30 then break end
+		chip(box_, #k.name > 44 and k.name:sub(1, 42) .. ".." or k.name, { order = i, mode = function() return on_(k) and "acc" or "soft" end }, function() M.picks[k.id] = not on_(k) keepFile() runBinds() end)
+	end
+end
+local STAGE = { "checkpoint", "check point", "stage", "spawn", "level", "flag" }
+local STRONG = { "checkpoint", "check point", "stage" }
+local OTHER = { "vehicle", "car", "race", "track", "parking", "job", "delivery", "mob", "enemy", "enemies", "zombie", "npc", "item", "shop", "plot", "house", "boat", "pet" }
+local O = { set = nil, at = nil, all = false, busy = false }
+local function numberOf(o)
+	for _, a in { "Stage", "StageNumber", "Checkpoint", "CheckpointNumber", "Level", "Number", "Index" } do local x = tonumber(o:GetAttribute(a)) if x then return x end end
+	return tonumber(o.Name:match("%d+"))
+end
+local function staged(o) return anyOf(plain(o.Name), STAGE) end
+local function pad(o)
+	if o:IsA("BasePart") then return math.max(o.Size.X, o.Size.Z) <= 120 and o or nil end
+	local touch, named
+	for _, d in o:GetDescendants() do
+		if d:IsA("SpawnLocation") then return d end
+		if d:IsA("BasePart") then
+			if not named and (staged(d) or anyOf(plain(d.Name), { "pad", "hitbox", "touch", "trigger" })) then named = d end
+			if not touch and d:FindFirstChildWhichIsA("TouchTransmitter") and not anyOf(plain(d.Name), { "kill", "lava" }) then touch = d end
+		end
+	end
+	if named or touch then return named or touch end
+	local _, size = box(o)
+	return size and math.max(size.X, size.Z) < 60 and (o.PrimaryPart or o:FindFirstChildWhichIsA("BasePart", true)) or nil
+end
+local function stat()
+	local l = player:FindFirstChild("leaderstats")
+	for _, x in l and l:GetChildren() or {} do if x:IsA("ValueBase") and anyOf(plain(x.Name), { "stage", "checkpoint", "level", "cp" }) and tonumber(x.Value) then return tonumber(x.Value) end end
+end
+local function scanObby()
+	local sets, same = {}, {}
+	local function put_(key, n, o)
+		local s = sets[key] or { l = {}, n = 0, spawns = 0, strong = anyOf(plain(key.Name), STRONG), no = false }
+		if not sets[key] then local a = key while a and a ~= workspace do if anyOf(plain(a.Name), OTHER) then s.no = true end a = a.Parent end end
+		sets[key] = s
+		s.strong = s.strong or anyOf(plain(o.Name), STRONG)
+		if not s.l[n] then s.l[n] = o s.n += 1 if o:IsA("SpawnLocation") then s.spawns += 1 end end
+	end
+	for i, o in workspace:GetDescendants() do
+		if i % 6000 == 0 then task.wait() end
+		if not (o:IsA("BasePart") or o:IsA("Model")) or not o.Parent then continue end
+		local up = o.Parent
+		local mine = staged(o)
+		local n = numberOf(o)
+		if n and (mine or up ~= workspace and staged(up)) then put_(up, n, o)
+		elseif mine and not n then
+			local m = up ~= workspace and numberOf(up)
+			if m and up.Parent then put_(up.Parent, m, o) elseif anyOf(plain(o.Name), STRONG) and not anyOf(plain(up.Name), OTHER) then same[up] = same[up] or {} table.insert(same[up], o) end
+		end
+	end
+	local best, score
+	local counted = stat() ~= nil
+	for _, s in sets do local pads = s.spawns > s.n / 2 local x = s.n * (pads and 1.5 or 1) * (s.strong and 2 or 1) if s.n >= 3 and not s.no and (s.strong or pads or counted) and (not score or x > score) then best, score = s.l, x end end
+	if not best then
+		local most
+		for _, l in same do if #l >= 3 and #l <= 400 and (not most or #l > #most) then most = l end end
+		local _, r = me()
+		if most and r then
+			best = {}
+			local left, p = table.clone(most), r.Position
+			while #left > 0 do
+				local k, d
+				for i, o in left do local q = box(o) local far = q and (q - p).Magnitude or math.huge if not d or far < d then k, d = i, far end end
+				local o = table.remove(left, k)
+				best[#best + 1], p = o, box(o) or p
+			end
+		end
+	end
+	local list_ = {}
+	for n, o in best or {} do local p = pad(o) if p then list_[#list_ + 1] = { n = n, o = p } end end
+	table.sort(list_, function(a, b) return a.n < b.n end)
+	O.set, O.when = #list_ >= 3 and list_ or nil, os.clock()
+end
+local function current()
+	local s, l = stat(), O.set
+	if not l then return end
+	if s and s >= l[1].n - 1 and s <= l[#l].n then return s, true end
+	if O.at then return O.at end
+	local _, r = me()
+	local best, d
+	for _, x in r and l or {} do local far = (x.o.Position - r.Position).Magnitude if not d or far < d then best, d = x.n, far end end
+	return best or l[1].n
+end
+local function following() local c = current() for _, x in O.set or {} do if x.n > c then return x end end end
+local function goTo(x)
+	local h, r = me()
+	if not h then return false end
+	local p, at = x.o, nil
+	if p.CanCollide then at = p.Position + UP * (p.Size.Y / 2 + feet(h, r) + 0.6)
+		if math.abs(p.CFrame.UpVector.Y) < 0.9 then at = p.Position + UP * (p.ExtentsSize.Y / 2 + feet(h, r) + 0.6) end
+	else
+		ray.FilterDescendantsInstances = { player.Character }
+		local hit = workspace:Raycast(p.Position, -UP * (p.ExtentsSize.Y / 2 + 8), ray)
+		at = hit and hit.Position + UP * (feet(h, r) + 0.3) or p.Position
+	end
+	local had = stat()
+	if not act.travel(CFrame.new(at) * r.CFrame.Rotation) then return false end
+	task.wait(0.25)
+	h, r = me()
+	if not h then return false end
+	if firetouchinterest then pcall(firetouchinterest, r, p, 0) task.wait() pcall(firetouchinterest, r, p, 1) end
+	local e = os.clock() + 1.5
+	repeat
+		task.wait(0.05)
+		h, r = me()
+		if had and (stat() or 0) >= x.n then O.at = x.n return true end
+	until os.clock() > e or not h or not had and os.clock() > e - 1.1
+	if not h or (r.Position - at).Magnitude > 35 then return false, "The game put you back." end
+	if had and (stat() or 0) <= had then return false, "The game doesn't count this one." end
+	O.at = x.n
+	return true
+end
+local function step()
+	if O.busy then return end
+	O.busy = true
+	task.spawn(function()
+		local ok, err = pcall(function()
+			if not O.set or os.clock() - O.when > 6 then scanObby() end
+			if not O.set then return say("No checkpoints found in this game.") end
+			local x = following()
+			if not x then return say("That was the last checkpoint.") end
+			local good, why = goTo(x)
+			if good then say("Checkpoint " .. x.n .. ".") elseif why then say(why) end
+		end)
+		O.busy = false
+		if not ok then warn("Zeko obby: " .. tostring(err)) end
+	end)
+end
+local function doAll()
+	if O.busy then return end
+	local was = isOn("obby")
+	S.on.obby, O.all, O.busy = true, true, true
+	save()
+	task.spawn(function()
+		local fails, words = 0, nil
+		local ok, err = pcall(function()
+			scanObby()
+			while O.all and alive do
+				if not O.set then words = "No checkpoints found in this game." break end
+				local x = following()
+				if not x then scanObby() x = O.set and following() end
+				if not x then words = "That was the last checkpoint." break end
+				local good, why = goTo(x)
+				if good then fails = 0 else
+					fails += 1
+					local e = os.clock() + 8
+					while not me() and os.clock() < e and O.all do task.wait(0.2) end
+					if fails >= 3 then words = (why or "It doesn't work here.") .. " Try a longer wait." break end
+				end
+				local e = os.clock() + val("obby", 2)
+				while O.all and os.clock() < e do task.wait(0.05) end
+			end
+		end)
+		O.all, O.busy = false, false
+		if not was and isOn("obby") then S.on.obby = false save() apply() end
+		if not ok then warn("Zeko obby: " .. tostring(err)) end
+		if words then say(words) end
+		if here("obby") then redraw() end
+	end)
+	apply()
+	redraw()
+end
+act.run.obby = { once = step }
+part("obby", function() if O.all and not isOn("obby") then O.all = false end end)
+function special.obby(parent)
+	if not O.set and not O.busy then O.busy = true task.spawn(function() pcall(scanObby) O.busy = false O.looked = true end) end
+	act.status(parent, function()
+		if not O.set then return O.looked and "No checkpoints found in this game." or "Looking for checkpoints" end
+		return "Checkpoint " .. (current() or 0) .. " of " .. O.set[#O.set].n
+	end)
+	local top = make("Frame", parent, { Size = dim(1, 0, 0, 38), LayoutOrder = nextOrder() })
+	list(top, 6, true)
+	chip(top, "Next checkpoint", { mode = "acc", order = 1 }, step)
+	chip(top, O.all and "Stop" or "Do them all", { order = 2 }, function() if O.all then O.all = false redraw() else doAll() end end)
+end
+act.found = { F = F, I = I, O = O, M = M, look = look_, findNow = findNow, nextTo = nextTo, note = note, picked = on_, scanObby = scanObby, following = following, current = current, step = step, doAll = doAll, marks = marks }
+act.off[#act.off + 1] = function() O.all = false forgetAll() if I.stop then I.stop() end end
+end) into = binds if not ok then warn("Zeko page z-find.lua: " .. tostring(err)) end end
 do local ok, err = pcall(function()
 local Players, V, Paths = game:GetService("Players"), game:GetService("VirtualInputManager"), game:GetService("PathfindingService")
 local player, Car, Clicks, FLAT, UP = Players.LocalPlayer, act.car, act.clicks, Vector3.new(1, 0, 1), Vector3.yAxis
