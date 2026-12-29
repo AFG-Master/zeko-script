@@ -2549,7 +2549,8 @@ local function begin(id)
 	local high = under(c)
 	local top = workspace:Raycast(c.root.Position + Vector3.yAxis * (c.size.Y + 2), Vector3.new(0, -c.size.Y * 2 - 4, 0), ray)
 	c.wet = top ~= nil and top.Material == Enum.Material.Water
-	fl = { id = id, root = c.root, base = c.base, wet = c.wet, yaw = flat(look(c)), rest = c.wet and c.root.Position.Y - top.Position.Y or math.clamp(ground(c.root.Position, 40 + high) or high, 0.5, math.max(9, high + 3)), f = 0, s = 0, u = 0, bank = 0, pitch = 0, fast = 1 }
+	local floor_ = ground(c.root.Position, 40 + high)
+	fl = { id = id, root = c.root, base = c.base, wet = c.wet, yaw = flat(look(c)), rest = c.wet and c.root.Position.Y - top.Position.Y or math.clamp(floor_ or high, 0.5, math.max(9, high + 3)), sea = not c.wet and not floor_ and not ground(c.root.Position, 2000) and math.abs(c.root.AssemblyLinearVelocity.Y) < 8 and c.root.Position.Y or nil, f = 0, s = 0, u = 0, bank = 0, pitch = 0, fast = 1 }
 end
 local function finish(id) if fl and fl.id == id then if fl.rig then fl.land = os.clock() else drop() end end end
 for _, id in { "carfly", "roadster" } do act.run[id] = { start = function() return begin(id) end, stop = function() finish(id) end } end
@@ -2613,12 +2614,13 @@ local function flyStep(dt, c)
 	local lift = fl.wet and c.size.Y + 2 or 0
 	local h = ground(at + Vector3.yAxis * lift, 2000 + lift)
 	h = h and h - lift
+	if fl.sea and not h then h = at.Y - fl.sea + fl.rest end
 	if hover or fl.land then local next_ = ground(at + fl.vel * FLAT * 0.35 + Vector3.yAxis * 2, 2000) if next_ and h then h = math.min(h, math.max(next_ - 2, 0)) end end
 	if fl.land then
 		dir *= 0.4
 		local v = fl.vel:Lerp(dir * speed, soft(dt, 3))
 		fl.vel = Vector3.new(v.X, fl.vel.Y + ((h and -math.clamp((h - fl.rest) * 1.4, 4, 150) or 0) - fl.vel.Y) * soft(dt, 5), v.Z)
-		if not fl.low or at.Y < fl.low - 0.15 then fl.low, fl.lowAt = at.Y, os.clock() end
+		if not fl.low or at.Y < fl.low - 1 then fl.low, fl.lowAt = at.Y, os.clock() end
 		if h and (h <= fl.rest + 0.7 or h < fl.rest + 8 and os.clock() - fl.lowAt > 0.5) then
 			c.root.AssemblyLinearVelocity, c.root.AssemblyAngularVelocity = fl.vel * FLAT * 0.6, Vector3.zero
 			return drop()
